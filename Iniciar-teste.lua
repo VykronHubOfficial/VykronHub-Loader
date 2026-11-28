@@ -13,6 +13,13 @@ if not h or h.state.build~=build then
     h=assert(E.__VykronHub)
 end
 assert(h.state.build==build,"TEST88 nao carregada.")
+-- Use the controller's supported registration API so renewal and revocation
+-- stay attached to the test runtime, rather than its retired production handle.
+local auth=E.__VykronHubLicense
+assert(auth and auth:isValid(),"Autorizacao expirada durante a inicializacao do teste.")
+if type(auth.attach)=="function" then
+    auth:attach(function()if E.__VykronHub==h then h.destroy()end end)
+end
 local stopped=false
 local expires=os.time()+7200
 local lastSnapshot
@@ -49,6 +56,7 @@ task.spawn(function()
     repeat
         local ok,valid=pcall(function() return E.__VykronHubLicense:isValid() end)
         ready=ok and valid and E.__VykronHub and E.__VykronHub.state and E.__VykronHub.state.newHub
+            and (type(E.__VykronHubLicense.attach)~="function" or E.__VykronHubLicense.ready==true)
         if not ready then task.wait(0.5) end
     until ready or os.clock()>=deadline
     if not ready then return end
