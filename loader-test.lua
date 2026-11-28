@@ -1,4 +1,4 @@
--- Licensed TEST91 bootstrap; preserves the normal key flow and installs local test continuity.
+-- Licensed TEST92 bootstrap; preserves the normal key flow and installs local test continuity.
 local env=getgenv()
 local function licensed()
     local ok,result=pcall(function() return env.__VykronHubLicense and env.__VykronHubLicense:isValid() end)
@@ -18,12 +18,12 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/cac6dd7f526c07eb09d7240b2428dc24747a4c9a/"
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test-quests/"
 local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test68")
-assert(runtime:find("VYKRON-GAUNTLET-PACTS-2.0-TEST91-20261128",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+assert(runtime:find("VYKRON-CARD-ORDER-BADGES-2.0-TEST92-20261128",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
 local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test68")
-assert(starter:find("TEST91",1,true),"Starter de teste ainda nao atualizado.")
+assert(starter:find("TEST92",1,true),"Starter de teste ainda nao atualizado.")
 writefile("VykronHub/Tests/Arise-2.0-test68.lua",runtime)
 writefile("VykronHub/Tests/Iniciar-teste-2.0-test68.lua",starter)
 assert(loadstring(starter))()
-print("[VykronHub TEST91] Monarch Gauntlet: entrada, cartas e pactos separados da Trial, replay nativo. Mantenha Auto Execute ligado para continuar o teste apos teleportes.")
+print("[VykronHub TEST92] Monarch Gauntlet: entrada, cartas e pactos separados da Trial, replay nativo. Mantenha Auto Execute ligado para continuar o teste apos teleportes.")
