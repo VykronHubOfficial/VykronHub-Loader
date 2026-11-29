@@ -1,4 +1,4 @@
--- Licensed TEST101 bootstrap; preserves the normal key flow and installs local test continuity.
+-- Licensed TEST102 bootstrap; preserves the normal key flow and installs local test continuity.
 local env=getgenv()
 local function licensed()
     local ok,result=pcall(function() return env.__VykronHubLicense and env.__VykronHubLicense:isValid() end)
@@ -18,12 +18,12 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/1546015b98eb54135796aef35a51852b805c4095/"
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test-quests/"
 local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test68")
-assert(runtime:find("VYKRON-ARENA-CONTROLS-2.0-TEST101-20261128",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+assert(runtime:find("VYKRON-KAMISH-SUMMON-2.0-TEST102-20261129",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
 local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test68")
-assert(starter:find("TEST101",1,true),"Starter de teste ainda nao atualizado.")
+assert(starter:find("TEST102",1,true),"Starter de teste ainda nao atualizado.")
 writefile("VykronHub/Tests/Arise-2.0-test68.lua",runtime)
 writefile("VykronHub/Tests/Iniciar-teste-2.0-test68.lua",starter)
 assert(loadstring(starter))()
-print("[VykronHub TEST101] Arena Summon: Sigil, Tickets ou Ambos. Mantenha Auto Execute ligado para continuar apos teleportes.")
+print("[VykronHub TEST102] Auto Summon Kamish: Tickets, estado nativo e combate por Auto Kamish. Mantenha Auto Execute ligado para continuar apos teleportes.")
