@@ -1,0 +1,43 @@
+STARTER UI — BASE INDEPENDENTE
+
+PARA EXPERIMENTAR
+Execute o conteúdo de StarterBase.lua no cliente Roblox. A demonstração
+abre uma interface com3 abas, botões, switch, campo, seletor e status.
+Right Ctrl minimiza/restaura; também há botão de restauração para toque.
+Arraste pelo cabeçalho e redimensione pelo canto inferior direito.
+Executar novamente substitui somente a instância anterior desta base.
+
+PARA COMPARTILHAR
+Envie StarterBase-Fontes.zip. Ele contém apenas estes arquivos novos.
+src/UI.lua: biblioteca genérica de interface.
+src/Settings.lua: preferências locais opcionais.
+demo.lua: exemplos neutros, separados da biblioteca.
+StarterBase.lua: versão montada para executar em um único arquivo.
+build.py: monta novamente o executável e o ZIP com Python3.
+
+PARA EDITAR
+1. Altere título, cores e componentes em src/UI.lua e os exemplos em demo.lua.
+2. Crie suas abas com app:AddTab("id", "Nome").
+3. Use tab:Button, tab:Toggle, tab:Input, tab:Select e tab:Label.
+4. Ligue suas próprias funções aos callbacks. app:SetStatus(texto, "success")
+   ou "warning" atualiza a mensagem; app:Destroy() remove a interface.
+5. Rode python build.py para gerar StarterBase.lua e StarterBase-Fontes.zip.
+
+EXEMPLO
+local minhaAba = app:AddTab("exemplo", "Minha aba")
+minhaAba:Button("Meu botão", function()
+    app:SetStatus("Funcionou", "success")
+end)
+minhaAba:Toggle("Minha opção", false, function(enabled)
+    app:SetStatus(enabled and "Ligado" or "Desligado")
+end)
+
+PREFERÊNCIAS
+Idioma, geometria e exemplos ficam em StarterBase/preferences-USERID.json
+quando o ambiente oferece readfile/writefile. Sem essas funções, a UI
+continua operando com preferências apenas em memória nesta sessão.
+
+CONTEÚDO
+Código próprio de interface e exemplos. Não inclui automações, remotes,
+dados de jogo, assets de lojas, key server, licença ou marca de outra Hub.
+Não executa downloads nem envia mensagens ou informações pela rede.
