@@ -1,9 +1,9 @@
--- Local Craft TEST110; waits for the normal licensed loader after each teleport.
+-- Local Craft TEST111; waits for the normal licensed loader after each teleport.
 local E=getgenv()
 local P=game:GetService("Players").LocalPlayer
 local Http=game:GetService("HttpService")
-local build="VYKRON-DUNGEON-GRID-2.0-TEST110-20261129"
-local marker="VykronHub/Tests/QuestTest-TEST110-"..P.UserId..".json"
+local build="VYKRON-AUTO-KEYS-2.0-TEST111-20261129"
+local marker="VykronHub/Tests/QuestTest-TEST111-"..P.UserId..".json"
 local valid,licensed=pcall(function() return E.__VykronHubLicense:isValid() end)
 assert(valid and licensed,"Execute primeiro o loader normal com sua key valida.")
 if type(E.VykronCraftTestStop)=="function" then E.VykronCraftTestStop() end
@@ -12,7 +12,7 @@ if not h or h.state.build~=build then
     assert(loadstring(readfile("VykronHub/Tests/Arise-2.0-test68.lua")))()
     h=assert(E.__VykronHub)
 end
-assert(h.state.build==build,"TEST110 nao carregada.")
+assert(h.state.build==build,"TEST111 nao carregada.")
 -- Use the controller's supported registration API so renewal and revocation
 -- stay attached to the test runtime, rather than its retired production handle.
 local auth=E.__VykronHubLicense
@@ -27,7 +27,7 @@ local function checkpoint()
     if stopped or h.state.stopped then return end
     h.state.craftPersistenceStep()
     local encoded=Http:JSONEncode({userId=P.UserId,armed=true,expires=expires,
-        kamishSummon=h.state.kamishSummon,arenaSummon=h.state.arenaSummon,gauntletSettings=h.dungeon and h.dungeon.gauntlet,halloweenKey=h.dungeon and h.dungeon.raidKeys and h.dungeon.raidKeys.halloween,speedSelectedMode=h.state.speedSelectedMode,riftSettings=h.dungeon and h.dungeon.rift,selectedMode=h.dungeon and h.dungeon.mode,riftEnabled=h.dungeon and h.dungeon.enabled,activeMode=h.state.craft.activeMode,activeUID=h.state.craft.activeUID,resetQuests=h.autoQuest.resetQuests,resetPending=h.autoQuest.resetPending,resetInterval=h.autoQuest.resetInterval,resetDue=h.autoQuest.resetDue,nativeAFK=h.autoQuest.nativeAFK,questSettings=h.autoQuest})
+        keyCraftBatch=h.state.craft.keyBatch,kamishSummon=h.state.kamishSummon,arenaSummon=h.state.arenaSummon,gauntletSettings=h.dungeon and h.dungeon.gauntlet,halloweenKey=h.dungeon and h.dungeon.raidKeys and h.dungeon.raidKeys.halloween,speedSelectedMode=h.state.speedSelectedMode,riftSettings=h.dungeon and h.dungeon.rift,selectedMode=h.dungeon and h.dungeon.mode,riftEnabled=h.dungeon and h.dungeon.enabled,activeMode=h.state.craft.activeMode,activeUID=h.state.craft.activeUID,resetQuests=h.autoQuest.resetQuests,resetPending=h.autoQuest.resetPending,resetInterval=h.autoQuest.resetInterval,resetDue=h.autoQuest.resetDue,nativeAFK=h.autoQuest.nativeAFK,questSettings=h.autoQuest})
     if encoded~=lastSnapshot then writefile(marker,encoded);lastSnapshot=encoded end
 end
 checkpoint()
@@ -60,13 +60,14 @@ task.spawn(function()
         if not ready then task.wait(0.5) end
     until ready or os.clock()>=deadline
     if not ready then return end
-    local ok,m=pcall(function() return Http:JSONDecode(readfile("VykronHub/Tests/QuestTest-TEST110-"..P.UserId..".json")) end)
+    local ok,m=pcall(function() return Http:JSONDecode(readfile("VykronHub/Tests/QuestTest-TEST111-"..P.UserId..".json")) end)
     if not ok or type(m)~="table" or m.userId~=P.UserId or m.armed~=true or type(m.expires)~="number" or m.expires<os.time() then return end
     -- Preserve the test-owned Craft and quest intent across the normal bootstrap. Restore
     -- these fields across its normal bootstrap; retain all other live preferences.
     local path="VykronHub/"..P.UserId..".json"
     local profile=Http:JSONDecode(readfile(path))
     assert(profile.userId==P.UserId and type(profile.craft)=="table","Perfil Craft indisponivel")
+    profile.craft.keyBatch=m.keyCraftBatch=="MAX" and "MAX" or "1x"
     profile.craft.activeMode=(m.activeMode=="rank" or m.activeMode=="reroll" or m.activeMode=="infusion") and m.activeMode or nil
     profile.craft.activeUID=type(m.activeUID)=="string" and #m.activeUID<=150 and m.activeUID or nil
     if type(m.questSettings)=="table" then profile.autoQuest=m.questSettings end
@@ -92,4 +93,4 @@ if E.__VykronCraftTestQueued~=build and type(queue)=="function" then
     local ok=pcall(queue,continuation)
     if ok then E.__VykronCraftTestQueued=build end
 end
-print("[VykronHub] TEST110: Dungeon mode grid: World / Events and separate Halloween Raid. Auto Execute preserves test continuity.")
+print("[VykronHub] TEST111: Auto Keys stock protection and MAX key crafting. Auto Execute preserves test continuity.")
