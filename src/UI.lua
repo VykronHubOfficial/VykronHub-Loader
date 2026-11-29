@@ -7,10 +7,10 @@ Tab.__index = Tab
 local Input = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local C = {
-    bg = Color3.fromRGB(15, 19, 29), panel = Color3.fromRGB(23, 29, 42),
-    field = Color3.fromRGB(29, 37, 53), line = Color3.fromRGB(53, 67, 89),
-    text = Color3.fromRGB(235, 240, 249), muted = Color3.fromRGB(153, 169, 191),
-    accent = Color3.fromRGB(104, 158, 255), green = Color3.fromRGB(67, 195, 142),
+    bg = Color3.fromRGB(0, 14, 23), panel = Color3.fromRGB(8, 26, 34),
+    field = Color3.fromRGB(9, 43, 57), line = Color3.fromRGB(0, 111, 131),
+    text = Color3.fromRGB(236, 246, 250), muted = Color3.fromRGB(135, 162, 172),
+    accent = Color3.fromRGB(0, 217, 255), green = Color3.fromRGB(21, 197, 113), red = Color3.fromRGB(215, 58, 58),
     warning = Color3.fromRGB(244, 192, 92),
 }
 local function make(class, properties, parent)
@@ -20,10 +20,10 @@ local function make(class, properties, parent)
     return object
 end
 local function round(object, radius)
-    make("UICorner", {CornerRadius = UDim.new(0, radius or 8)}, object)
+    make("UICorner", {CornerRadius = UDim.new(0, radius or 5)}, object)
 end
 local function outline(object, color)
-    make("UIStroke", {Color = color or C.line, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, object)
+    make("UIStroke", {Color = color or C.line, Thickness = 1, Transparency = 0.35, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, object)
 end
 local function label(parent, text, size, color)
     return make("TextLabel", {BackgroundTransparency = 1, Text = text, TextColor3 = color or C.text,
@@ -67,10 +67,13 @@ function UI:SelectTab(id)
     local chosen = self.tabs[id]
     if not chosen then return end
     self.selected = id
+    self.pageTitle.Text = chosen.button.Label.Text
+    self.pageIcon.Text = chosen.button.Icon.Text
     for key, tab in pairs(self.tabs) do
         tab.page.Visible = key == id
-        tab.button.BackgroundColor3 = key == id and C.field or C.panel
-        tab.button.TextColor3 = key == id and C.accent or C.muted
+        tab.button.BackgroundColor3 = key == id and Color3.fromRGB(0, 124, 150) or C.panel
+        tab.button.Label.TextColor3 = key == id and C.text or C.muted
+        local stroke = tab.button:FindFirstChildOfClass("UIStroke"); if stroke then stroke.Transparency = key == id and 0 or 0.85 end
     end
 end
 function UI:Minimize(value)
@@ -91,21 +94,20 @@ function UI:Layout()
     local width = math.max(240, math.min(self.width, viewport.X - 24))
     local height = math.max(260, math.min(self.height, viewport.Y - 36))
     self.main.Size = UDim2.fromOffset(width, height)
-    local compact = width < 580
-    if compact then
-        self.nav.Position = UDim2.fromOffset(12, 64)
-        self.nav.Size = UDim2.new(1, -24, 0, 38)
-        self.content.Position = UDim2.fromOffset(12, 116)
-        self.content.Size = UDim2.new(1, -24, 1, -168)
-    else
-        self.nav.Position = UDim2.fromOffset(12, 70)
-        self.nav.Size = UDim2.fromOffset(142, height - 126)
-        self.content.Position = UDim2.fromOffset(168, 70)
-        self.content.Size = UDim2.new(1, -182, 1, -126)
-    end
+    self.nav.Position = UDim2.new(0, 12, 1, -68)
+    self.nav.Size = UDim2.new(1, -24, 0, 58)
+    self.content.Position = UDim2.fromOffset(12, 108)
+    self.content.Size = UDim2.new(1, -24, 1, -230)
+    local cell = math.max(62, (width - 28) / math.max(1, #self.order))
     for index, tab in ipairs(self.order) do
-        tab.button.Position = compact and UDim2.new((index - 1) / #self.order, 2, 0, 0) or UDim2.fromOffset(0, (index - 1) * 44)
-        tab.button.Size = compact and UDim2.new(1 / #self.order, -4, 1, 0) or UDim2.new(1, 0, 0, 36)
+        tab.button.Position = UDim2.fromOffset((index - 1) * cell + 2, 3)
+        tab.button.Size = UDim2.fromOffset(cell - 4, 50)
+    end
+    self.nav.CanvasSize = UDim2.fromOffset(cell * #self.order, 0)
+    if self.badge then self.badge.Visible = width >= 390 end
+    if self.headerTitle then
+        self.headerTitle.Size = UDim2.new(1, width < 390 and -70 or -170, 0, 24)
+        self.headerSubtitle.Size = UDim2.new(1, width < 390 and -70 or -170, 0, 16)
     end
     local x = self.main.Position.X.Scale * viewport.X + self.main.Position.X.Offset
     local y = self.main.Position.Y.Scale * viewport.Y + self.main.Position.Y.Offset
@@ -115,8 +117,13 @@ function UI:Choose(title, options, current, callback)
     for _, object in ipairs(self.choices:GetChildren()) do if object:IsA("TextButton") then object:Destroy() end end
     self.modalTitle.Text = title
     for index, option in ipairs(options) do
-        local control = button(self.choices, (option.id == current and "•  " or "") .. tostring(option.label))
-        control.Size = UDim2.new(1, -8, 0, 36); control.LayoutOrder = index
+        local control = button(self.choices, "")
+        local icon = label(control, "◆", 16, C.accent); icon.Position = UDim2.fromOffset(10, 6); icon.Size = UDim2.fromOffset(26, 30)
+        local text = label(control, tostring(option.label), 13); text.Position = UDim2.fromOffset(46, 6); text.Size = UDim2.new(1, -86, 0, 30)
+        local radio = make("Frame", {Position = UDim2.new(1, -30, 0.5, -8), Size = UDim2.fromOffset(16, 16), BackgroundTransparency = 1}, control)
+        round(radio, 16); outline(radio, option.id == current and C.accent or C.muted)
+        if option.id == current then local fill = make("Frame", {Position = UDim2.fromOffset(4, 4), Size = UDim2.fromOffset(8, 8), BackgroundColor3 = C.accent, BorderSizePixel = 0}, radio); round(fill, 8) end
+        control.Size = UDim2.new(1, -8, 0, 44); control.LayoutOrder = index
         -- Once removes the short-lived callback when the option is used or destroyed.
         control.Activated:Once(function()
             self.modal.Visible = false
@@ -131,36 +138,49 @@ function UI.new(options)
         value = tonumber(value)
         return value and value == value and value > 0 and value < 10000 and value or fallback
     end
-    local self = setmetatable({connections = {}, bindings = {}, tabs = {}, order = {}, width = dimension(options.Width, 720),
-        height = dimension(options.Height, 500), destroyed = false}, UI)
+    local self = setmetatable({connections = {}, bindings = {}, tabs = {}, order = {}, width = dimension(options.Width, 500),
+        height = dimension(options.Height, 820), destroyed = false}, UI)
     local player = Players.LocalPlayer
     assert(player, "Run the interface on a client")
     local parent
     if type(gethui) == "function" then local ok, result = pcall(gethui); if ok then parent = result end end
     if not parent then parent = player:WaitForChild("PlayerGui") end
-    self.gui = make("ScreenGui", {Name = "StarterBaseGUI", ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 50}, parent)
+    self.gui = make("ScreenGui", {Name = "InterfaceShellGUI", ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 50}, parent)
     self.main = make("Frame", {Name = "Window", BackgroundColor3 = C.bg, BorderSizePixel = 0,
         Position = UDim2.new(0.5, -self.width / 2, 0.5, -self.height / 2)}, self.gui)
-    round(self.main, 12); outline(self.main)
-    local header = make("Frame", {Name = "Header", BackgroundTransparency = 1, Size = UDim2.new(1, -100, 0, 58), Active = true}, self.main)
-    local title = label(header, options.Title or "STARTER UI", 18)
-    title.Font = Enum.Font.GothamBold; title.Position = UDim2.fromOffset(18, 11); title.Size = UDim2.new(1, -24, 0, 24)
-    local subtitle = label(header, options.Subtitle or "Independent interface base", 11, C.muted)
-    subtitle.Position = UDim2.fromOffset(18, 35); subtitle.Size = UDim2.new(1, -24, 0, 18)
+    round(self.main, 6); outline(self.main, C.accent)
+    local header = make("Frame", {Name = "Header", BackgroundTransparency = 1, Size = UDim2.new(1, -88, 0, 62), Active = true}, self.main)
+    local logo = make("Frame", {Name = "Logo", Position = UDim2.fromOffset(12, 10), Size = UDim2.fromOffset(38, 38), BackgroundColor3 = C.panel, BorderSizePixel = 0}, header)
+    round(logo, 3); outline(logo, C.accent)
+    local mark = label(logo, options.Logo or "H", 26, C.accent); mark.Font = Enum.Font.GothamBold; mark.Size = UDim2.fromScale(1, 1); mark.TextXAlignment = Enum.TextXAlignment.Center
+    local title = label(header, options.Title or "MINHA HUB", 18)
+    title.Font = Enum.Font.GothamBold; title.Position = UDim2.fromOffset(60, 9); title.Size = UDim2.new(1, -170, 0, 24); title.TextWrapped = false
+    local subtitle = label(header, options.Subtitle or "S E U   P R O J E T O", 9, C.muted)
+    subtitle.Position = UDim2.fromOffset(61, 32); subtitle.Size = UDim2.new(1, -170, 0, 16)
     self.headerTitle, self.headerSubtitle = title, subtitle
+    self.badge = make("Frame", {Name = "DemoBadge", Position = UDim2.new(1, -194, 0, 10), Size = UDim2.fromOffset(108, 36), BackgroundColor3 = C.panel, BorderSizePixel = 0}, self.main)
+    round(self.badge, 3); outline(self.badge)
+    local badgeTitle = label(self.badge, "DEMO", 9, C.muted); badgeTitle.Position = UDim2.fromOffset(9, 1); badgeTitle.Size = UDim2.new(1, -18, 0, 16)
+    local dot = make("Frame", {Position = UDim2.fromOffset(10, 23), Size = UDim2.fromOffset(7, 7), BackgroundColor3 = C.green, BorderSizePixel = 0}, self.badge); round(dot, 7)
+    local badgeValue = label(self.badge, "Local", 10, C.green); badgeValue.Position = UDim2.fromOffset(23, 17); badgeValue.Size = UDim2.new(1, -30, 0, 16)
+    self.pageIcon = label(self.main, "◇", 24, C.text); self.pageIcon.Position = UDim2.fromOffset(16, 68); self.pageIcon.Size = UDim2.fromOffset(30, 28)
+    self.pageTitle = label(self.main, "ABA 1", 16); self.pageTitle.Font = Enum.Font.GothamBold; self.pageTitle.Position = UDim2.fromOffset(53, 68); self.pageTitle.Size = UDim2.new(1, -70, 0, 28)
     local minimize = button(self.main, "−"); minimize.Position = UDim2.new(1, -88, 0, 14); minimize.Size = UDim2.fromOffset(32, 30)
     local close = button(self.main, "×"); close.Position = UDim2.new(1, -48, 0, 14); close.Size = UDim2.fromOffset(32, 30)
     self:Connect(minimize.Activated, function() self:Minimize(true) end)
     self:Connect(close.Activated, function() self:Destroy() end)
-    self.restore = button(self.gui, "S")
+    self.restore = button(self.gui, "H")
     self.restore.Name = "Restore"; self.restore.Size = UDim2.fromOffset(46, 40)
     self.restore.Position = UDim2.new(0, 14, 0.5, -20); self.restore.Visible = false
     self:Connect(self.restore.Activated, function() self:Minimize(false) end)
-    self.nav = make("Frame", {Name = "Tabs", BackgroundColor3 = C.panel, BorderSizePixel = 0}, self.main); round(self.nav)
+    self.nav = make("ScrollingFrame", {Name = "Tabs", BackgroundColor3 = C.panel, BorderSizePixel = 0,
+        CanvasSize = UDim2.new(), ScrollBarThickness = 2, ScrollingDirection = Enum.ScrollingDirection.X, ScrollBarImageColor3 = C.accent}, self.main); round(self.nav, 4); outline(self.nav, C.accent)
     self.content = make("Frame", {Name = "Content", BackgroundTransparency = 1}, self.main)
-    self.status = label(self.main, "Ready", 12, C.muted)
-    self.status.Position = UDim2.new(0, 18, 1, -40); self.status.Size = UDim2.new(1, -54, 0, 28)
-    local resize = button(self.main, "◢"); resize.Position = UDim2.new(1, -29, 1, -29); resize.Size = UDim2.fromOffset(24, 24)
+    local statusPanel = make("Frame", {Name = "Activity", Position = UDim2.new(0, 12, 1, -114), Size = UDim2.new(1, -24, 0, 36), BackgroundColor3 = C.panel, BorderSizePixel = 0}, self.main)
+    round(statusPanel, 4); outline(statusPanel)
+    self.status = label(statusPanel, "Pronto", 11, C.muted)
+    self.status.Position = UDim2.fromOffset(10, 4); self.status.Size = UDim2.new(1, -20, 0, 28)
+    local resize = button(self.main, "◢"); resize.Position = UDim2.new(1, -29, 1, -29); resize.Size = UDim2.fromOffset(18, 18); resize.Position = UDim2.new(1, -19, 1, -19); resize.ZIndex = 8
     local dragging, resizing, pointer, startPosition, startSize, startInput
     local function begin(input, isResize)
         if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then return end
@@ -216,14 +236,17 @@ function UI.new(options)
     end
     return self
 end
-function UI:AddTab(id, text)
+function UI:AddTab(id, text, icon)
     assert(type(id) == "string" and not self.tabs[id], "Tab id must be unique")
     local tab = setmetatable({ui = self, count = 0}, Tab)
     tab.page = make("ScrollingFrame", {Name = id, Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0,
         AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ScrollBarThickness = 3, ScrollBarImageColor3 = C.line, Visible = false}, self.content)
     make("UIListLayout", {Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder}, tab.page)
     make("UIPadding", {PaddingRight = UDim.new(0, 7), PaddingBottom = UDim.new(0, 8)}, tab.page)
-    tab.button = button(self.nav, ""); self:Text(tab.button, text)
+    tab.button = button(self.nav, ""); tab.button.Name = id .. "Tab"
+    local tabIcon = label(tab.button, icon or "◇", 20); tabIcon.Name = "Icon"; tabIcon.Position = UDim2.new(0.5, -14, 0, 1); tabIcon.Size = UDim2.fromOffset(28, 28); tabIcon.TextXAlignment = Enum.TextXAlignment.Center
+    local tabLabel = label(tab.button, "", 10); tabLabel.Name = "Label"; tabLabel.Position = UDim2.new(0, 0, 0, 30); tabLabel.Size = UDim2.new(1, 0, 0, 17); tabLabel.TextXAlignment = Enum.TextXAlignment.Center
+    self:Text(tabLabel, text)
     self.tabs[id] = tab; self.order[#self.order + 1] = tab
     self:Connect(tab.button.Activated, function() self:SelectTab(id) end)
     self:Layout(); if not self.selected then self:SelectTab(id) end
@@ -233,7 +256,11 @@ function Tab:Row(height)
     self.count += 1
     local row = make("Frame", {Name = "Row" .. self.count, Size = UDim2.new(1, 0, 0, height or 48),
         BackgroundColor3 = C.panel, BorderSizePixel = 0, LayoutOrder = self.count}, self.page)
-    round(row)
+    round(row, 3)
+    if self.group then
+        row.BackgroundTransparency = 1
+        make("Frame", {Position = UDim2.new(0, 4, 1, -1), Size = UDim2.new(1, -8, 0, 1), BackgroundColor3 = C.line, BorderSizePixel = 0}, row)
+    else outline(row) end
     return row
 end
 function Tab:Label(text, muted)
@@ -251,20 +278,41 @@ function Tab:Button(text, callback)
     self.ui:Text(control, text); self.ui:Connect(control.Activated, function() self.ui:Safe(callback) end)
     return control
 end
-function Tab:Toggle(text, initial, callback)
-    local row = self:Row(52)
-    local caption = label(row, "", 13); caption.Position = UDim2.fromOffset(12, 8); caption.Size = UDim2.new(1, -82, 0, 36)
+function Tab:Toggle(text, initial, callback, options)
+    options = options or {}
+    local row = self:Row(62)
+    local glyph = label(row, options.Icon or "◆", 18, C.muted); glyph.Position = UDim2.fromOffset(8, 9); glyph.Size = UDim2.fromOffset(26, 28)
+    local caption = label(row, "", 12); caption.Font = Enum.Font.GothamBold; caption.Position = UDim2.fromOffset(42, 6); caption.Size = UDim2.new(1, -110, 0, 20)
     self.ui:Text(caption, text)
-    local control = button(row, ""); control.Position = UDim2.new(1, -58, 0, 14); control.Size = UDim2.fromOffset(44, 24)
-    local knob = make("Frame", {Size = UDim2.fromOffset(18, 18), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0}, control); round(knob, 18)
+    local desc = label(row, "", 11, C.muted); desc.Position = UDim2.fromOffset(42, 26); desc.Size = UDim2.new(1, -110, 0, 30)
+    self.ui:Text(desc, options.Description or "Descrição de exemplo.")
+    local control = button(row, ""); control.Position = UDim2.new(1, -52, 0, 18); control.Size = UDim2.fromOffset(38, 20)
+    round(control, 20); control:FindFirstChildOfClass("UIStroke").Transparency = 1
+    local knob = make("Frame", {Size = UDim2.fromOffset(16, 16), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0}, control); round(knob, 16)
     local value = initial == true
-    local function paint() control.BackgroundColor3 = value and C.green or C.line; knob.Position = UDim2.fromOffset(value and 23 or 3, 3) end
-    local handle = {}
-    function handle:Set(nextValue, silent) value = nextValue == true; paint(); if not silent then row:SetAttribute("Value", value); self.uiOwner:Safe(callback, value) end end
+    local function paint() control.BackgroundColor3 = value and C.green or C.red; knob.Position = UDim2.fromOffset(value and 20 or 2, 2) end
+    local handle = {uiOwner = self.ui}
+    function handle:Set(nextValue, silent) value = nextValue == true; paint(); if not silent then self.uiOwner:Safe(callback, value) end end
     function handle:Get() return value end
-    handle.uiOwner = self.ui
     self.ui:Connect(control.Activated, function() handle:Set(not value) end); paint()
     return handle
+end
+function Tab:Section(text, collapsed)
+    local outer = self:Row(0); outer.Name = "Section" .. self.count; outer.AutomaticSize = Enum.AutomaticSize.Y
+    local header = button(outer, ""); header.Position = UDim2.fromOffset(7, 5); header.Size = UDim2.new(1, -14, 0, 34); header.BackgroundColor3 = Color3.fromRGB(8, 43, 54)
+    local caption = label(header, "", 12); caption.Font = Enum.Font.GothamBold; caption.Position = UDim2.fromOffset(10, 0); caption.Size = UDim2.new(1, -44, 1, 0); self.ui:Text(caption, text)
+    local arrow = label(header, "⌄", 20, C.accent); arrow.Position = UDim2.new(1, -27, 0, 0); arrow.Size = UDim2.fromOffset(20, 34)
+    local body = make("Frame", {Name = "Body", Position = UDim2.fromOffset(6, 45), Size = UDim2.new(1, -12, 0, 0), BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.Y}, outer)
+    make("UIListLayout", {SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 2)}, body)
+    make("UIPadding", {PaddingBottom = UDim.new(0, 8)}, body)
+    local hidden = collapsed == true
+    local function paint()
+        body.Visible = not hidden; arrow.Text = hidden and "›" or "⌄"
+        outer.AutomaticSize = hidden and Enum.AutomaticSize.None or Enum.AutomaticSize.Y
+        outer.Size = UDim2.new(1, 0, 0, hidden and 44 or 0)
+    end
+    self.ui:Connect(header.Activated, function() hidden = not hidden; paint() end); paint()
+    return setmetatable({ui = self.ui, page = body, count = 0, group = true, outer = outer}, Tab)
 end
 function Tab:Input(text, initial, callback)
     local row = self:Row(82)

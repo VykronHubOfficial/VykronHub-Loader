@@ -1,7 +1,9 @@
-# Starter UI
+# Interface shell
 
-Independent generic Roblox interface base. This branch contains only the new base and its neutral demo.
+Current demo: InterfaceShell.lua. Share Casca-Interface-Fontes.zip.
 
-Run StarterBase.lua. Share StarterBase-Fontes.zip, or edit src/UI.lua, src/Settings.lua and demo.lua, then run python build.py. No game automation or network requests. Local file preferences are optional.
+Independent vertical dark/cyan visual shell: generic header, DEMO Local badge, seven bottom tabs, collapsible sections, toggles, fields and pickers. Placeholder names and local example callbacks only.
 
-See LEIA-ME.txt for the component API and editing instructions.
+Edit src/UI.lua and demo.lua, then python build.py. Local preferences use InterfaceShell/preferences-USERID.json. No loader, authentication, gameplay data, remote calls or network requests.
+
+StarterBase.lua and its original ZIP are the older neutral prototype; the current visual shell is InterfaceShell.lua.

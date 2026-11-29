@@ -1,43 +1,50 @@
-STARTER UI — BASE INDEPENDENTE
+CASCA DE INTERFACE — VISUAL VERTICAL CIANO
 
-PARA EXPERIMENTAR
-Execute o conteúdo de StarterBase.lua no cliente Roblox. A demonstração
-abre uma interface com3 abas, botões, switch, campo, seletor e status.
-Right Ctrl minimiza/restaura; também há botão de restauração para toque.
-Arraste pelo cabeçalho e redimensione pelo canto inferior direito.
-Executar novamente substitui somente a instância anterior desta base.
+EXECUTAR
+Execute InterfaceShell.lua no cliente Roblox.
+Janela vertical, cabeçalho com logo/título editáveis, indicador DEMO Local,
+sete abas inferiores, painéis com categorias recolhíveis, switches vermelho/
+verde, campos, seletores e botões de exemplo. Funciona com mouse e toque.
+Right Ctrl ou botão – minimiza; H restaura; X fecha somente esta interface.
 
-PARA COMPARTILHAR
-Envie StarterBase-Fontes.zip. Ele contém apenas estes arquivos novos.
-src/UI.lua: biblioteca genérica de interface.
-src/Settings.lua: preferências locais opcionais.
-demo.lua: exemplos neutros, separados da biblioteca.
-StarterBase.lua: versão montada para executar em um único arquivo.
-build.py: monta novamente o executável e o ZIP com Python3.
+COMPARTILHAR
+Envie Casca-Interface-Fontes.zip. O ZIP tem somente a casca nova:
+src/UI.lua, src/Settings.lua, demo.lua, build.py, este README e InterfaceShell.lua.
 
-PARA EDITAR
-1. Altere título, cores e componentes em src/UI.lua e os exemplos em demo.lua.
-2. Crie suas abas com app:AddTab("id", "Nome").
-3. Use tab:Button, tab:Toggle, tab:Input, tab:Select e tab:Label.
-4. Ligue suas próprias funções aos callbacks. app:SetStatus(texto, "success")
-   ou "warning" atualiza a mensagem; app:Destroy() remove a interface.
-5. Rode python build.py para gerar StarterBase.lua e StarterBase-Fontes.zip.
+EDITAR
+Troque Title, Logo e Subtitle no início de demo.lua.
+Troque os nomes das abas e opções nesse mesmo arquivo.
+UI.lua contém os componentes e o tema; Settings.lua contém preferências locais.
+As cores e a disposição visual seguem uma referência; a implementação é
+independente. Nenhum módulo de lógica de outra Hub é importado ou necessário.
 
-EXEMPLO
-local minhaAba = app:AddTab("exemplo", "Minha aba")
-minhaAba:Button("Meu botão", function()
-    app:SetStatus("Funcionou", "success")
-end)
-minhaAba:Toggle("Minha opção", false, function(enabled)
+API
+local aba = app:AddTab("minhaAba", "Minha aba", "◇")
+local categoria = aba:Section("MINHA CATEGORIA")
+categoria:Toggle("Minha opção", false, function(enabled)
     app:SetStatus(enabled and "Ligado" or "Desligado")
+end, {Icon="◆", Description="Descrição da sua opção."})
+categoria:Button("Meu botão", function()
+    app:SetStatus("Botão clicado", "success")
 end)
+categoria:Input("Meu campo", "0", function(text)
+    app:SetStatus("Valor: " .. text)
+end)
+categoria:Select("Minha lista", {{id="A", label="Opção A"}}, "A", function(id)
+    app:SetStatus("Escolhido: " .. id)
+end)
+
+GERAR NOVAMENTE
+python build.py
+Gera InterfaceShell.lua e Casca-Interface-Fontes.zip.
 
 PREFERÊNCIAS
-Idioma, geometria e exemplos ficam em StarterBase/preferences-USERID.json
-quando o ambiente oferece readfile/writefile. Sem essas funções, a UI
-continua operando com preferências apenas em memória nesta sessão.
+InterfaceShell/preferences-USERID.json guarda somente idioma, geometria,
+texto e switches da demonstração. Sem suporte a arquivos, continua em memória.
+Não lê pastas de outra Hub.
 
 CONTEÚDO
-Código próprio de interface e exemplos. Não inclui automações, remotes,
-dados de jogo, assets de lojas, key server, licença ou marca de outra Hub.
-Não executa downloads nem envia mensagens ou informações pela rede.
+Somente interface, navegação, componentes e callbacks neutros de demonstração.
+Não inclui loader, validação de keys, tokens, autenticação, URLs de serviços,
+remotes, dados do jogo, assets específicos, compras, farm ou outras automações.
+Não faz downloads nem chamadas de rede.
