@@ -1,4 +1,4 @@
--- Licensed TEST120 bootstrap; preserves the normal key flow and installs local test continuity.
+-- Licensed TEST122 bootstrap; preserves the normal key flow and installs local test continuity.
 local env=getgenv()
 local function licensed()
     local ok,result=pcall(function() return env.__VykronHubLicense and env.__VykronHubLicense:isValid() end)
@@ -18,12 +18,12 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/155d76a700f2ee77879c7bcaf71c135256882f8d/"
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test-quests/"
 local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test68")
-assert(runtime:find("VYKRON-PARTY-PLAY-2.0-TEST120-20261130",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+assert(runtime:find("VYKRON-FORGE-2.0-TEST122-20261130",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
 local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test68")
-assert(starter:find("TEST120",1,true),"Starter de teste ainda nao atualizado.")
+assert(starter:find("TEST122",1,true),"Starter de teste ainda nao atualizado.")
 writefile("VykronHub/Tests/Arise-2.0-test68.lua",runtime)
 writefile("VykronHub/Tests/Iniciar-teste-2.0-test68.lua",starter)
 assert(loadstring(starter))()
-print("[VykronHub TEST120] Party controls, confirmed group barriers and 60-second solo recovery. Keep Auto Execute enabled for test continuity.")
+print("[VykronHub TEST122] Craft Forge: gem grid, native Arts and per-weapon Rune targets. Keep Auto Execute enabled for test continuity.")
