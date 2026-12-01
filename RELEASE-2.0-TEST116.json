@@ -1,0 +1,69 @@
+{
+  "build": "TEST116",
+  "source_commit": "e73ffcb62d29550f9c066a474ade2622bd1a7307",
+  "groups_run": 91,
+  "groups_passed": 83,
+  "preexisting_failures": [
+    {
+      "name": "atualizacao_12_test.py",
+      "also_failed_TEST115": true,
+      "detail": "PASS 29 Gear Tome integration checks\n\nC:/Users/guilh/AppData/Local/Temp/tmpxtsyd9xj.luau:237: attempt to index nil with 'Events'\nstacktrace:\nC:/Users/guilh/AppData/Local/Temp/tmpxtsyd9xj.luau:237\nC:/Users/guilh/AppData/Local/Temp/tmpxtsyd9xj.luau:1011\nPASS 27 guild summon checks using native quota and permission functions\nPASS 46 Dedu/Winter checks including production coordinator\n"
+    },
+    {
+      "name": "boot_test.py",
+      "also_failed_TEST115": true,
+      "detail": "Enabled', 'limitBreakerKamishRequested', 'limitBreakerLocalAllows', 'limitBreakerPortalEnabled', 'limitBreakerPortalOwnsRun', 'limitBreakerPortalRequested', 'limitBreakerStormEnabled', 'limitBreakerStormRequested', 'limitBreakerWorldBossRequested', 'loadUpgradesLocal', 'maskName', 'modePickerPolicy', 'moveTrialCard', 'nativeModeRestartActive', 'nativeReplayDiagnostics', 'navigation', 'navigationPath', 'noticeColor', 'noticeSeverity', 'persistModeEditor', 'persistNavigation', 'placeFarmRoot', 'priorityDrag', 'probeWorldBoss', 'protectControlText', 'questFixedIslandOptions', 'questIslandCenter', 'questProgressRecord', 'questTrialRefillEnded', 'questTrialRefillPending', 'reconcileBuyReceipts', 'refreshAutomationPauseNotices', 'refreshBuyGrid', 'refreshBuyPriorityNotice', 'refreshBuyVisibility', 'refreshExplanationText', 'refreshLanguageCatalog', 'refreshVisibleUI', 'replayInstance', 'resetBuyFilters', 'restoreArenaSummon', 'restoreHubScroll', 'restoreKamishSummon', 'restoreUpgrades', 'selectModeCategory', 'shadowIndexDestroy', 'skillTree', 'stormControl', 'syncKeyAFK', 'teamSwitchContext', 'teamSwitchFloorReady', 'teamSwitchRun', 'teamSwitchStart', 'themes', 'tickUI', 'ticketRefillNotice', 'trialScanInterval', 'trialVoteStep', 'uiPerformance', 'uiRefreshMetrics', 'uiVisible', 'upgradeAutomation', 'upgrades', 'utilityCurrentTeamName', 'utilityTeamLabel']\n  ✔ Auto Sell completo exporta recuperação e passo real\nTraceback (most recent call last):\n  File \"C:\\Users\\guilh\\Documents\\Codex\\2026-11-30\\vo\\work\\upgrade-source\\tests\\boot_test.py\", line 232, in <module>\n    ok(all(tv[k] == tn[k] for k in tv if k not in STATE_REMOVIDAS), 'state: o tipo de cada chave antiga é o mesmo')\n       ^^^\n  File \"C:\\Users\\guilh\\Documents\\Codex\\2026-11-30\\vo\\work\\upgrade-source\\tests\\boot_test.py\", line 232, in <genexpr>\n    ok(all(tv[k] == tn[k] for k in tv if k not in STATE_REMOVIDAS), 'state: o tipo de cada chave antiga é o mesmo')\n                    ~~^^^\nKeyError: 'questPurchaseBackfill'\n"
+    },
+    {
+      "name": "giants_choice_test.py",
+      "also_failed_TEST115": true,
+      "detail": "\nC:/Users/guilh/AppData/Local/Temp/tmpynzlkil1.luau:582: attempt to index nil with 'utilities'\nstacktrace:\nC:/Users/guilh/AppData/Local/Temp/tmpynzlkil1.luau:582 function nearest\nC:/Users/guilh/AppData/Local/Temp/tmpynzlkil1.luau:901\n"
+    },
+    {
+      "name": "globais_test.py",
+      "also_failed_TEST115": true,
+      "detail": "  ✘ nenhum nome global novo no hub novo (53 nomes globais usados; antes 49) — NOVOS: ['Random', 'castlePortal', 'unpack']\n  ✔ nenhum nome global deixou de ser usado\n  ✘ acessos globais iguais à referência 1.2 mais os deltas exatos documentados de navegação/catálogo/categorias 1.3\n\n2 falha(s)\n"
+    },
+    {
+      "name": "idiomas_test.py",
+      "also_failed_TEST115": true,
+      "detail": "  ✘ catálogo idêntico à produção 1.2 aprovada, incluindo novas mensagens\n  ✘ lógica de tradução idêntica à produção 1.2 aprovada\n  ✔ 968 frases do catálogo encontradas\n  ✔ 14526 traduções comparadas (3 idiomas × frases e variações): 0 diferenças\n\n2 falha(s)\n"
+    },
+    {
+      "name": "modos_logica_test.py",
+      "also_failed_TEST115": true,
+      "detail": "  ✔ future-raid-entry.lua: «(mode.keyLabel == \"item\" and (info and info.Name or id) or d»\n  ✔ future-raid-entry.lua: «if mode.minRank and (tonumber(clientData.Get(\"Rank\")) or 0) »\n  ✔ future-raid-entry.lua: «return false, mode.minRankMessage»\n  ✔ hospital-replay.lua: «if not inside and mode.entryWorld then»\n  ✔ hospital-replay.lua: «local destination = mode.entryWorld»\n  ✔ entry-pacing.lua: «if mode.keys or mode.gate or mode.entryWorld then»\n  ✔ entry-pacing.lua: «if mode.gate then dungeonHint.Text»\n  ✔ modos.lua: «if mode.gate then text =»\n  ✘ movimento.lua: «dungeon.enabled and dungeonMode().gate and not insideDungeon»\n  ✔ entry-pacing: as 2 linhas \"if mode.id == trickortreat then\" (rótulo e seletor) viraram mode.gate\n  ✘ ids de modo fixos só onde declarado (16 linhas em 9 arquivos)\n     sobrou: src/politicas/recurring-quests-policy.lua:17: EclipseCourtClear={kind=\"mode\",activity=\"eclipse\",mode=\"eclipse\"},\n     sobrou: src/politicas/recurring-quests-policy.lua:41: if job.mode==\"eclipse\" then return map==\"EclipseCourtRaid\" end\n     sobrou: src/dungeon/mode-picker-policy.lua:6: api.events={\"halloween\",\"hospital\",\"trickortreat\",\"manor\",\"eclipse\",\"architect\",\"dragon\"}\n     sobrou: src/dungeon/entry-readiness.lua:40: if mode~=\"architect\" and mode~=\"dragon\" then return nil end\n     sobrou: src/dungeon/entry-readiness.lua:43: return world and world:FindFirstChild(mode==\"dragon\" and \"DragonMonarchRaid\" or \"ArchitectDungeon\")\n  ✔ nenhum \"mode.id == trickortreat/manor/architect/eclipse\" sobrou nos controladores\n  ✔ o bloco novo de entrada de raid não consulta mais o id do modo\n  ✔ raidKeyOptions + raidCanEnter: 21504 comparações (1344 cenários x 16 modos), 0 diferenças\n  ✔ o teste exercita os dois lados: 16244 entradas liberadas e 5260 bloqueadas\n  ✘ expressões trocadas: 16 modos + 5 ids extras (desconhecido, nulo), 0 diferenças\n\n3 falha(s)\n"
+    },
+    {
+      "name": "modos_test.py",
+      "also_failed_TEST115": true,
+      "detail": "  ✘ registro + 16 arquivos de modo na montagem (achei 20)\n  ✔ tabelas com 16 modos, 5 controles de velocidade, 4 replays (igual ao original)\n  ✔ exatamente os 6 campos novos declarados (e com os valores certos)\n  ✘ comparação campo a campo e na mesma ordem (tirando os campos novos declarados): 7 diferenças\nEXTRAS\t6\nDIFERENTE\tdungeonModes.11.map: só no novo\nDIFERENTE\tdungeonModes.17: só no novo\nDIFERENTE\tdungeonModes.18: só no novo\nDIFERENTE\tdungeonModes.19: só no novo\nDIFERENTE\tmiscModes.3.values.4: só no novo\nRESULTADO\t16\t5\t4\t7\n\n\n2 falha(s)\n"
+    },
+    {
+      "name": "partes_test.py",
+      "also_failed_TEST115": true,
+      "detail": "): 7 variáveis, lista da parte = lista do nucleo\n        {'noordem': True, 'iguais_h': True, 'dif': ['paint'], 'bons': True, 'mutaveis': [], 'antes': True}\n  ✘ src/ui/abas/farm/kamish-summon.lua: não registra state.hubParts.<nome>\n  ✘ src/ui/abas/farm/quests.lua: não registra state.hubParts.<nome>\n  ✔ farmRebirth     (rebirth.lua): 12 variáveis, lista da parte = lista do nucleo\n  ✔ atalho          (atalho.lua): 5 variáveis, lista da parte = lista do nucleo\n  ✘ src/ui/abas/misc/free-camera.lua: não registra state.hubParts.<nome>\n  ✔ limitBreak      (limit-break.lua): 6 variáveis, lista da parte = lista do nucleo\n  ✘ src/ui/abas/misc/mask-name.lua: não registra state.hubParts.<nome>\n  ✔ panico          (panico.lua): 4 variáveis, lista da parte = lista do nucleo\n  ✘ src/ui/abas/misc/shadow-index-destroy.lua: não registra state.hubParts.<nome>\n  ✔ tamanhoJanela   (tamanho-janela.lua): 7 variáveis, lista da parte = lista do nucleo\n  ✘ src/ui/abas/misc/themes.lua: não registra state.hubParts.<nome>\n  ✔ responsivo      (responsivo.lua): 7 variáveis, lista da parte = lista do nucleo\n  ✔ abasTrade       (abas-trade.lua): 5 variáveis, lista da parte = lista do nucleo; leitor para ['getCurrent']\n  ✘ autoBuy         (auto-buy.lua): 14 variáveis, lista da parte = lista do nucleo\n        {'noordem': True, 'iguais_h': True, 'dif': ['paint'], 'bons': True, 'mutaveis': [], 'antes': True}\n  ✘ src/ui/abas/skill-tree.lua: não registra state.hubParts.<nome>\n  ✘ src/ui/abas/upgrades.lua: não registra state.hubParts.<nome>\nTraceback (most recent call last):\n  File \"C:\\Users\\guilh\\Documents\\Codex\\2026-11-30\\vo\\work\\upgrade-source\\tests\\partes_test.py\", line 75, in <module>\n    ok(set(chamadas) == {re.search(r'state\\.hubParts\\.(\\w+) = ', rd(*a.split('/'))).group(1) for a in arqs}, 'toda chamada do nucleo tem arquivo, e todo arquivo é chamado')\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'group'\n"
+    }
+  ],
+  "new_failures": [],
+  "note": "90 groups run together; ofuscar_test.py passed separately, sequentially, before the protected build.",
+  "focused_checks": 45,
+  "theme_checks": 57,
+  "live_catalog": {
+    "gachas": 26,
+    "token_upgraders": 20,
+    "ascension_targets": 4,
+    "shop_items": 196
+  },
+  "live_spending_tested": false,
+  "live_spending_reason": "New automations remained off during interface and catalog inspection.",
+  "protected_compile": true,
+  "protection": "Weak",
+  "protected_sha256": "6870a46dc0b3ee1471c4489bee5289057681059858e3150cf2f2c517977a945a",
+  "protected_bytes": 2447339,
+  "raw_sha256": "08a476c376375c8c72356d57854338f24f5fa44134a971132cc1e82d3cbb094a",
+  "runtime_commit": "ad70508ec529ace44ff01a7bae71dc2276541916",
+  "source_branch": "test/upgrades-shops-116",
+  "runtime_branch": "test-quests",
+  "rollback_loader_commit": "066b0053773e8d7e26d2104744a2a4fa88cb73d4"
+}
