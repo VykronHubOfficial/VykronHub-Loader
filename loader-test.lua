@@ -1,4 +1,8 @@
 -- Licensed TEST129 bootstrap; preserves the normal key flow and installs local test continuity.
+if game.GameId~=7074860883 then
+    assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test-quests/loader-library-test.lua")))()
+    return
+end
 local env=getgenv()
 local function licensed()
     local ok,result=pcall(function() return env.__VykronHubLicense and env.__VykronHubLicense:isValid() end)
