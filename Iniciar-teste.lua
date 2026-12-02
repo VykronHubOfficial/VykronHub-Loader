@@ -1,9 +1,9 @@
--- Local Craft TEST132; waits for the normal licensed loader after each teleport.
+-- Local Craft TEST133; waits for the normal licensed loader after each teleport.
 local E=getgenv()
 local P=game:GetService("Players").LocalPlayer
 local Http=game:GetService("HttpService")
-local build="VYKRON-TRIAL-TEAM-GATE-2.0-TEST132-20261201"
-local marker="VykronHub/Tests/QuestTest-TEST132-"..P.UserId..".json"
+local build="VYKRON-GATE-SIGIL-2.0-TEST133-20261202"
+local marker="VykronHub/Tests/QuestTest-TEST133-"..P.UserId..".json"
 local valid,licensed=pcall(function() return E.__VykronHubLicense:isValid() end)
 assert(valid and licensed,"Execute primeiro o loader normal com sua key valida.")
 if type(E.VykronCraftTestStop)=="function" then E.VykronCraftTestStop() end
@@ -12,7 +12,7 @@ if not h or h.state.build~=build then
     assert(loadstring(readfile("VykronHub/Tests/Arise-2.0-test68.lua")))()
     h=assert(E.__VykronHub)
 end
-assert(h.state.build==build,"TEST132 nao carregada.")
+assert(h.state.build==build,"TEST133 nao carregada.")
 -- Use the controller's supported registration API so renewal and revocation
 -- stay attached to the test runtime, rather than its retired production handle.
 local auth=E.__VykronHubLicense
@@ -27,7 +27,7 @@ local function checkpoint()
     if stopped or h.state.stopped then return end
     h.state.craftPersistenceStep()
     local encoded=Http:JSONEncode({userId=P.UserId,armed=true,expires=expires,
-        forgeSettings=h.state.craft.forge,partySettings=h.dungeon and h.dungeon.party,keyCraftBatch=h.state.craft.keyBatch,kamishSummon=h.state.kamishSummon,arenaSummon=h.state.arenaSummon,gauntletSettings=h.dungeon and h.dungeon.gauntlet,halloweenKey=h.dungeon and h.dungeon.raidKeys and h.dungeon.raidKeys.halloween,speedSelectedMode=h.state.speedSelectedMode,riftSettings=h.dungeon and h.dungeon.rift,selectedMode=h.dungeon and h.dungeon.mode,riftEnabled=h.dungeon and h.dungeon.enabled,activeMode=h.state.craft.activeMode,activeUID=h.state.craft.activeUID,resetQuests=h.autoQuest.resetQuests,resetPending=h.autoQuest.resetPending,resetInterval=h.autoQuest.resetInterval,resetDue=h.autoQuest.resetDue,nativeAFK=h.autoQuest.nativeAFK,questSettings=h.autoQuest})
+        forgeSettings=h.state.craft.forge,partySettings=h.dungeon and h.dungeon.party,keyCraftBatch=h.state.craft.keyBatch,gateSigil=h.state.gateSigil,kamishSummon=h.state.kamishSummon,arenaSummon=h.state.arenaSummon,gauntletSettings=h.dungeon and h.dungeon.gauntlet,halloweenKey=h.dungeon and h.dungeon.raidKeys and h.dungeon.raidKeys.halloween,speedSelectedMode=h.state.speedSelectedMode,riftSettings=h.dungeon and h.dungeon.rift,selectedMode=h.dungeon and h.dungeon.mode,riftEnabled=h.dungeon and h.dungeon.enabled,activeMode=h.state.craft.activeMode,activeUID=h.state.craft.activeUID,resetQuests=h.autoQuest.resetQuests,resetPending=h.autoQuest.resetPending,resetInterval=h.autoQuest.resetInterval,resetDue=h.autoQuest.resetDue,nativeAFK=h.autoQuest.nativeAFK,questSettings=h.autoQuest})
     if encoded~=lastSnapshot then writefile(marker,encoded);lastSnapshot=encoded end
 end
 checkpoint()
@@ -60,7 +60,7 @@ task.spawn(function()
         if not ready then task.wait(0.5) end
     until ready or os.clock()>=deadline
     if not ready then return end
-    local ok,m=pcall(function() return Http:JSONDecode(readfile("VykronHub/Tests/QuestTest-TEST132-"..P.UserId..".json")) end)
+    local ok,m=pcall(function() return Http:JSONDecode(readfile("VykronHub/Tests/QuestTest-TEST133-"..P.UserId..".json")) end)
     if not ok or type(m)~="table" or m.userId~=P.UserId or m.armed~=true or type(m.expires)~="number" or m.expires<os.time() then return end
     -- Preserve the test-owned Craft and quest intent across the normal bootstrap. Restore
     -- these fields across its normal bootstrap; retain all other live preferences.
@@ -73,6 +73,7 @@ task.spawn(function()
     if type(m.questSettings)=="table" then profile.autoQuest=m.questSettings end
     if type(m.arenaSummon)=="table" then profile.arenaSummon=m.arenaSummon end
     if type(m.kamishSummon)=="table" then profile.kamishSummon=m.kamishSummon end
+    if type(m.gateSigil)=="table" then profile.gateSigil=m.gateSigil end
     if type(m.forgeSettings)=="table" then profile.craft.forge=m.forgeSettings end
     if type(m.partySettings)=="table" then profile.dungeon=profile.dungeon or {};profile.dungeon.party=m.partySettings end
     if type(m.gauntletSettings)=="table" then
@@ -95,4 +96,4 @@ if E.__VykronCraftTestQueued~=build and type(queue)=="function" then
     local ok=pcall(queue,continuation)
     if ok then E.__VykronCraftTestQueued=build end
 end
-print("[VykronHub] TEST132: Portable partial Hub settings sharing. Auto Execute preserves test continuity.")
+print("[VykronHub] TEST133: Auto Gate Sigil and Dungeon Status placement. Auto Execute preserves test continuity.")
