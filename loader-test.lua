@@ -1,6 +1,6 @@
--- Licensed TEST133 bootstrap; preserves the normal key flow and installs local test continuity.
+-- Licensed TEST134 bootstrap; preserves the normal key flow and installs local test continuity.
 if game.GameId~=7074860883 then
-    assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/3a20a77fb08a27cf0d71a93093ea330b7867cfa7/loader-library-test.lua")))()
+    assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test-quests/loader-library-test.lua")))()
     return
 end
 local env=getgenv()
@@ -22,12 +22,12 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/3a20a77fb08a27cf0d71a93093ea330b7867cfa7/"
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test-quests/"
 local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test68")
-assert(runtime:find("VYKRON-GATE-SIGIL-2.0-TEST133-20261202",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+assert(runtime:find("VYKRON-GATE-PRIORITY-2.0-TEST134-20261202",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
 local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test68")
-assert(starter:find("TEST133",1,true),"Starter de teste ainda nao atualizado.")
+assert(starter:find("TEST134",1,true),"Starter de teste ainda nao atualizado.")
 writefile("VykronHub/Tests/Arise-2.0-test68.lua",runtime)
 writefile("VykronHub/Tests/Iniciar-teste-2.0-test68.lua",starter)
 assert(loadstring(starter))()
-print("[VykronHub TEST133] Portable partial Hub settings sharing. Keep Auto Execute enabled for test continuity.")
+print("[VykronHub TEST134] Portable partial Hub settings sharing. Keep Auto Execute enabled for test continuity.")
