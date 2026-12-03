@@ -172,7 +172,7 @@ local function networkNote(route,result,transport,started,status,part)
         elapsed=math.floor((os.clock()-started)*1000),status=tonumber(status) or 0,
         part=part or (env.__VykronHubLoaderStatus or {}).part,parts=(env.__VykronHubLoaderStatus or {}).parts}
     if #networkHistory>20 then table.remove(networkHistory,1) end
-    local report={version="LOADER-PROGRESS-140",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
+    local report={version="LOADER-UX-141",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
     env.__VykronHubLoaderNetwork=report
     pcall(function() writefile("VykronHub/loader-network.json",Http:JSONEncode(report)) end)
 end
@@ -237,7 +237,7 @@ local function hideFallbackWhenLoaded(image, fallback)
     image:GetPropertyChangedSignal("IsLoaded"):Connect(update)
     update()
 end
-local panel = create("Frame", gui, {Size = UDim2.fromOffset(460, 460),
+local panel = create("Frame", gui, {Size = UDim2.fromOffset(460, 520),
     Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5),
     BackgroundColor3 = Color3.fromRGB(7, 20, 33), BorderSizePixel = 0})
 round(panel, 18)
@@ -245,7 +245,7 @@ create("UIStroke", panel, {Color = Color3.fromRGB(25, 98, 117), Thickness = 1, T
 local scale = create("UIScale", panel, {Scale = 1})
 local function fit()
     local camera = workspace.CurrentCamera
-    if camera then scale.Scale = math.max(0.1, math.min(1, (camera.ViewportSize.X - 24) / 460, (camera.ViewportSize.Y - 24) / 460)) end
+    if camera then scale.Scale = math.max(0.1, math.min(1, (camera.ViewportSize.X - 24) / 460, (camera.ViewportSize.Y - 24) / 520)) end
 end
 fit()
 local fitConnection = RunService.Heartbeat:Connect(fit)
@@ -327,19 +327,56 @@ local button = create("TextButton", panel, {Position = UDim2.fromOffset(24, 289)
     Text = "VALIDAR E ENTRAR", Font = Enum.Font.GothamBold, TextSize = 14,
     TextColor3 = Color3.fromRGB(1, 24, 35), BackgroundColor3 = cyan, BorderSizePixel = 0})
 round(button, 9)
-local status = label(panel, "O prazo começa no primeiro uso da key.", 24, 343, 412, 48, 12, muted)
+local status = label(panel, "O prazo começa no primeiro uso da key.", 24, 354, 412, 46, 13, muted)
 status.TextWrapped = true
+-- LOADER UX 141: user-facing progress; diagnostics never contain credentials.
+local UX={running=false,mode="idle",fraction=nil,animation=0,errorCode=nil}
+local track=create("Frame",panel,{Name="LoadProgress",Position=UDim2.fromOffset(24,344),Size=UDim2.fromOffset(412,5),BackgroundColor3=Color3.fromRGB(20,45,60),BorderSizePixel=0,ClipsDescendants=true,Visible=false});round(track,3)
+local fill=create("Frame",track,{Name="Fill",Size=UDim2.fromScale(0.25,1),BackgroundColor3=cyan,BorderSizePixel=0});round(fill,3)
+local notice=label(panel,"",24,403,412,40,12,Color3.fromRGB(255,197,67));notice.TextWrapped=true
+local copyDiagnostic=create("TextButton",panel,{Name="CopyDiagnostic",Position=UDim2.fromOffset(24,451),Size=UDim2.fromOffset(206,30),Text="Copiar diagnostico",TextSize=12,Font=Enum.Font.GothamMedium,TextColor3=cyan,BackgroundColor3=Color3.fromRGB(12,34,50),BorderSizePixel=0,Visible=false});round(copyDiagnostic,6);create("UIStroke",copyDiagnostic,{Color=Color3.fromRGB(25,98,117),Thickness=1})
+local function loaderView(mode,message,fraction)
+    UX.mode=mode;UX.running=mode~="error";UX.fraction=fraction
+    copyDiagnostic.Visible=mode=="error";track.Visible=mode~="error"
+    status.TextColor3=mode=="error"and Color3.fromRGB(255,94,94)or muted
+    if message then status.Text=message end
+    local titles={checking="VALIDANDO...",download="BAIXANDO...",integrity="CONFERINDO...",opening="ABRINDO...",error="TENTAR NOVAMENTE"}
+    button.Text=titles[mode]or"VALIDANDO...";button.Active=mode=="error"
+    if fraction then fill.Position=UDim2.fromScale(0,0);fill.Size=UDim2.fromScale(math.clamp(fraction,0,1),1)end
+end
+local function compatibilityNotice(saved)
+    notice.Text=saved and "Usando o modo de compatibilidade que funcionou neste aparelho."or"A conexao esta demorando. Tentando outra forma de download..."
+end
+local animation=RunService.Heartbeat:Connect(function(dt)
+    if UX.running and gui.Enabled and track.Visible and UX.fraction==nil then
+        UX.animation=(UX.animation+(tonumber(dt)or 0.016)*0.6)%1
+        fill.Size=UDim2.fromScale(0.25,1);fill.Position=UDim2.fromScale(UX.animation*1.25-0.25,0)
+    end
+end)
+gui.Destroying:Connect(function()animation:Disconnect()end)
+copyDiagnostic.Activated:Connect(function()
+    local rows={};local report=env.__VykronHubLoaderNetwork or{}
+    local function word(v)return type(v)=="string"and v:match("^[%w_./%-]+$")and v:sub(1,80)or nil end
+    for _,r in ipairs(type(report.requests)=="table"and report.requests or{})do
+        if type(r)=="table"then rows[#rows+1]={stage=word(r.stage),result=word(r.result),transport=word(r.transport),status=tonumber(r.status),elapsed=tonumber(r.elapsed),part=tonumber(r.part),parts=tonumber(r.parts)}end
+    end
+    local data=Http:JSONEncode({version="LOADER-UX-141",gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
+    local saved=pcall(writefile,"VykronHub/loader-diagnostic.json",data)
+    local copied=type(setclipboard)=="function"and pcall(setclipboard,data)
+    notice.Text=copied and "Diagnostico copiado. Envie para o suporte."or saved and "Diagnostico salvo em VykronHub/loader-diagnostic.json."or"Nao foi possivel copiar ou salvar o diagnostico."
+end)
+-- END LOADER UX 141
 eye.Activated:Connect(function()
     hideKey = not hideKey
     preferences.hideKey = hideKey
     updateKeyMask()
     local saved = pcall(function()
         if type(makefolder) == "function" then pcall(makefolder, "VykronHub") end
-        writefile("VykronHub/loader-ui.json", Http:JSONEncode({hideKey = hideKey,language = preferences.language}))
+        writefile("VykronHub/loader-ui.json", Http:JSONEncode(preferences))
     end)
     if not saved then status.Text = "Preferência aplicada nesta sessão; não foi possível salvar." end
 end)
-local discord = create("TextButton", panel, {Position = UDim2.fromOffset(156, 391), Size = UDim2.fromOffset(148, 28),
+local discord = create("TextButton", panel, {Position = UDim2.fromOffset(274, 452), Size = UDim2.fromOffset(148, 28),
     Text = "", BackgroundTransparency = 1})
 local discordArt = artwork(discord, "DiscordIcon", "134120255785711", 2, 0, 32, 28)
 -- The uploaded asset has a public thumbnail even when raw image delivery is restricted.
@@ -362,7 +399,7 @@ discord.Activated:Connect(function()
         status.Text = "Convite copiado. Cole no navegador ou no Discord."
     else status.Text = DISCORD_INVITE end
 end)
-label(panel, "Sua key salva será validada automaticamente.", 24, 426, 412, 16, 10, muted)
+label(panel, "Sua key salva será validada automaticamente.", 24, 493, 412, 16, 10, muted)
 -- LOADER-EN-PT-TEST1. Never localize TextBox.Text: it may contain a license key.
 local function installLoaderLocale(root, preferences, persist)
     local english={
@@ -427,7 +464,18 @@ local function installLoaderLocale(root, preferences, persist)
     english["O download da hub veio incompleto ou alterado. Tente novamente."]="The hub download was incomplete or changed. Try again."
     english["A conferencia do arquivo demorou demais. Tente novamente."]="File verification took too long. Please try again."
     english["Etapa 3/3 · Arquivo conferido. Abrindo a hub..."]="Step 3/3 · File verified. Opening the hub..."
+    local added={
+      ["TENTAR NOVAMENTE"]="TRY AGAIN",["BAIXANDO..."]="DOWNLOADING...",["CONFERINDO..."]="VERIFYING...",["ABRINDO..."]="OPENING...",["Copiar diagnostico"]="Copy diagnostics",
+      ["Verificando sua key..."]="Checking your key...",["Baixando a hub..."]="Downloading the hub...",["Preparando o download..."]="Preparing the download...",["Arquivo conferido. Abrindo a hub..."]="File verified. Opening the hub...",
+      ["A conexao esta demorando. Tentando outra forma de download..."]="The connection is taking longer. Trying another download method...",
+      ["Usando o modo de compatibilidade que funcionou neste aparelho."]="Using the compatibility mode that worked on this device.",
+      ["Se continuar, copie o diagnostico e envie para o suporte."]="If this continues, copy diagnostics and send them to support.",
+      ["Diagnostico copiado. Envie para o suporte."]="Diagnostics copied. Send them to support.",
+      ["Diagnostico salvo em VykronHub/loader-diagnostic.json."]="Diagnostics saved to VykronHub/loader-diagnostic.json.",
+      ["Nao foi possivel copiar ou salvar o diagnostico."]="Could not copy or save diagnostics."
+    };for original,translated in pairs(added)do english[original]=translated end
     local fragments={
+      {"Download concluido. Conferindo arquivo","Download complete. Verifying file"},{"Baixando: ","Downloading: "},{"Baixando a hub... · ","Downloading the hub... · "},{"Verificando o jogo... · ","Checking the game... · "},
         {"Etapa 1/3 · Baixando: ","Step 1/3 · Downloading: "},{"Etapa 2/3 · Conferindo arquivo","Step 2/3 · Verifying file"},{" · metodo rapido"," · fast method"},
         {"Baixando a hub · parte ","Downloading the hub · part "},{"Conferindo integridade da hub...","Verifying hub integrity..."},{" · transporte "," · transport "},{"O executor nao conseguiu executar a conexao HTTP.","The executor could not perform the HTTP connection."},{"Falha ao carregar: ","Loading failed: "},{"Identificando o jogo","Identifying the game"},{"Validando a key","Validating your key"},
         {"Carregando a hub","Loading the hub"},{"Conectando","Connecting"},{" · tentativa "," · attempt "},
@@ -436,6 +484,8 @@ local function installLoaderLocale(root, preferences, persist)
         {"Erro ao iniciar: ","Startup error: "},{" | Detalhes: "," | Details: "},
     }
     local function translate(value)
+        local percent,done,total,seconds=value:match("^Baixando: (%d+)%% · (%d+) de (%d+) partes · (%d+) s$")
+        if percent then return "Downloading: "..percent.."% · "..done.." of "..total.." parts · "..seconds.." s"end
         if english[value] then return english[value] end
         local first,tail=value:match("^([^\n]+)(\n.*)$")
         if first and english[first] then return english[first]..tail end
@@ -494,7 +544,8 @@ local function show(message)
     gui.Enabled = true
     status.Text = message
     status.TextColor3=Color3.fromRGB(255,94,94)
-    button.Text, button.Active = "VALIDAR E ENTRAR", true
+    loaderView("error",message)
+    notice.Text="Se continuar, copie o diagnostico e envie para o suporte."
 end
 
 local busy = false
@@ -595,19 +646,20 @@ end
 local function transferProgress(stage)
     local elapsed=math.max(0,math.floor(loaderSeconds()-(stage.transferStarted or loaderSeconds())))
     local percent=stage.totalBytes and math.floor((stage.completedBytes or 0)/stage.totalBytes*100)or 0
-    status.Text="Etapa 1/3 · Baixando: "..percent.."% ("..tostring(stage.completedParts or 0).."/"..tostring(stage.parts or "?")..") · "..elapsed.." s"
+    status.Text="Baixando: "..percent.."% · "..tostring(stage.completedParts or 0).." de "..tostring(stage.parts or "?").." partes · "..elapsed.." s"
+    if type(loaderView)=="function"then loaderView("download",nil,percent/100)end
 end
-local function identifyPost(route,body,canContinue)
+local function identifyPost(route,body,canContinue,options)
     local started=os.clock()
     local part=route=="/v1/script-chunk"and type(body.index)=="number"and(body.index+1)or nil
     local function allowed()return loaderPresent() and (not canContinue or canContinue())end
     local lastError="REDE_TIMEOUT";local elapsedTotal=0
-    local choices={};for i,entry in ipairs(transports)do choices[i]=entry end
+    local choices={};for i,entry in ipairs(transports)do if not options or not options.primaryOnly or i==1 then choices[#choices+1]=entry end end
     for _,entry in ipairs(choices)do
         if not allowed()then return 0,{erro="REDE_CANCELADA"},nil,started end
-        local remaining=40-elapsedTotal
+        local remaining=(options and options.total or 40)-elapsedTotal
         if remaining<=0 then break end
-        local budget=math.min(12,remaining)
+        local budget=math.min(options and options.perClient or 12,remaining)
         local began=os.clock();local elapsed=0;local done,abandoned,ok,response=false,false,false,nil
         local stage=env.__VykronHubLoaderStatus or {};stage.transport=entry.name;stage.elapsed=0;env.__VykronHubLoaderStatus=stage
         networkNote(route,"pending",entry.name,began,0,part)
@@ -627,7 +679,9 @@ local function identifyPost(route,body,canContinue)
                 local stage=env.__VykronHubLoaderStatus or {}
                 stage.transport=entry.name;stage.elapsed=seconds
                 env.__VykronHubLoaderStatus=stage
-                if route=="/v1/script-chunk"then transferProgress(stage)else status.Text=(route:find("/v1/script",1,true)and "Carregando a hub"or "Identificando o jogo").." · transporte "..entry.name.." · "..seconds.." s"end
+                if route=="/v1/script-chunk"then transferProgress(stage)
+                elseif route:find("/v1/script",1,true)then status.Text="Baixando a hub... · "..seconds.." s"
+                else status.Text="Verificando o jogo... · "..seconds.." s"end
             end
             local dt=task.wait(0.1);elapsed+=type(dt)=="number"and dt==dt and math.max(0.1,dt)or 0.1
         end
@@ -740,6 +794,7 @@ local function transferBase64(data)
 end
 local function downloadParts(body,canContinue,restarted)
     local started=os.clock()
+    if type(loaderView)=="function"then loaderView("download","Preparando o download...")end
     local function allowed()return loaderPresent()and(not canContinue or canContinue())end
     local function fail(code)return 409,{erro=code},nil,started end
     gui.Enabled=true
@@ -793,7 +848,8 @@ local function downloadParts(body,canContinue,restarted)
     local function progress(bytes,total,method)
         local elapsed=math.max(0,math.floor(loaderSeconds()-integrityStarted));stage.hashMethod=method;stage.elapsed=elapsed
         stage.progress=bytes and math.floor(bytes/total*100)or nil
-        status.Text="Etapa 2/3 · Conferindo arquivo"..(bytes and ": "..stage.progress.."%"or " · metodo rapido").." · "..elapsed.." s"
+        status.Text="Download concluido. Conferindo arquivo"..(bytes and ": "..stage.progress.."%"or "...").." · "..elapsed.." s"
+        if type(loaderView)=="function"then loaderView("integrity",nil,bytes and bytes/total or nil)end
         if elapsed>=120 then timedOut=true;return false end
         return allowed()
     end
@@ -803,14 +859,40 @@ local function downloadParts(body,canContinue,restarted)
         networkNote("/startup/integrity",timedOut and "timeout"or"failed",stage.hashMethod,os.clock(),0)
         return fail(not allowed()and "REDE_CANCELADA"or timedOut and "SCRIPT_VERIFY_TIMEOUT"or"SCRIPT_INTEGRITY")
     end
-    stage.phase="opening";stage.stage="/startup/open";stage.openingStarted=loaderSeconds();status.Text="Etapa 3/3 · Arquivo conferido. Abrindo a hub..."
+    stage.phase="opening";stage.stage="/startup/open";stage.openingStarted=loaderSeconds();status.Text="Arquivo conferido. Abrindo a hub..."
+    if type(loaderView)=="function"then loaderView("opening",status.Text)end
     networkNote("/startup/integrity","verified",stage.hashMethod,os.clock(),200)
     return 200,nil,source,started
 end
 -- END LICENSED CHUNKS 139
 
+-- RUNTIME DOWNLOAD POLICY 141
+local function runtimeDownload(body,canContinue)
+    local modes=type(preferences.downloadModes)=="table"and preferences.downloadModes or{}
+    local key=tostring(game.GameId)
+    local function parts(saved)
+        compatibilityNotice(saved)
+        local code,reply,source,started=downloadParts(body,canContinue)
+        if code==200 then
+            preferences.downloadModes=modes;modes[key]="parts"
+            pcall(function()writefile("VykronHub/loader-ui.json",Http:JSONEncode(preferences))end)
+        end
+        return code,reply,source,started
+    end
+    if modes[key]=="parts"then return parts(true)end
+    loaderView("download","Baixando a hub...")
+    local code,reply,source,started=identifyPost("/v1/script",body,canContinue,{total=8,perClient=8,primaryOnly=true})
+    local valid=code==200 and type(source)=="string"and source:find("-- STUDYHUB-LICENSED-1",1,true)
+    if valid then return code,reply,source,started end
+    if not loaderPresent()or(canContinue and not canContinue())then return 0,{erro="REDE_CANCELADA"},nil,started end
+    if code==429 or Policy.classify(code,reply)~="retry"and code~=200 then return code,reply,source,started end
+    networkNote("/startup/compatibility","fallback","parts",started,code)
+    return parts(false)
+end
+-- END RUNTIME DOWNLOAD POLICY 141
+
 local function post(route, body, canContinue)
-    if route=="/v1/script"and game.GameId==7074860883 then return downloadParts(body,canContinue)end
+    if route=="/v1/script"and game.GameId==7074860883 then return runtimeDownload(body,canContinue)end
     if route=="/v1/jogo"or route=="/v1/script"then return identifyPost(route,body,canContinue)end
     local elapsed=0
     local startedAt = os.clock()
@@ -885,7 +967,8 @@ local function problem(reply,fallback)
     local errorCode=type(reply)=="table"and reply.erro or "CONNECTION_FAILED"
     if type(errorCode)~="string"or #errorCode>64 or not errorCode:match("^[A-Z0-9_]+$")then errorCode="CONNECTION_FAILED"end
     local message=type(reply)=="table"and messages[errorCode]or fallback
-    return (message or fallback).."\n["..tostring(errorCode).."] "..tostring(stage.stage or "startup").." · "..tostring(stage.transport or "HTTP").." · HTTP "..tostring(stage.status or 0)
+    UX.errorCode=errorCode
+    return message or fallback
 end
 -- LOADER STARTUP: retry only transient failures, never expiry/revocation/device changes.
 local function startupPost(route, body, canContinue)
@@ -897,7 +980,7 @@ local function startupPost(route, body, canContinue)
     for attempt = 1, 3 do
         if not allowed() then break end
         env.__VykronHubLoaderStatus = {stage = route, attempt = attempt}
-        status.Text = (stages[route] or "Conectando") .. " · tentativa " .. attempt .. "/3..."
+        if route=="/v1/script"then loaderView("download","Baixando a hub...")else loaderView("checking","Verificando sua key...")end
         local code, reply, raw, started, retryAfter = post(route, body, allowed)
         lastCode, lastReply, lastRaw, lastStart = code, reply, raw, started
         if not allowed() then break end
@@ -1027,7 +1110,7 @@ end
 local function launch(key, automatic)
     if busy then return end
     busy = true
-    button.Text, button.Active = "VALIDANDO...", false
+    gui.Enabled=true;notice.Text="";UX.errorCode=nil;loaderView("checking","Verificando sua key...")
     status.TextColor3=muted
     status.Text = "Conectando ao servidor de licencas..."
     local setupOK, setup = pcall(function()
@@ -1140,7 +1223,7 @@ local function launch(key, automatic)
         end)
         return ok and tostring(name):sub(1, 60) or "?"
     end
-    status.Text="Etapa 3/3 · Arquivo conferido. Abrindo a hub..."
+    loaderView("opening","Arquivo conferido. Abrindo a hub...")
     local fn, compileProblem, compileForm, compileNotes, compileTries
     for compileAttempt = 1, 3 do
         if not c:isValid() then busy = false return end
@@ -1254,7 +1337,7 @@ local function submit(automatic)
         end
         local first=text:match("^[^\r\n]+")or "Unknown error"
         local message="Falha ao carregar: "..first:sub(1,160)
-        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-PROGRESS-140",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
+        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-UX-141",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
         busy = false
         local c = env.__VykronHubLicense
         if c then c:stop(message)else show(message)end

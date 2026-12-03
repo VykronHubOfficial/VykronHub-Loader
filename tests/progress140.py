@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json,base64,hashlib,sys
-src=Path(__file__).resolve().parent.parent;out=src/'dist/test-progress140';out.mkdir(parents=True,exist_ok=True)
+src=Path(__file__).resolve().parent.parent;out=src/'dist/test-ux141-integrity';out.mkdir(parents=True,exist_ok=True)
 loader=(src/'loader.lua').read_text(encoding='utf-8');inner=loader.split('local source=[=====[',1)[1].split(']=====]',1)[0]
 (out/'loader-inner.luau').write_text(inner,encoding='utf-8')
 luau=Path(sys.argv[1]).resolve();compiler=luau.with_name('luau-compile.exe')
@@ -47,7 +47,7 @@ check(transferBase64("!!!!")==nil and transferBase64("A===")==nil,"invalid base6
 local code,reply,source=downloadParts({sessao="SYNTHETIC",dispositivo="SYNTHETIC"},function()return true end)
 check(code==200 and #source==totalBytes and transferSHA256(source)==expectedHash,"full-sized transfer rebuilt with exact SHA256")
 check(gui.Enabled and calls==#encoded+1,"progress visible and each part fetched once")
-check(status.Text=="Step 3"or status.Text:find("Etapa 3/3",1,true)~=nil,"successful verification explicitly moves to opening stage")
+check(status.Text=="Step 3"or status.Text:find("Arquivo conferido",1,true)~=nil,"successful verification explicitly moves to opening stage")
 for _,bad in ipairs({"index","offset","hash","bytes","bad64"})do
  mode=bad;code,reply=downloadParts({},function()return true end)
  check(code==409 and reply.erro=="SCRIPT_TRANSFER_INVALID","invalid part refused: "..bad)
