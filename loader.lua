@@ -171,7 +171,7 @@ local function networkNote(route,result,transport,started,status)
     networkHistory[#networkHistory+1]={stage=safeRoute,result=result,transport=transport or "none",
         elapsed=math.floor((os.clock()-started)*1000),status=tonumber(status) or 0}
     if #networkHistory>20 then table.remove(networkHistory,1) end
-    local report={version="LOADER-NETWORK-TEST1",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
+    local report={version="LOADER-MOBILE-135",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
     env.__VykronHubLoaderNetwork=report
     pcall(function() writefile("VykronHub/loader-network.json",Http:JSONEncode(report)) end)
 end
@@ -326,7 +326,7 @@ local button = create("TextButton", panel, {Position = UDim2.fromOffset(24, 289)
     Text = "VALIDAR E ENTRAR", Font = Enum.Font.GothamBold, TextSize = 14,
     TextColor3 = Color3.fromRGB(1, 24, 35), BackgroundColor3 = cyan, BorderSizePixel = 0})
 round(button, 9)
-local status = label(panel, "O prazo começa no primeiro uso da key.", 24, 347, 412, 37, 11, muted)
+local status = label(panel, "O prazo começa no primeiro uso da key.", 24, 343, 412, 48, 12, muted)
 status.TextWrapped = true
 eye.Activated:Connect(function()
     hideKey = not hideKey
@@ -418,7 +418,7 @@ local function installLoaderLocale(root, preferences, persist)
         ["Nao foi possivel salvar o dispositivo"]="Could not save the device identifier",
     }
     local fragments={
-        {"Identificando o jogo","Identifying the game"},{"Validando a key","Validating your key"},
+        {" · transporte "," · transport "},{"O executor nao conseguiu executar a conexao HTTP.","The executor could not perform the HTTP connection."},{"Falha ao carregar: ","Loading failed: "},{"Identificando o jogo","Identifying the game"},{"Validando a key","Validating your key"},
         {"Carregando a hub","Loading the hub"},{"Conectando","Connecting"},{" · tentativa "," · attempt "},
         {"Conexao temporariamente indisponivel. Nova tentativa em ","Connection temporarily unavailable. Retrying in "},
         {"Falha ao compilar a hub. Baixando novamente · tentativa ","Hub compilation failed. Downloading again · attempt "},
@@ -426,6 +426,8 @@ local function installLoaderLocale(root, preferences, persist)
     }
     local function translate(value)
         if english[value] then return english[value] end
+        local first,tail=value:match("^([^\n]+)(\n.*)$")
+        if first and english[first] then return english[first]..tail end
         for _,pair in ipairs(fragments) do
             local escaped=pair[1]:gsub("(%W)","%%%1")
             value=value:gsub(escaped,function() return pair[2] end)
@@ -480,6 +482,7 @@ local function show(message)
     if not gui.Parent then return end
     gui.Enabled = true
     status.Text = message
+    status.TextColor3=Color3.fromRGB(255,94,94)
     button.Text, button.Active = "VALIDAR E ENTRAR", true
 end
 
@@ -573,7 +576,78 @@ function Controller:setAutoExecute(enabled)
     if oldSession and oldSession.connection then oldSession.connection:Disconnect() end
     env.__AriseAutoSession = nil
 end
+-- LOADER-MOBILE-135: bounded read-only failover; task wait duration survives a frozen executor clock.
+local function identifyPost(route,body,canContinue)
+    local started=os.clock()
+    local function allowed()return loaderPresent() and (not canContinue or canContinue())end
+    local lastError="REDE_TIMEOUT";local elapsedTotal=0
+    for _,entry in ipairs(transports)do
+        if not allowed()then return 0,{erro="REDE_CANCELADA"},nil,started end
+        local remaining=40-elapsedTotal
+        if remaining<=0 then break end
+        local budget=math.min(12,remaining)
+        local began=os.clock();local elapsed=0;local done,abandoned,ok,response=false,false,false,nil
+        local stage=env.__VykronHubLoaderStatus or {};stage.transport=entry.name;stage.elapsed=0;env.__VykronHubLoaderStatus=stage
+        networkNote(route,"pending",entry.name,began,0)
+        local worker=task.spawn(function()
+            local success,value=pcall(entry.fn,{
+                Url=BASE..route,Method="POST",Timeout=budget,
+                Headers={["Content-Type"]="application/json",Accept="application/json, text/plain"},
+                Body=Http:JSONEncode(body),
+            })
+            if not abandoned then ok,response,done=success,value,true end
+        end)
+        local shown=-1
+        while not done and elapsed<budget and allowed()do
+            local seconds=math.floor(elapsed)
+            if seconds~=shown then
+                shown=seconds
+                local stage=env.__VykronHubLoaderStatus or {}
+                stage.transport=entry.name;stage.elapsed=seconds
+                env.__VykronHubLoaderStatus=stage
+                status.Text="Identificando o jogo · transporte "..entry.name.." · "..seconds.." s"
+            end
+            local dt=task.wait(0.1);elapsed+=type(dt)=="number"and dt==dt and math.max(0.1,dt)or 0.1
+        end
+        elapsedTotal+=elapsed
+        if not done then
+            abandoned=true;pcall(task.cancel,worker)
+            local canceled=not allowed()
+            networkNote(route,canceled and "canceled" or "timeout",entry.name,began,0)
+            if canceled then return 0,{erro="REDE_CANCELADA"},nil,started end
+            lastError="REDE_TIMEOUT"
+        elseif not ok or type(response)~="table"then
+            networkNote(route,"transport-failed",entry.name,began,0)
+            lastError="REDE_TRANSPORTE"
+        else
+            local code=tonumber(response.StatusCode or response.Status)or 0
+            local raw=response.Body;local decoded
+            if type(raw)=="string"then
+                local parsed,value=pcall(function()return Http:JSONDecode(raw)end)
+                if parsed and type(value)=="table"then decoded=value end
+            end
+            if code==200 and type(decoded)~="table"then
+                networkNote(route,"invalid-response",entry.name,began,code)
+                return 0,{erro="RESPOSTA_INVALIDA"},nil,started
+            end
+            networkNote(route,"response",entry.name,began,code)
+            -- Do not continue after any HTTP response, including access denial.
+            -- Prefer the working client for activation, renewal and runtime download.
+            if code==200 then
+                for i,p in ipairs(transports)do
+                    if p==entry then table.remove(transports,i);table.insert(transports,1,entry);break end
+                end
+            end
+            local headers=response.Headers or {}
+            return code,decoded,raw,started,tonumber(headers["Retry-After"]or headers["retry-after"])
+        end
+    end
+    return 0,{erro=lastError},nil,started
+end
+
 local function post(route, body, canContinue)
+    if route=="/v1/jogo"then return identifyPost(route,body,canContinue)end
+    local elapsed=0
     local startedAt = os.clock()
     local done, abandoned, ok, response = false, false, nil, nil
     local activeTransport
@@ -583,13 +657,16 @@ local function post(route, body, canContinue)
             if abandoned then return end
             activeTransport=entry.name
             success,value=pcall(entry.fn,{Url=BASE..route,Method="POST",
-                Headers={["Content-Type"]="application/json",Accept="application/json, text/plain"},Body=Http:JSONEncode(body)})
+                Timeout=40,Headers={["Content-Type"]="application/json",Accept="application/json, text/plain"},Body=Http:JSONEncode(body)})
             if success and type(value)=="table" then break end
             -- Only unsupported/throwing transports fall back. HTTP auth errors never do.
         end
         if not abandoned then ok,response,done=success,value,true end
     end)
-    while not done and os.clock() - startedAt < 40 and loaderPresent() and (not canContinue or canContinue()) do task.wait(0.1) end
+    while not done and elapsed<40 and loaderPresent()and(not canContinue or canContinue())do
+        local dt=task.wait(0.1);elapsed+=type(dt)=="number"and dt==dt and math.max(0.1,dt)or 0.1
+        local stage=env.__VykronHubLoaderStatus or {};stage.transport=activeTransport;stage.elapsed=math.floor(elapsed);env.__VykronHubLoaderStatus=stage
+    end
     if not done then
         abandoned = true
         pcall(task.cancel, worker)
@@ -625,16 +702,22 @@ local messages = {
     FALHA_AO_SALVAR = "O servidor nao conseguiu salvar. Tente novamente em instantes.",
     REDE_TIMEOUT = "A conexao expirou. Tente validar novamente.",
     REDE_CANCELADA = "Requisicao cancelada.",
+    REDE_TRANSPORTE = "O executor nao conseguiu executar a conexao HTTP.",
     RESPOSTA_INVALIDA = "Resposta temporariamente invalida do servidor. Tente novamente.",
     RECUPERACAO_INVALIDA = "A confirmacao da sessao venceu ou mudou. Valide manualmente para continuar.",
     VALIDACAO_MANUAL = "Clique em Validar e entrar uma vez para confirmar o vinculo deste loader atualizado.",
 }
-local function problem(reply, fallback)
-    return type(reply) == "table" and messages[reply.erro] or fallback
+local function problem(reply,fallback)
+    local stage=env.__VykronHubLoaderStatus or {}
+    local errorCode=type(reply)=="table"and reply.erro or "CONNECTION_FAILED"
+    if type(errorCode)~="string"or #errorCode>64 or not errorCode:match("^[A-Z0-9_]+$")then errorCode="CONNECTION_FAILED"end
+    local message=type(reply)=="table"and messages[errorCode]or fallback
+    return (message or fallback).."\n["..tostring(errorCode).."] "..tostring(stage.stage or "startup").." · "..tostring(stage.transport or "HTTP").." · HTTP "..tostring(stage.status or 0)
 end
 -- LOADER STARTUP: retry only transient failures, never expiry/revocation/device changes.
 local function startupPost(route, body, canContinue)
-    local began = os.clock()
+    local began=os.clock()
+    local totalWait=0
     local stages = {["/v1/jogo"] = "Identificando o jogo", ["/v1/ativar"] = "Validando a key", ["/v1/script"] = "Carregando a hub"}
     local lastCode, lastReply, lastRaw, lastStart = 0, nil, nil, began
     local function allowed() return loaderPresent() and (not canContinue or canContinue()) end
@@ -649,19 +732,19 @@ local function startupPost(route, body, canContinue)
         if Policy.classify(code, reply) == "retry" then gui.Enabled = true end
         if Policy.classify(code, reply) ~= "retry" or attempt == 3 then return code, reply, raw, started end
         local pause = code == 429 and math.max(60, retryAfter or 60) or attempt * 3
-        if os.clock() + pause - began >= 150 then break end
-        local untilAt = os.clock() + pause
-        while allowed() and os.clock() < untilAt do
-            status.Text = "Conexao temporariamente indisponivel. Nova tentativa em " .. math.ceil(untilAt - os.clock()) .. " s..."
-            task.wait(0.25)
+        if totalWait+pause>=150 then break end
+        local waited=0
+        while allowed()and waited<pause do
+            status.Text = "Conexao temporariamente indisponivel. Nova tentativa em " .. math.ceil(pause-waited) .. " s..."
+            local dt=task.wait(0.25);local step=type(dt)=="number"and dt==dt and math.max(0.25,dt)or 0.25;waited+=step;totalWait+=step
         end
     end
     return lastCode, lastReply, lastRaw, lastStart
 end
 local function waitForGameReady()
     if game.GameId ~= 7074860883 then return true end
-    local deadline = os.clock() + 90
-    while loaderPresent() and os.clock() < deadline do
+    local elapsed=0
+    while loaderPresent()and elapsed<90 do
         local storage = game:GetService("ReplicatedStorage")
         local modules = storage:FindFirstChild("SharedModules")
         local indexer = storage:FindFirstChild("Indexer")
@@ -676,7 +759,7 @@ local function waitForGameReady()
             and player:GetAttribute("Loaded") ~= false and not player.GameplayPaused
         if ready then return true end
         status.Text = "Aguardando o jogo e o personagem carregarem..."
-        task.wait(0.5)
+        local dt=task.wait(0.5);elapsed+=type(dt)=="number"and dt==dt and math.max(0.5,dt)or 0.5
     end
     return false
 end
@@ -772,6 +855,7 @@ local function launch(key, automatic)
     if busy then return end
     busy = true
     button.Text, button.Active = "VALIDANDO...", false
+    status.TextColor3=muted
     status.Text = "Conectando ao servidor de licencas..."
     local setupOK, setup = pcall(function()
         assert(type(requestHttp) == "function", "Executor sem suporte a requisicoes POST.")
@@ -988,12 +1072,18 @@ local function submit(automatic)
     if not key:match("^%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x$") then
         show("Cole a key completa no formato XXXX-XXXX-XXXX-XXXX.") return
     end
-    local ok = pcall(launch, key, automatic == true)
+    local ok,detail=pcall(launch,key,automatic==true)
     if not ok then
+        local text=tostring(detail):gsub("%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x","[REDACTED]")
+        for _,secret in pairs({key,env.__VykronHubLicense and env.__VykronHubLicense.token,env.__VykronHubLicense and env.__VykronHubLicense.device})do
+            if type(secret)=="string"and #secret>0 then text=text:gsub(secret:gsub("(%W)","%%%1"),"[REDACTED]")end
+        end
+        local first=text:match("^[^\r\n]+")or "Unknown error"
+        local message="Falha ao carregar: "..first:sub(1,160)
+        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-MOBILE-135",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
         busy = false
         local c = env.__VykronHubLicense
-        if c then c:stop("Falha ao carregar. Confira os arquivos locais e o servidor.")
-        else show("Falha ao carregar. Confira os arquivos locais e o servidor.") end
+        if c then c:stop(message)else show(message)end
     end
 end
 button.Activated:Connect(function() submit(false) end)

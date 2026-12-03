@@ -1,0 +1,8 @@
+{
+  "version": "LOADER-MOBILE-135",
+  "sha256": "51894ec441c908725ee1ffe91d5585eda7c5d43a7eedb1e2fafbb5d7dfbcd1c5",
+  "compiledOuterAndInner": true,
+  "tests": "PASS 34 loader locale, bounded identification and authentication isolation checks",
+  "activeChanged": false,
+  "liveFailureReproduced": false
+}
