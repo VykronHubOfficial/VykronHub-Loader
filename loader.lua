@@ -166,13 +166,13 @@ addTransport("request",request);addTransport("http_request",http_request)
 addTransport("syn.request",syn and syn.request);addTransport("http.request",http and http.request)
 local requestHttp=transports[1] and transports[1].fn
 local networkHistory={}
-local function networkNote(route,result,transport,started,status)
+local function networkNote(route,result,transport,started,status,part)
     local safeRoute=type(route)=="string" and route:match("^/v1/[%w/_-]+$") and route or "other"
     networkHistory[#networkHistory+1]={stage=safeRoute,result=result,transport=transport or "none",
         elapsed=math.floor((os.clock()-started)*1000),status=tonumber(status) or 0,
-        part=(env.__VykronHubLoaderStatus or {}).part,parts=(env.__VykronHubLoaderStatus or {}).parts}
+        part=part or (env.__VykronHubLoaderStatus or {}).part,parts=(env.__VykronHubLoaderStatus or {}).parts}
     if #networkHistory>20 then table.remove(networkHistory,1) end
-    local report={version="LOADER-CHUNKS-139",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
+    local report={version="LOADER-PROGRESS-140",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
     env.__VykronHubLoaderNetwork=report
     pcall(function() writefile("VykronHub/loader-network.json",Http:JSONEncode(report)) end)
 end
@@ -425,7 +425,10 @@ local function installLoaderLocale(root, preferences, persist)
     english["A hub foi atualizada durante o download. Tente novamente."]="The hub changed during download. Try again."
     english["Uma parte do download da hub veio invalida. Tente novamente."]="A hub download part was invalid. Try again."
     english["O download da hub veio incompleto ou alterado. Tente novamente."]="The hub download was incomplete or changed. Try again."
+    english["A conferencia do arquivo demorou demais. Tente novamente."]="File verification took too long. Please try again."
+    english["Etapa 3/3 · Arquivo conferido. Abrindo a hub..."]="Step 3/3 · File verified. Opening the hub..."
     local fragments={
+        {"Etapa 1/3 · Baixando: ","Step 1/3 · Downloading: "},{"Etapa 2/3 · Conferindo arquivo","Step 2/3 · Verifying file"},{" · metodo rapido"," · fast method"},
         {"Baixando a hub · parte ","Downloading the hub · part "},{"Conferindo integridade da hub...","Verifying hub integrity..."},{" · transporte "," · transport "},{"O executor nao conseguiu executar a conexao HTTP.","The executor could not perform the HTTP connection."},{"Falha ao carregar: ","Loading failed: "},{"Identificando o jogo","Identifying the game"},{"Validando a key","Validating your key"},
         {"Carregando a hub","Loading the hub"},{"Conectando","Connecting"},{" · tentativa "," · attempt "},
         {"Conexao temporariamente indisponivel. Nova tentativa em ","Connection temporarily unavailable. Retrying in "},
@@ -585,18 +588,29 @@ function Controller:setAutoExecute(enabled)
     env.__AriseAutoSession = nil
 end
 -- LOADER-MOBILE-135: bounded read-only failover; task wait duration survives a frozen executor clock.
+local function loaderSeconds()
+    if type(time)=="function"then local ok,n=pcall(time);if ok and type(n)=="number"and n==n then return n end end
+    return os.clock()
+end
+local function transferProgress(stage)
+    local elapsed=math.max(0,math.floor(loaderSeconds()-(stage.transferStarted or loaderSeconds())))
+    local percent=stage.totalBytes and math.floor((stage.completedBytes or 0)/stage.totalBytes*100)or 0
+    status.Text="Etapa 1/3 · Baixando: "..percent.."% ("..tostring(stage.completedParts or 0).."/"..tostring(stage.parts or "?")..") · "..elapsed.." s"
+end
 local function identifyPost(route,body,canContinue)
     local started=os.clock()
+    local part=route=="/v1/script-chunk"and type(body.index)=="number"and(body.index+1)or nil
     local function allowed()return loaderPresent() and (not canContinue or canContinue())end
     local lastError="REDE_TIMEOUT";local elapsedTotal=0
-    for _,entry in ipairs(transports)do
+    local choices={};for i,entry in ipairs(transports)do choices[i]=entry end
+    for _,entry in ipairs(choices)do
         if not allowed()then return 0,{erro="REDE_CANCELADA"},nil,started end
         local remaining=40-elapsedTotal
         if remaining<=0 then break end
         local budget=math.min(12,remaining)
         local began=os.clock();local elapsed=0;local done,abandoned,ok,response=false,false,false,nil
         local stage=env.__VykronHubLoaderStatus or {};stage.transport=entry.name;stage.elapsed=0;env.__VykronHubLoaderStatus=stage
-        networkNote(route,"pending",entry.name,began,0)
+        networkNote(route,"pending",entry.name,began,0,part)
         local worker=task.spawn(function()
             local success,value=pcall(entry.fn,{
                 Url=BASE..route,Method="POST",Timeout=budget,
@@ -613,7 +627,7 @@ local function identifyPost(route,body,canContinue)
                 local stage=env.__VykronHubLoaderStatus or {}
                 stage.transport=entry.name;stage.elapsed=seconds
                 env.__VykronHubLoaderStatus=stage
-                status.Text=(route:find("/v1/script",1,true)and "Carregando a hub"or "Identificando o jogo").." · transporte "..entry.name.." · "..seconds.." s"
+                if route=="/v1/script-chunk"then transferProgress(stage)else status.Text=(route:find("/v1/script",1,true)and "Carregando a hub"or "Identificando o jogo").." · transporte "..entry.name.." · "..seconds.." s"end
             end
             local dt=task.wait(0.1);elapsed+=type(dt)=="number"and dt==dt and math.max(0.1,dt)or 0.1
         end
@@ -621,11 +635,11 @@ local function identifyPost(route,body,canContinue)
         if not done then
             abandoned=true;pcall(task.cancel,worker)
             local canceled=not allowed()
-            networkNote(route,canceled and "canceled" or "timeout",entry.name,began,0)
+            networkNote(route,canceled and "canceled" or "timeout",entry.name,began,0,part)
             if canceled then return 0,{erro="REDE_CANCELADA"},nil,started end
             lastError="REDE_TIMEOUT"
         elseif not ok or type(response)~="table"then
-            networkNote(route,"transport-failed",entry.name,began,0)
+            networkNote(route,"transport-failed",entry.name,began,0,part)
             lastError="REDE_TRANSPORTE"
         else
             local code=tonumber(response.StatusCode or response.Status)or 0
@@ -635,10 +649,10 @@ local function identifyPost(route,body,canContinue)
                 if parsed and type(value)=="table"then decoded=value end
             end
             if code==200 and route~="/v1/script"and type(decoded)~="table"then
-                networkNote(route,"invalid-response",entry.name,began,code)
+                networkNote(route,"invalid-response",entry.name,began,code,part)
                 return 0,{erro="RESPOSTA_INVALIDA"},nil,started
             end
-            networkNote(route,"response",entry.name,began,code)
+            networkNote(route,"response",entry.name,began,code,part)
             -- Do not continue after any HTTP response, including access denial.
             -- Prefer the working client for activation, renewal and runtime download.
             if code==200 then
@@ -654,7 +668,7 @@ local function identifyPost(route,body,canContinue)
 end
 
 -- LICENSED CHUNKS 139: reconstruct exact bytes before existing license-marker/compile checks.
-local function transferSHA256(data,allowed)
+local function transferSHA256(data,allowed,progress)
     local band,bxor,bnot,rshift,rr=bit32.band,bit32.bxor,bit32.bnot,bit32.rshift,bit32.rrotate
     local K={0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2}
     local H={0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19}
@@ -663,7 +677,11 @@ local function transferSHA256(data,allowed)
     data=data.."\128"..string.rep("\0",(55-length)%64)..bytes(math.floor(length/536870912))..bytes((length*8)%4294967296)
     local W={}
     for offset=1,#data,64 do
-        if allowed and (offset-1)%16384==0 then if not allowed()then return nil end;task.wait()end
+        if (offset-1)%16384==0 then
+            if allowed and not allowed()then return nil end
+            if progress and progress(math.min(length,offset-1),length,"portable")==false then return nil end
+            if allowed then task.wait()end
+        end
         for i=1,16 do local a,b,c,d=string.byte(data,offset+(i-1)*4,offset+(i-1)*4+3);W[i]=a*16777216+b*65536+c*256+d end
         for i=17,64 do local x,y=W[i-15],W[i-2];W[i]=(W[i-16]+bxor(rr(x,7),rr(x,18),rshift(x,3))+W[i-7]+bxor(rr(y,17),rr(y,19),rshift(y,10)))%4294967296 end
         local a,b,c,d,e,f,g,h=unpack(H)
@@ -674,7 +692,36 @@ local function transferSHA256(data,allowed)
         end
         local values={a,b,c,d,e,f,g,h};for i=1,8 do H[i]=(H[i]+values[i])%4294967296 end
     end
+    if progress and progress(length,length,"portable")==false then return nil end
     local hex={};for i=1,8 do hex[i]=string.format("%08x",H[i])end;return table.concat(hex)
+end
+local function transferVerifySHA256(data,expected,allowed,progress)
+    local providers={};local function add(fn)if type(fn)=="function"then providers[#providers+1]=fn end end
+    add(crypt and crypt.hash);add(syn and syn.crypt and syn.crypt.hash)
+    if type(task.spawn)=="function"then
+        for _,fn in ipairs(providers)do
+            if not allowed()then return nil end
+            local done,abandoned,digest=false,false,nil
+            if progress and progress(nil,#data,"native")==false then return nil end
+            local worker=task.spawn(function()
+                local ok,vector=pcall(fn,"abc","sha256")
+                local value
+                if ok and type(vector)=="string"and vector:lower()=="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"then
+                    local success,result=pcall(fn,data,"sha256");if success and type(result)=="string"and #result==64 then value=result:lower()end
+                end
+                if not abandoned then digest,done=value,true end
+            end)
+            local waited=0
+            while not done and waited<8 and allowed()do
+                if progress and progress(nil,#data,"native")==false then break end
+                local dt=task.wait(0.1);waited+=type(dt)=="number"and math.max(0.1,dt)or 0.1
+            end
+            if not done then abandoned=true;pcall(task.cancel,worker)end
+            if not allowed()then return nil end
+            if done and digest==expected then if progress then progress(#data,#data,"native")end;return digest end
+        end
+    end
+    return transferSHA256(data,allowed,progress)
 end
 local function transferBase64(data)
     if type(data)~="string"or #data%4~=0 or #data>174764 then return nil end
@@ -703,28 +750,61 @@ local function downloadParts(body,canContinue,restarted)
         or type(manifest.sha256)~="string"or #manifest.sha256~=64 or not manifest.sha256:match("^[a-f0-9]+$")
         or type(manifest.bytes)~="number"or manifest.bytes%1~=0 or manifest.bytes<1 or manifest.bytes>16000000
         or manifest.chunkBytes~=131072 or manifest.chunks~=math.ceil(manifest.bytes/131072)then return fail("SCRIPT_TRANSFER_INVALID")end
-    local parts={}
-    for index=0,manifest.chunks-1 do
-        if not allowed()then return fail("REDE_CANCELADA")end
-        stage=env.__VykronHubLoaderStatus or {};stage.part=index+1;stage.parts=manifest.chunks;env.__VykronHubLoaderStatus=stage
-        status.Text="Baixando a hub · parte "..(index+1).."/"..manifest.chunks
-        local reply
-        code,reply=identifyPost("/v1/script-chunk",{sessao=body.sessao,dispositivo=body.dispositivo,sha256=manifest.sha256,index=index},allowed)
-        if code~=200 then
-            if code==409 and type(reply)=="table"and reply.erro=="SCRIPT_CHANGED"and not restarted and allowed()then return downloadParts(body,canContinue,true)end
-            return code,reply,nil,started
+    local parts={};local stopped=false;local failureCode,failureReply;local nextIndex,completed,finished=0,0,0
+    stage.phase="download";stage.transferStarted=loaderSeconds();stage.parts=manifest.chunks;stage.totalBytes=manifest.bytes;stage.completedBytes=0;stage.completedParts=0
+    local function running()return not stopped and allowed()end
+    local function stop(code,reply)if not stopped then stopped=true;failureCode,failureReply=code,reply end end
+    local function pull()
+        while running()and nextIndex<manifest.chunks do
+            local index=nextIndex;nextIndex+=1
+            stage.part=index+1;transferProgress(stage)
+            local code,reply=identifyPost("/v1/script-chunk",{sessao=body.sessao,dispositivo=body.dispositivo,sha256=manifest.sha256,index=index},running)
+            if not running()then return end
+            if code~=200 then stop(code,reply);return end
+            local size=math.min(131072,manifest.bytes-index*131072)
+            if type(reply)~="table"or reply.ok~=true or reply.sha256~=manifest.sha256 or reply.index~=index or reply.offset~=index*131072
+                or reply.bytes~=size or reply.totalBytes~=manifest.bytes then stop(409,{erro="SCRIPT_TRANSFER_INVALID"});return end
+            local decoded=transferBase64(reply.data)
+            if not decoded or #decoded~=size then stop(409,{erro="SCRIPT_TRANSFER_INVALID"});return end
+            parts[index+1]=decoded;completed+=1;stage.completedParts=completed;stage.completedBytes+=size;transferProgress(stage)
         end
-        local size=math.min(131072,manifest.bytes-index*131072)
-        if type(reply)~="table"or reply.ok~=true or reply.sha256~=manifest.sha256 or reply.index~=index or reply.offset~=index*131072
-            or reply.bytes~=size or reply.totalBytes~=manifest.bytes then return fail("SCRIPT_TRANSFER_INVALID")end
-        local decoded=transferBase64(reply.data)
-        if not decoded or #decoded~=size then return fail("SCRIPT_TRANSFER_INVALID")end
-        parts[index+1]=decoded
     end
+    if type(task.spawn)=="function"then
+        local workers={};local count=math.min(4,manifest.chunks)
+        for i=1,count do workers[i]=task.spawn(function()
+            local ok=pcall(pull);if not ok then stop(409,{erro="SCRIPT_TRANSFER_INVALID"})end;finished+=1
+        end)end
+        local cleanupWait=0
+        while finished<count do
+            if not allowed()then stop(409,{erro="REDE_CANCELADA"})end
+            if stopped then cleanupWait+=0.1;if cleanupWait>=1 then break end end
+            task.wait(0.1)
+        end
+        if finished<count then stopped=true;for _,worker in ipairs(workers)do pcall(task.cancel,worker)end end
+    else pull()end
     if not allowed()then return fail("REDE_CANCELADA")end
+    if stopped then
+        if failureCode==409 and type(failureReply)=="table"and failureReply.erro=="SCRIPT_CHANGED"and not restarted then return downloadParts(body,canContinue,true)end
+        return failureCode or 409,failureReply or{erro="SCRIPT_TRANSFER_INVALID"},nil,started
+    end
+    if completed~=manifest.chunks then return fail("SCRIPT_TRANSFER_INVALID")end
     local source=table.concat(parts);parts=nil
-    status.Text="Conferindo integridade da hub..."
-    if #source~=manifest.bytes or transferSHA256(source,allowed)~=manifest.sha256 then return fail(allowed()and "SCRIPT_INTEGRITY"or "REDE_CANCELADA")end
+    stage.phase="integrity";stage.stage="/startup/integrity";local integrityStarted=loaderSeconds();local timedOut=false
+    local function progress(bytes,total,method)
+        local elapsed=math.max(0,math.floor(loaderSeconds()-integrityStarted));stage.hashMethod=method;stage.elapsed=elapsed
+        stage.progress=bytes and math.floor(bytes/total*100)or nil
+        status.Text="Etapa 2/3 · Conferindo arquivo"..(bytes and ": "..stage.progress.."%"or " · metodo rapido").." · "..elapsed.." s"
+        if elapsed>=120 then timedOut=true;return false end
+        return allowed()
+    end
+    progress(0,#source,"portable");networkNote("/startup/integrity","pending","integrity",os.clock(),0)
+    local digest=#source==manifest.bytes and transferVerifySHA256(source,manifest.sha256,allowed,progress)or nil
+    if digest~=manifest.sha256 then
+        networkNote("/startup/integrity",timedOut and "timeout"or"failed",stage.hashMethod,os.clock(),0)
+        return fail(not allowed()and "REDE_CANCELADA"or timedOut and "SCRIPT_VERIFY_TIMEOUT"or"SCRIPT_INTEGRITY")
+    end
+    stage.phase="opening";stage.stage="/startup/open";stage.openingStarted=loaderSeconds();status.Text="Etapa 3/3 · Arquivo conferido. Abrindo a hub..."
+    networkNote("/startup/integrity","verified",stage.hashMethod,os.clock(),200)
     return 200,nil,source,started
 end
 -- END LICENSED CHUNKS 139
@@ -778,6 +858,7 @@ local function post(route, body, canContinue)
 end
 -- END LOADER TRANSPORT
 local messages = {
+    SCRIPT_VERIFY_TIMEOUT="A conferencia do arquivo demorou demais. Tente novamente.",
     SCRIPT_CHANGED="A hub foi atualizada durante o download. Tente novamente.",
     SCRIPT_TRANSFER_INVALID="Uma parte do download da hub veio invalida. Tente novamente.",
     SCRIPT_INTEGRITY="O download da hub veio incompleto ou alterado. Tente novamente.",
@@ -1059,6 +1140,7 @@ local function launch(key, automatic)
         end)
         return ok and tostring(name):sub(1, 60) or "?"
     end
+    status.Text="Etapa 3/3 · Arquivo conferido. Abrindo a hub..."
     local fn, compileProblem, compileForm, compileNotes, compileTries
     for compileAttempt = 1, 3 do
         if not c:isValid() then busy = false return end
@@ -1172,7 +1254,7 @@ local function submit(automatic)
         end
         local first=text:match("^[^\r\n]+")or "Unknown error"
         local message="Falha ao carregar: "..first:sub(1,160)
-        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-CHUNKS-139",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
+        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-PROGRESS-140",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
         busy = false
         local c = env.__VykronHubLicense
         if c then c:stop(message)else show(message)end
