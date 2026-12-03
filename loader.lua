@@ -417,6 +417,10 @@ local function installLoaderLocale(root, preferences, persist)
         ["Falha ao gerar identificador"]="Could not generate a device identifier",
         ["Nao foi possivel salvar o dispositivo"]="Could not save the device identifier",
     }
+    english["O GitHub demorou para entregar a hub. Tente novamente em instantes."]="GitHub took too long to deliver the hub. Try again shortly."
+    english["Falha ao baixar a hub do GitHub. Tente novamente em instantes."]="Could not download the hub from GitHub. Try again shortly."
+    english["O arquivo da hub esta temporariamente indisponivel."]="The hub file is temporarily unavailable."
+    english["O GitHub retornou um arquivo da hub invalido."]="GitHub returned an invalid hub file."
     local fragments={
         {" · transporte "," · transport "},{"O executor nao conseguiu executar a conexao HTTP.","The executor could not perform the HTTP connection."},{"Falha ao carregar: ","Loading failed: "},{"Identificando o jogo","Identifying the game"},{"Validando a key","Validating your key"},
         {"Carregando a hub","Loading the hub"},{"Conectando","Connecting"},{" · tentativa "," · attempt "},
@@ -700,6 +704,10 @@ local messages = {
     JOGO_NAO_SUPORTADO = "Este jogo ainda nao tem uma hub cadastrada e ativa.",
     HUB_SEM_ACESSO = "Sua key nao inclui acesso a esta hub. Consulte a equipe no Discord.",
     FALHA_AO_SALVAR = "O servidor nao conseguiu salvar. Tente novamente em instantes.",
+    SCRIPT_UPSTREAM_TIMEOUT = "O GitHub demorou para entregar a hub. Tente novamente em instantes.",
+    SCRIPT_UPSTREAM_FAILED = "Falha ao baixar a hub do GitHub. Tente novamente em instantes.",
+    SCRIPT_UNAVAILABLE = "O arquivo da hub esta temporariamente indisponivel.",
+    SCRIPT_INVALID_RESPONSE = "O GitHub retornou um arquivo da hub invalido.",
     REDE_TIMEOUT = "A conexao expirou. Tente validar novamente.",
     REDE_CANCELADA = "Requisicao cancelada.",
     REDE_TRANSPORTE = "O executor nao conseguiu executar a conexao HTTP.",
