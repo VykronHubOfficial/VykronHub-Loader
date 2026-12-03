@@ -171,7 +171,7 @@ local function networkNote(route,result,transport,started,status)
     networkHistory[#networkHistory+1]={stage=safeRoute,result=result,transport=transport or "none",
         elapsed=math.floor((os.clock()-started)*1000),status=tonumber(status) or 0}
     if #networkHistory>20 then table.remove(networkHistory,1) end
-    local report={version="LOADER-MOBILE-135",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
+    local report={version="LOADER-ARISE-138",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
     env.__VykronHubLoaderNetwork=report
     pcall(function() writefile("VykronHub/loader-network.json",Http:JSONEncode(report)) end)
 end
@@ -596,7 +596,7 @@ local function identifyPost(route,body,canContinue)
         local worker=task.spawn(function()
             local success,value=pcall(entry.fn,{
                 Url=BASE..route,Method="POST",Timeout=budget,
-                Headers={["Content-Type"]="application/json",Accept="application/json, text/plain"},
+                Headers={["Content-Type"]="application/json",Accept="application/json, text/plain",["Accept-Encoding"]="identity"},
                 Body=Http:JSONEncode(body),
             })
             if not abandoned then ok,response,done=success,value,true end
@@ -609,7 +609,7 @@ local function identifyPost(route,body,canContinue)
                 local stage=env.__VykronHubLoaderStatus or {}
                 stage.transport=entry.name;stage.elapsed=seconds
                 env.__VykronHubLoaderStatus=stage
-                status.Text="Identificando o jogo · transporte "..entry.name.." · "..seconds.." s"
+                status.Text=(route=="/v1/script"and "Carregando a hub"or "Identificando o jogo").." · transporte "..entry.name.." · "..seconds.." s"
             end
             local dt=task.wait(0.1);elapsed+=type(dt)=="number"and dt==dt and math.max(0.1,dt)or 0.1
         end
@@ -630,7 +630,7 @@ local function identifyPost(route,body,canContinue)
                 local parsed,value=pcall(function()return Http:JSONDecode(raw)end)
                 if parsed and type(value)=="table"then decoded=value end
             end
-            if code==200 and type(decoded)~="table"then
+            if code==200 and route~="/v1/script"and type(decoded)~="table"then
                 networkNote(route,"invalid-response",entry.name,began,code)
                 return 0,{erro="RESPOSTA_INVALIDA"},nil,started
             end
@@ -650,7 +650,7 @@ local function identifyPost(route,body,canContinue)
 end
 
 local function post(route, body, canContinue)
-    if route=="/v1/jogo"then return identifyPost(route,body,canContinue)end
+    if route=="/v1/jogo"or route=="/v1/script"then return identifyPost(route,body,canContinue)end
     local elapsed=0
     local startedAt = os.clock()
     local done, abandoned, ok, response = false, false, nil, nil
@@ -661,7 +661,7 @@ local function post(route, body, canContinue)
             if abandoned then return end
             activeTransport=entry.name
             success,value=pcall(entry.fn,{Url=BASE..route,Method="POST",
-                Timeout=40,Headers={["Content-Type"]="application/json",Accept="application/json, text/plain"},Body=Http:JSONEncode(body)})
+                Timeout=40,Headers={["Content-Type"]="application/json",Accept="application/json, text/plain",["Accept-Encoding"]="identity"},Body=Http:JSONEncode(body)})
             if success and type(value)=="table" then break end
             -- Only unsupported/throwing transports fall back. HTTP auth errors never do.
         end
@@ -1088,7 +1088,7 @@ local function submit(automatic)
         end
         local first=text:match("^[^\r\n]+")or "Unknown error"
         local message="Falha ao carregar: "..first:sub(1,160)
-        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-MOBILE-135",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
+        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-ARISE-138",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
         busy = false
         local c = env.__VykronHubLicense
         if c then c:stop(message)else show(message)end
