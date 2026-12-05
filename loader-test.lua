@@ -1,4 +1,4 @@
--- Licensed TEST151 bootstrap; preserves the normal key flow and installs local test continuity.
+-- Licensed TEST152 bootstrap; preserves the normal key flow and installs local test continuity.
 if game.GameId~=7074860883 then
     assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/a72570840d96a12190441d3aadffc9229cffd304/loader-library-test.lua")))()
     return
@@ -7,7 +7,7 @@ local env=getgenv()
 if type(env.VykronCraftTestStop)=="function"then env.VykronCraftTestStop()end
 local uid=game:GetService("Players").LocalPlayer.UserId
 local codec=game:GetService("HttpService")
-for version=142,150 do
+for version=142,151 do
     local path="VykronHub/Tests/QuestTest-TEST"..version.."-"..uid..".json"
     local ok,previous=pcall(function()return codec:JSONDecode(readfile(path))end)
     if ok and type(previous)=="table"and previous.userId==uid and previous.armed==true then previous.armed=false;writefile(path,codec:JSONEncode(previous))end
@@ -30,12 +30,12 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/8f24f386c3bf7b43fdfc3c3e35d091dab2c25c0f/"
-local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test151")
-assert(runtime:find("VYKRON-SPECTRAL-GROUPS-2.0-TEST151-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
-local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test151")
-assert(starter:find("TEST151",1,true),"Starter de teste ainda nao atualizado.")
-writefile("VykronHub/Tests/Arise-2.0-test151.lua",runtime)
-writefile("VykronHub/Tests/Iniciar-teste-2.0-test151.lua",starter)
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/abebd5424ec3268b7780c15851d01b7be1745e1a/"
+local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test152")
+assert(runtime:find("VYKRON-SPECTRAL-MAX-2.0-TEST152-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test152")
+assert(starter:find("TEST152",1,true),"Starter de teste ainda nao atualizado.")
+writefile("VykronHub/Tests/Arise-2.0-test152.lua",runtime)
+writefile("VykronHub/Tests/Iniciar-teste-2.0-test152.lua",starter)
 assert(loadstring(starter))()
-print("[VykronHub TEST151] Spectral Forge: shadow names, rank groups, native controls and confirmed crafting. Keep Auto Execute enabled for test continuity.")
+print("[VykronHub TEST152] Spectral Auto Max, type selection, Keys-style grid and Auto Best event difficulty. Keep Auto Execute enabled for test continuity.")
