@@ -30,9 +30,9 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/d0bf2f3da618ad558681f7f122819c84458e17ba/"
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/adeed4cc7aa2eda42e8a6d045b4fb4ecec2af6ff/"
 local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test150")
-assert(runtime:find("VYKRON-SPECTRAL-FORGE-2.0-TEST150-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+assert(runtime:find("VYKRON-SPECTRAL-FORGE-2.0-TEST150-R1-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
 local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test150")
 assert(starter:find("TEST150",1,true),"Starter de teste ainda nao atualizado.")
 writefile("VykronHub/Tests/Arise-2.0-test150.lua",runtime)
