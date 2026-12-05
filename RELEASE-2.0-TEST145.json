@@ -1,0 +1,163 @@
+{
+  "build": "VYKRON-SPEED-CHECKPOINT-2.0-TEST145-20261205",
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "fix/speed-preparation-145",
+  "sourceCommit": "453392f3560597cd9c51bcb328c0a4e65ec95fa9",
+  "includes": "Approved TEST144 package",
+  "preset": "Weak",
+  "licensed": true,
+  "userAuthorizedActive": true,
+  "previousActive": "f70c5524e9ef445f0ed680ae833bbc7db07ca3e9",
+  "testRollback": "7c98acfbf0cebdd2105cafe0ea370a54f0ecd357",
+  "changes": [
+    "Initial checkpoint speed while replicated wave/floor is zero",
+    "Upcoming wave speed inside native intermission/ShowSpeed only",
+    "Mode-specific speed windows survive initial mode detection and replay",
+    "Reached checkpoint lists without Every*200 clipping",
+    "Respect native checkpoint cadence and explicit MaxCheck",
+    "Exit and team switching retain real progress"
+  ],
+  "checks": 1624,
+  "regression": [
+    {
+      "test": "collection_test",
+      "result": "PASS 28 collection planning, priority, preservation and restoration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_persistence_test",
+      "result": "PASS 10 Collection sidecar, bootstrap, account isolation and write verification checks",
+      "exitCode": 0
+    },
+    {
+      "test": "kamish_summon_test",
+      "result": "PASS 59 Kamish Summon integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "upgrades_shops_test",
+      "result": "PASS 77 native Upgrades queue, exchanges, UI and complete-shop checks",
+      "exitCode": 0
+    },
+    {
+      "test": "farm_categories_test",
+      "result": "PASS 321 Farm category integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "recurring_quests_test",
+      "result": "PASS 211 recurring quest policy/runtime checks",
+      "exitCode": 0
+    },
+    {
+      "test": "refill_teams_test",
+      "result": "PASS 47 Trial team equip/confirm/return/recovery checks",
+      "exitCode": 0
+    },
+    {
+      "test": "gate_sigil_test",
+      "result": "PASS 42 Gate Sigil natural priority, waves, completion, native use, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "guild_dps_controller_test",
+      "result": "PASS 6 real Guild controller DPS and cap-return gates",
+      "exitCode": 0
+    },
+    {
+      "test": "native_portal_replay_test",
+      "result": "PASS 10 native Portal replay/leave/rune checks",
+      "exitCode": 0
+    },
+    {
+      "test": "auto_buy_infusion_test",
+      "result": "PASS 114 Auto Buy/Infusion integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "craft_continuity_test",
+      "result": "PASS 41 Craft continuity/reload checks",
+      "exitCode": 0
+    },
+    {
+      "test": "visible_ui_scheduler_test",
+      "result": "PASS 22 scoped UI scheduling, minimized reset, navigation and warning checks",
+      "exitCode": 0
+    },
+    {
+      "test": "quest_reset_test",
+      "result": "PASS 106 native quest reset checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_tree_test",
+      "result": "PASS 72 Skill Tree native eligibility, queue, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_mastery_test",
+      "result": "PASS 59 Mastery balancing, native repeatable confirmation, persistence and Farm styling checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_hunter_test",
+      "result": "PASS 20 Hunter, future branch/node discovery, native eligibility, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "buy_virtualization_test",
+      "result": "PASS 34 Buy viewport, pool, focus, filters and offscreen automation checks",
+      "exitCode": 0
+    },
+    {
+      "test": "fast_click_test",
+      "result": "PASS 95 Fast Click integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "mode_editor_persistence_test",
+      "result": "PASS 30 durable mode editor persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "navigation_persistence_test",
+      "result": "PASS 14 navigation persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "speed_preparation_test",
+      "result": "PASS 42 speed preparation, checkpoint, next-wave, replay and isolation checks",
+      "exitCode": 0
+    },
+    {
+      "test": "labyrinth_checkpoints_test",
+      "result": "PASS 20 Labyrinth native checkpoint checks",
+      "exitCode": 0
+    },
+    {
+      "test": "mode_speed_isolation_test",
+      "result": "PASS 39 mode speed isolation/UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "dungeon_utilities_test",
+      "result": "PASS 105 dungeon utility checks",
+      "exitCode": 0
+    }
+  ],
+  "liveReadOnly": {
+    "desertRecord": 2381,
+    "expectedLastDesertCheckpoint": 2380,
+    "labyrinthRecord": 1419,
+    "nativeLabyrinthMaxCheck": 1200
+  },
+  "validationGaps": [
+    "Actual in-combat preparation speed acceptance and physical replay at the affected checkpoint"
+  ],
+  "otherGamesChanged": false,
+  "keyServerChanged": false,
+  "normalLoaderChanged": false,
+  "protectedSha256": "df0053469faf70ef79356210bd798026e3b034a1003c8a430739120617728f9b",
+  "protectedBytes": 2634677,
+  "compiled": true
+}
