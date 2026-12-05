@@ -1,4 +1,4 @@
--- Licensed TEST145 bootstrap; preserves the normal key flow and installs local test continuity.
+-- Licensed TEST146 bootstrap; preserves the normal key flow and installs local test continuity.
 if game.GameId~=7074860883 then
     assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/a72570840d96a12190441d3aadffc9229cffd304/loader-library-test.lua")))()
     return
@@ -22,12 +22,12 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/2121a93e2844e32b00f233bef6bf8df0c2aafa29/"
-local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test145")
-assert(runtime:find("VYKRON-SPEED-CHECKPOINT-2.0-TEST145-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
-local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test145")
-assert(starter:find("TEST145",1,true),"Starter de teste ainda nao atualizado.")
-writefile("VykronHub/Tests/Arise-2.0-test145.lua",runtime)
-writefile("VykronHub/Tests/Iniciar-teste-2.0-test145.lua",starter)
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/bf9dd15ff94a7cb62fabfc3f2598e0c9d7be2b99/"
+local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test146")
+assert(runtime:find("VYKRON-SPEED-NIL-2.0-TEST146-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test146")
+assert(starter:find("TEST146",1,true),"Starter de teste ainda nao atualizado.")
+writefile("VykronHub/Tests/Arise-2.0-test146.lua",runtime)
+writefile("VykronHub/Tests/Iniciar-teste-2.0-test146.lua",starter)
 assert(loadstring(starter))()
-print("[VykronHub TEST145] Preparation speed + dynamic reached checkpoints. Keep Auto Execute enabled for test continuity.")
+print("[VykronHub TEST146] Native nil-wave countdown fix + dynamic checkpoints. Keep Auto Execute enabled for test continuity.")
