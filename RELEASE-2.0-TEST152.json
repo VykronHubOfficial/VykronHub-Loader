@@ -1,0 +1,214 @@
+{
+  "build": "VYKRON-SPECTRAL-MAX-2.0-TEST152-20261205",
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "test/spectral-max-152",
+  "sourceCommit": "18f69f78dc2f59ba70f49f43748cda4fdff10ef5",
+  "preset": "Weak",
+  "licensed": true,
+  "activeChanged": false,
+  "activeCommit": "a0d83d98906fc2b1e437a44ccab079381d150ff3",
+  "testRollback": "311c102fb857ca0fd1e994ee6e7f3f427a78f462",
+  "checks": 1873,
+  "changes": [
+    "Keys-style Spectral Forge grid with native item and material assets",
+    "Multi-select shadow types with pending counts, excluding completed copies/types",
+    "Auto Max Spectral persists, waits without resources, resumes for matching acquired copies",
+    "Auto Best inside difficulty selector for Dragon, Bloodmoon, Eclipse and Halloween Raid",
+    "Stocked highest released/open/season-valid key; manual opt-out, save rollback, exact quest/Collection isolation",
+    "End-of-run native replay at same stocked tier or single Leave vote for fallback; no mid-combat tier changes"
+  ],
+  "validationGaps": [
+    "No paid Forge upgrade or complete live multi-tier event sequence performed",
+    "Party-wide Auto Best fallback remains untested"
+  ],
+  "regression": [
+    {
+      "test": "collection_test",
+      "result": "PASS 28 collection planning, priority, preservation and restoration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_persistence_test",
+      "result": "PASS 10 Collection sidecar, bootstrap, account isolation and write verification checks",
+      "exitCode": 0
+    },
+    {
+      "test": "kamish_summon_test",
+      "result": "PASS 59 Kamish Summon integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "upgrades_shops_test",
+      "result": "PASS 87 native Upgrades queue, exchanges, UI and complete-shop checks",
+      "exitCode": 0
+    },
+    {
+      "test": "farm_categories_test",
+      "result": "PASS 321 Farm category integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "recurring_quests_test",
+      "result": "PASS 211 recurring quest policy/runtime checks",
+      "exitCode": 0
+    },
+    {
+      "test": "refill_teams_test",
+      "result": "PASS 47 Trial team equip/confirm/return/recovery checks",
+      "exitCode": 0
+    },
+    {
+      "test": "gate_sigil_test",
+      "result": "PASS 42 Gate Sigil natural priority, waves, completion, native use, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "guild_dps_controller_test",
+      "result": "PASS 6 real Guild controller DPS and cap-return gates",
+      "exitCode": 0
+    },
+    {
+      "test": "native_portal_replay_test",
+      "result": "PASS 14 native Portal replay/leave/rune checks",
+      "exitCode": 0
+    },
+    {
+      "test": "auto_buy_infusion_test",
+      "result": "PASS 114 Auto Buy/Infusion integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "craft_continuity_test",
+      "result": "PASS 41 Craft continuity/reload checks",
+      "exitCode": 0
+    },
+    {
+      "test": "visible_ui_scheduler_test",
+      "result": "PASS 22 scoped UI scheduling, minimized reset, navigation and warning checks",
+      "exitCode": 0
+    },
+    {
+      "test": "quest_reset_test",
+      "result": "PASS 106 native quest reset checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_tree_test",
+      "result": "PASS 72 Skill Tree native eligibility, queue, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_mastery_test",
+      "result": "PASS 59 Mastery balancing, native repeatable confirmation, persistence and Farm styling checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_hunter_test",
+      "result": "PASS 20 Hunter, future branch/node discovery, native eligibility, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "buy_virtualization_test",
+      "result": "PASS 34 Buy viewport, pool, focus, filters and offscreen automation checks",
+      "exitCode": 0
+    },
+    {
+      "test": "fast_click_test",
+      "result": "PASS 95 Fast Click integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "mode_editor_persistence_test",
+      "result": "PASS 30 durable mode editor persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "navigation_persistence_test",
+      "result": "PASS 14 navigation persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "speed_preparation_test",
+      "result": "PASS 55 speed preparation, checkpoint, next-wave, replay and isolation checks",
+      "exitCode": 0
+    },
+    {
+      "test": "labyrinth_checkpoints_test",
+      "result": "PASS 20 Labyrinth native checkpoint checks",
+      "exitCode": 0
+    },
+    {
+      "test": "mode_speed_isolation_test",
+      "result": "PASS 39 mode speed isolation/UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "dungeon_utilities_test",
+      "result": "PASS 105 dungeon utility checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_order_test",
+      "result": "PASS 19 Collection stage order, key eligibility, safe handoff and save checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_ui_test",
+      "result": "PASS 30 Collection priority UI, arrows, mouse/touch, keys and persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_owned_ingredients_test",
+      "result": "PASS 17 Collection existing/protected/equipped/Bank ingredient checks",
+      "exitCode": 0
+    },
+    {
+      "test": "pass_capacity_test",
+      "result": "PASS 10 pass reward capacity and resume checks",
+      "exitCode": 0
+    },
+    {
+      "test": "apex_claim_test",
+      "result": "PASS 44 Apex claim checks",
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_forge_test",
+      "result": "PASS 30 Spectral Forge discovery, stages, native packets, protections, receipts and persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_forge_ui_test",
+      "result": "PASS 22 Spectral type selector, pending counts, key-style grid and Auto Max UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_groups_test",
+      "result": "PASS 18 Auto Max resource suspension, completion filtering, type selection and persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "auto_best_test",
+      "result": "PASS 32 Auto Best stock order, selector, manual fallback and profile checks",
+      "exitCode": 0
+    }
+  ],
+  "sha256": "a48de95571da09d9c565d12a19466099f72e16cebcaac25332930e15cbc94492",
+  "bytes": 2787932,
+  "protectedCompile": true,
+  "licensedLocalPreview": {
+    "account": "GuihDadesz",
+    "maxStage": 3,
+    "pendingTypes": 43,
+    "sampleMaxedCopiesIncluded": 0,
+    "cardColumns": 2,
+    "materialIconsLoaded": true,
+    "autoMaxEnabled": false,
+    "nativeBestKeys": {
+      "dragon": "DragonSealDestruction",
+      "manor": "BloodmoonNightmarePass",
+      "eclipse": "EclipseSigilNightmare",
+      "halloween": "HLKeyRaidNightmare"
+    }
+  }
+}
