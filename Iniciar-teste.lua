@@ -2,7 +2,7 @@
 local E=getgenv()
 local P=game:GetService("Players").LocalPlayer
 local Http=game:GetService("HttpService")
-local build="VYKRON-SPECTRAL-FORGE-2.0-TEST150-20261205"
+local build="VYKRON-SPECTRAL-FORGE-2.0-TEST150-R1-20261205"
 local marker="VykronHub/Tests/QuestTest-TEST150-"..P.UserId..".json"
 local valid,licensed=pcall(function() return E.__VykronHubLicense:isValid() end)
 assert(valid and licensed,"Execute primeiro o loader normal com sua key valida.")

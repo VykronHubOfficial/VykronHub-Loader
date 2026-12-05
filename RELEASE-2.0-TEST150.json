@@ -1,5 +1,5 @@
 {
-  "build": "VYKRON-SPECTRAL-FORGE-2.0-TEST150-20261205",
+  "build": "VYKRON-SPECTRAL-FORGE-2.0-TEST150-R1-20261205",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/spectral-forge-150",
   "preset": "Weak",
@@ -7,14 +7,15 @@
   "activeAuthorized": true,
   "activeRollback": "74331ed64bd9f9c77bb7d67e2cccf1c6749394b8",
   "testRollback": "ed7836213c285d6f6638ed3169043ab043df5f32",
-  "checks": 1810,
+  "checks": 1815,
   "changes": [
     "Native Spectral Forge catalogue: Mounts, Weapons, Shadows, Relics, Fusions",
     "Per-copy shadow target stage and additional recipe quantity",
     "Native assets and ingredient stock/cost lists",
     "Verified account persistence and selected UID reservations",
     "Confirmed one-at-a-time packets, no automatic resend of uncertain spend",
-    "Includes prior Collection priority, ingredient, asset and independent exchange fixes"
+    "Includes prior Collection priority, ingredient, asset and independent exchange fixes",
+    "Initialize and refresh Spectral Forge entry text/category visibility"
   ],
   "validationGaps": [
     "No real paid Forge/fusion consumption was performed"
@@ -177,11 +178,11 @@
     },
     {
       "test": "spectral_forge_ui_test",
-      "result": "PASS 13 Spectral Forge full-engine UI checks",
+      "result": "PASS 18 Spectral Forge full-engine UI checks",
       "exitCode": 0
     }
   ],
-  "sourceCommit": "df18c9cef3150c1870ecfeb83b7a0d08ea095e23",
+  "sourceCommit": "7fc3a084e59f891efe7d7c2aef3804cbe53175aa",
   "nativeCatalogue": {
     "Mounts": 32,
     "Weapons": 5,
@@ -190,8 +191,9 @@
     "Relics": "native-supported owned UID"
   },
   "nativeCatalogueObservedAccount": "GuihDadesz",
-  "sha256": "09ad5ba6d28a4f5fa53e29defa1c5403137a13231fdbdc6aa73e1d922daf9972",
-  "bytes": 2661961,
   "protectedCompile": true,
-  "activeChanged": false
+  "activeChanged": false,
+  "sha256": "7a6ed11a00bd874d2dbd4e4c7cdbd0423587173e04a2381775789ee577d92baa",
+  "bytes": 2655246,
+  "revision": "R1"
 }
