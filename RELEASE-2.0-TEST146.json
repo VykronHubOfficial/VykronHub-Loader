@@ -1,0 +1,169 @@
+{
+  "build": "VYKRON-SPEED-NIL-2.0-TEST146-20261205",
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "fix/speed-nil-preparation-146",
+  "sourceCommit": "76df2ca16851c8d25abf6156498833d37ca2f1c7",
+  "includes": "TEST145 dynamic checkpoints and approved TEST144 package",
+  "preset": "Weak",
+  "licensed": true,
+  "userAuthorizedActive": true,
+  "previousActive": "d298ee28ced6541437dcdd4552569c7632317bcb",
+  "testRollback": "3722ad311ceaf51327b9a5f2ff14b910124aff33",
+  "rootCause": "Native HUD renders missing CurrentWave as zero; TEST145 only accepted numeric zero during preparation.",
+  "changes": [
+    "Normalize missing progress only during established preparation",
+    "Exit and teams keep actual progress",
+    "Initially missing castle room recognized without extrapolating post-combat gaps",
+    "Prior different-mode entry no longer suppresses checkpoint fallback"
+  ],
+  "checks": 1637,
+  "regression": [
+    {
+      "test": "collection_test",
+      "result": "PASS 28 collection planning, priority, preservation and restoration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_persistence_test",
+      "result": "PASS 10 Collection sidecar, bootstrap, account isolation and write verification checks",
+      "exitCode": 0
+    },
+    {
+      "test": "kamish_summon_test",
+      "result": "PASS 59 Kamish Summon integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "upgrades_shops_test",
+      "result": "PASS 77 native Upgrades queue, exchanges, UI and complete-shop checks",
+      "exitCode": 0
+    },
+    {
+      "test": "farm_categories_test",
+      "result": "PASS 321 Farm category integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "recurring_quests_test",
+      "result": "PASS 211 recurring quest policy/runtime checks",
+      "exitCode": 0
+    },
+    {
+      "test": "refill_teams_test",
+      "result": "PASS 47 Trial team equip/confirm/return/recovery checks",
+      "exitCode": 0
+    },
+    {
+      "test": "gate_sigil_test",
+      "result": "PASS 42 Gate Sigil natural priority, waves, completion, native use, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "guild_dps_controller_test",
+      "result": "PASS 6 real Guild controller DPS and cap-return gates",
+      "exitCode": 0
+    },
+    {
+      "test": "native_portal_replay_test",
+      "result": "PASS 10 native Portal replay/leave/rune checks",
+      "exitCode": 0
+    },
+    {
+      "test": "auto_buy_infusion_test",
+      "result": "PASS 114 Auto Buy/Infusion integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "craft_continuity_test",
+      "result": "PASS 41 Craft continuity/reload checks",
+      "exitCode": 0
+    },
+    {
+      "test": "visible_ui_scheduler_test",
+      "result": "PASS 22 scoped UI scheduling, minimized reset, navigation and warning checks",
+      "exitCode": 0
+    },
+    {
+      "test": "quest_reset_test",
+      "result": "PASS 106 native quest reset checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_tree_test",
+      "result": "PASS 72 Skill Tree native eligibility, queue, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_mastery_test",
+      "result": "PASS 59 Mastery balancing, native repeatable confirmation, persistence and Farm styling checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_hunter_test",
+      "result": "PASS 20 Hunter, future branch/node discovery, native eligibility, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "buy_virtualization_test",
+      "result": "PASS 34 Buy viewport, pool, focus, filters and offscreen automation checks",
+      "exitCode": 0
+    },
+    {
+      "test": "fast_click_test",
+      "result": "PASS 95 Fast Click integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "mode_editor_persistence_test",
+      "result": "PASS 30 durable mode editor persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "navigation_persistence_test",
+      "result": "PASS 14 navigation persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "speed_preparation_test",
+      "result": "PASS 55 speed preparation, checkpoint, next-wave, replay and isolation checks",
+      "exitCode": 0
+    },
+    {
+      "test": "labyrinth_checkpoints_test",
+      "result": "PASS 20 Labyrinth native checkpoint checks",
+      "exitCode": 0
+    },
+    {
+      "test": "mode_speed_isolation_test",
+      "result": "PASS 39 mode speed isolation/UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "dungeon_utilities_test",
+      "result": "PASS 105 dungeon utility checks",
+      "exitCode": 0
+    }
+  ],
+  "liveDesertValidation": {
+    "account": "GuihDadesz",
+    "checkpoint": 2250,
+    "before": "desert:nil:true:nil",
+    "after": "desert:nil:true:32",
+    "firstWave": "desert:2250:false:32",
+    "laterWaves": [
+      2251,
+      2252
+    ],
+    "manualPaidResetSent": false,
+    "method": "nil-preparation adapter applied to licensed TEST145 worker; original controller sent the normal speed request"
+  },
+  "validationGaps": [
+    "Missing-room castle entry branch simulated; not observed in a fresh castle run"
+  ],
+  "otherGamesChanged": false,
+  "keyServerChanged": false,
+  "normalLoaderChanged": false,
+  "protectedSha256": "14abcaec83ac78c0a59bc96b08b8e636f3588457bceacf2372184908e2c55db2",
+  "protectedBytes": 2708843,
+  "compiled": true
+}
