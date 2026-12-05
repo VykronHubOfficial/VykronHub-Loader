@@ -1,4 +1,4 @@
--- Licensed TEST147 bootstrap; preserves the normal key flow and installs local test continuity.
+-- Licensed TEST148 bootstrap; preserves the normal key flow and installs local test continuity.
 if game.GameId~=7074860883 then
     assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/a72570840d96a12190441d3aadffc9229cffd304/loader-library-test.lua")))()
     return
@@ -22,12 +22,12 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/980cdd2bd624f97364f3bca91e3052df38753d78/"
-local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test147")
-assert(runtime:find("VYKRON-COLLECTION-ORDER-2.0-TEST147-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
-local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test147")
-assert(starter:find("TEST147",1,true),"Starter de teste ainda nao atualizado.")
-writefile("VykronHub/Tests/Arise-2.0-test147.lua",runtime)
-writefile("VykronHub/Tests/Iniciar-teste-2.0-test147.lua",starter)
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/4acca139a6a6314a3021d8cd9d5fc144b595893f/"
+local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test148")
+assert(runtime:find("VYKRON-COLLECTION-ASSETS-2.0-TEST148-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test148")
+assert(starter:find("TEST148",1,true),"Starter de teste ainda nao atualizado.")
+writefile("VykronHub/Tests/Arise-2.0-test148.lua",runtime)
+writefile("VykronHub/Tests/Iniciar-teste-2.0-test148.lua",starter)
 assert(loadstring(starter))()
-print("[VykronHub TEST147] Collection priorities + exact keys + independent Auto Exchange. Keep Auto Execute enabled for test continuity.")
+print("[VykronHub TEST148] Collection mode assets + owned protected ingredients + independent Auto Exchange. Keep Auto Execute enabled for test continuity.")
