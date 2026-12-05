@@ -1,0 +1,20 @@
+{
+  "build": "VYKRON-COLLECTION-GACHA-2.0-TEST142-20261204",
+  "sourceCommit": "65e3e2e276a927fba0a93989ec4b1b86fd2d927a",
+  "preset": "Weak",
+  "protectedSha256": "927c27a0b4451aead763b33a29c808bf3feb394f81a4637ea6954a8f1fe5a662",
+  "protectedBytes": 2695375,
+  "compiled": true,
+  "checks": 1025,
+  "regression": [],
+  "liveReadOnly": {
+    "account": "GuihDadesz",
+    "registered": 132,
+    "total": 133,
+    "missing": "AbyssalBoneLeviathan",
+    "route": "heavenly"
+  },
+  "liveFarmingCycleValidated": false,
+  "livePurchasesValidated": false,
+  "activeChanged": false
+}
