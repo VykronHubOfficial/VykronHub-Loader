@@ -1,0 +1,179 @@
+{
+  "build": "VYKRON-COLLECTION-ASSETS-2.0-TEST148-20261205",
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "test/collection-assets-owned-148",
+  "sourceCommit": "ecc58798062b751a17809dd0f07e7ed0e35f1509",
+  "includes": "TEST147 saved priorities and independent Auto Exchange; TEST146 speed fixes",
+  "preset": "Weak",
+  "licensed": true,
+  "activeChanged": false,
+  "activeCommit": "db10a78d0d0955304dc6675fa4e7c81d599b65f7",
+  "testRollback": "ea4b79716a8f52bdda4c3c12db74d0e3afccd2dc",
+  "changes": [
+    "34px original mode assets in Collection priorities, text and badge spacing",
+    "Do not refarm fusion inputs already present but protected/equipped/on expedition or explicitly in Bank",
+    "Native equipped UID list takes precedence over stale per-item Equipped=false",
+    "Preserve protected/favorite weapon inputs from native FreeWeapons candidates",
+    "Preserve material shortages alongside protected-input explanation"
+  ],
+  "checks": 1709,
+  "regression": [
+    {
+      "test": "collection_test",
+      "result": "PASS 28 collection planning, priority, preservation and restoration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_persistence_test",
+      "result": "PASS 10 Collection sidecar, bootstrap, account isolation and write verification checks",
+      "exitCode": 0
+    },
+    {
+      "test": "kamish_summon_test",
+      "result": "PASS 59 Kamish Summon integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "upgrades_shops_test",
+      "result": "PASS 87 native Upgrades queue, exchanges, UI and complete-shop checks",
+      "exitCode": 0
+    },
+    {
+      "test": "farm_categories_test",
+      "result": "PASS 321 Farm category integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "recurring_quests_test",
+      "result": "PASS 211 recurring quest policy/runtime checks",
+      "exitCode": 0
+    },
+    {
+      "test": "refill_teams_test",
+      "result": "PASS 47 Trial team equip/confirm/return/recovery checks",
+      "exitCode": 0
+    },
+    {
+      "test": "gate_sigil_test",
+      "result": "PASS 42 Gate Sigil natural priority, waves, completion, native use, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "guild_dps_controller_test",
+      "result": "PASS 6 real Guild controller DPS and cap-return gates",
+      "exitCode": 0
+    },
+    {
+      "test": "native_portal_replay_test",
+      "result": "PASS 10 native Portal replay/leave/rune checks",
+      "exitCode": 0
+    },
+    {
+      "test": "auto_buy_infusion_test",
+      "result": "PASS 114 Auto Buy/Infusion integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "craft_continuity_test",
+      "result": "PASS 41 Craft continuity/reload checks",
+      "exitCode": 0
+    },
+    {
+      "test": "visible_ui_scheduler_test",
+      "result": "PASS 22 scoped UI scheduling, minimized reset, navigation and warning checks",
+      "exitCode": 0
+    },
+    {
+      "test": "quest_reset_test",
+      "result": "PASS 106 native quest reset checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_tree_test",
+      "result": "PASS 72 Skill Tree native eligibility, queue, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_mastery_test",
+      "result": "PASS 59 Mastery balancing, native repeatable confirmation, persistence and Farm styling checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_hunter_test",
+      "result": "PASS 20 Hunter, future branch/node discovery, native eligibility, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "buy_virtualization_test",
+      "result": "PASS 34 Buy viewport, pool, focus, filters and offscreen automation checks",
+      "exitCode": 0
+    },
+    {
+      "test": "fast_click_test",
+      "result": "PASS 95 Fast Click integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "mode_editor_persistence_test",
+      "result": "PASS 30 durable mode editor persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "navigation_persistence_test",
+      "result": "PASS 14 navigation persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "speed_preparation_test",
+      "result": "PASS 55 speed preparation, checkpoint, next-wave, replay and isolation checks",
+      "exitCode": 0
+    },
+    {
+      "test": "labyrinth_checkpoints_test",
+      "result": "PASS 20 Labyrinth native checkpoint checks",
+      "exitCode": 0
+    },
+    {
+      "test": "mode_speed_isolation_test",
+      "result": "PASS 39 mode speed isolation/UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "dungeon_utilities_test",
+      "result": "PASS 105 dungeon utility checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_order_test",
+      "result": "PASS 19 Collection stage order, key eligibility, safe handoff and save checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_ui_test",
+      "result": "PASS 30 Collection priority UI, arrows, mouse/touch, keys and persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_owned_ingredients_test",
+      "result": "PASS 13 Collection existing/protected/equipped/Bank ingredient checks",
+      "exitCode": 0
+    }
+  ],
+  "affectedAccountFinding": {
+    "account": "chefrodolpho",
+    "collection": "123/133",
+    "target": "HL26Beru",
+    "reason": "HallowMarshal input present but all copies protected; three ingredient names already registered",
+    "missingMaterial": "EclipseShard 3/10",
+    "inventoryFlagsChanged": false
+  },
+  "validationGaps": [
+    "Actual fusion consumption and full multi-input Bank transfer",
+    "Complete incomplete-collection farm cycle"
+  ],
+  "keyServerChanged": false,
+  "normalLoaderChanged": false,
+  "protectedSha256": "84350aa50ef6bd823e7048ac78d902e824ef2462859d69269c4c3ba94cfde34b",
+  "protectedBytes": 2727834,
+  "compiled": true
+}
