@@ -20,13 +20,13 @@ local function policyCase(kind,preset)
  return code,reply,normal,parts,saved,warning,options,prefs
 end
 local code,reply,n,p,saved,warn,opts=policyCase("normal")
-check(code==200 and n==1 and p==0 and not saved,"normal path stays fast and does not force parts")
+check(code==200 and n==1 and p==0 and saved.downloadModes["7074860883"]=="normal","normal path stays fast and clears stale parts preference")
 check(opts.total==8 and opts.primaryOnly,"normal attempt bounded to one client and eight seconds")
 code,reply,n,p,saved,warn=policyCase("timeout")
 check(code==200 and p==1 and warn==false,"timeout switches with visible compatibility notice")
 check(saved.language=="PT"and saved.hideKey and saved.downloadModes["7074860883"]=="parts","only successful fallback saves mode and preserves preferences")
 code,reply,n,p,saved,warn=policyCase("timeout",true)
-check(code==200 and n==0 and p==1 and warn==true,"known-working mode skips normal wait on this device")
+check(code==200 and n==1 and p==1 and warn==false,"remembered fallback still tries fast route first")
 code,reply,n,p,saved=policyCase("partsfailed")
 check(code==0 and not saved,"failed compatibility mode is never persisted")
 for _,kind in ipairs({"denied","session","rate","cancel"})do code,reply,n,p=policyCase(kind);check(p==0,"no fallback around auth, rate limit or cancellation: "..kind)end

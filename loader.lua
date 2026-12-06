@@ -92,6 +92,14 @@ function Policy.silentStartup(cache, gameId)
     return key ~= nil and type(cache.confirmedByGame) == "table"
         and cache.confirmedByGame[tostring(gameId)] == key
 end
+-- Test runtime selection happens only after server activation authorizes this hub.
+function Policy.testRuntime(spec,userId,gameId,hubId)
+    if spec==nil then return nil end
+    if type(spec)~="table"or tostring(spec.userId)~=tostring(userId)or tostring(spec.gameId)~=tostring(gameId)or spec.hubId~=hubId or hubId~="arise"then return nil,"TEST_SCOPE_INVALID"end
+    if type(spec.source)~="string"or #spec.source<100 or #spec.source>12000000 or type(spec.build)~="string"or not spec.source:find(spec.build,1,true)
+        or not spec.source:find("-- STUDYHUB-LICENSED-1",1,true)or type(spec.sha256)~="string"or #spec.sha256~=64 or spec.bytes~=#spec.source then return nil,"TEST_RUNTIME_INVALID"end
+    return spec
+end
 function Policy.bindingEpoch(cache, gameId, key)
     local bindings = type(cache) == "table" and cache.bindingsByGame
     local binding = type(bindings) == "table" and bindings[tostring(gameId)]
@@ -172,7 +180,7 @@ local function networkNote(route,result,transport,started,status,part)
         elapsed=math.floor((os.clock()-started)*1000),status=tonumber(status) or 0,
         part=part or (env.__VykronHubLoaderStatus or {}).part,parts=(env.__VykronHubLoaderStatus or {}).parts}
     if #networkHistory>20 then table.remove(networkHistory,1) end
-    local report={version="LOADER-UX-141",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
+    local report={version="LOADER-TEST166",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
     env.__VykronHubLoaderNetwork=report
     pcall(function() writefile("VykronHub/loader-network.json",Http:JSONEncode(report)) end)
 end
@@ -181,6 +189,7 @@ local function readJson(path)
     local ok, value = pcall(function() return Http:JSONDecode(readfile(path)) end)
     return ok and type(value) == "table" and value or nil
 end
+local quietStartup=Policy.silentStartup(readJson("VykronHub/license.json"),game.GameId)
 local function validDevice(s)
     return type(s) == "string" and #s >= 32 and #s <= 128 and not s:find("[^%w_-]")
 end
@@ -360,7 +369,7 @@ copyDiagnostic.Activated:Connect(function()
     for _,r in ipairs(type(report.requests)=="table"and report.requests or{})do
         if type(r)=="table"then rows[#rows+1]={stage=word(r.stage),result=word(r.result),transport=word(r.transport),status=tonumber(r.status),elapsed=tonumber(r.elapsed),part=tonumber(r.part),parts=tonumber(r.parts)}end
     end
-    local data=Http:JSONEncode({version="LOADER-UX-141",gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
+    local data=Http:JSONEncode({version="LOADER-TEST166",gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
     local saved=pcall(writefile,"VykronHub/loader-diagnostic.json",data)
     local copied=type(setclipboard)=="function"and pcall(setclipboard,data)
     notice.Text=copied and "Diagnostico copiado. Envie para o suporte."or saved and "Diagnostico salvo em VykronHub/loader-diagnostic.json."or"Nao foi possivel copiar ou salvar o diagnostico."
@@ -541,7 +550,7 @@ env.__VykronHubLoaderLocale=locale
 
 local function show(message)
     if not gui.Parent then return end
-    gui.Enabled = true
+    quietStartup=false;gui.Enabled = true
     status.Text = message
     status.TextColor3=Color3.fromRGB(255,94,94)
     loaderView("error",message)
@@ -797,7 +806,7 @@ local function downloadParts(body,canContinue,restarted)
     if type(loaderView)=="function"then loaderView("download","Preparando o download...")end
     local function allowed()return loaderPresent()and(not canContinue or canContinue())end
     local function fail(code)return 409,{erro=code},nil,started end
-    gui.Enabled=true
+    gui.Enabled=not quietStartup
     local stage=env.__VykronHubLoaderStatus or {};stage.part=nil;stage.parts=nil;env.__VykronHubLoaderStatus=stage
     local code,manifest=identifyPost("/v1/script-manifest",body,allowed)
     if code~=200 then return code,manifest,nil,started end
@@ -879,11 +888,15 @@ local function runtimeDownload(body,canContinue)
         end
         return code,reply,source,started
     end
-    if modes[key]=="parts"then return parts(true)end
+    -- A previously successful fallback never replaces the next fast attempt.
     loaderView("download","Baixando a hub...")
     local code,reply,source,started=identifyPost("/v1/script",body,canContinue,{total=8,perClient=8,primaryOnly=true})
     local valid=code==200 and type(source)=="string"and source:find("-- STUDYHUB-LICENSED-1",1,true)
-    if valid then return code,reply,source,started end
+    if valid then
+        preferences.downloadModes=modes;modes[key]="normal"
+        pcall(function()writefile("VykronHub/loader-ui.json",Http:JSONEncode(preferences))end)
+        return code,reply,source,started
+    end
     if not loaderPresent()or(canContinue and not canContinue())then return 0,{erro="REDE_CANCELADA"},nil,started end
     if code==429 or Policy.classify(code,reply)~="retry"and code~=200 then return code,reply,source,started end
     networkNote("/startup/compatibility","fallback","parts",started,code)
@@ -985,7 +998,7 @@ local function startupPost(route, body, canContinue)
         lastCode, lastReply, lastRaw, lastStart = code, reply, raw, started
         if not allowed() then break end
         env.__VykronHubLoaderStatus.status = code
-        if Policy.classify(code, reply) == "retry" then gui.Enabled = true end
+        if Policy.classify(code, reply) == "retry" then gui.Enabled = not quietStartup end
         if Policy.classify(code, reply) ~= "retry" or attempt == 3 then return code, reply, raw, started end
         local pause = code == 429 and math.max(60, retryAfter or 60) or attempt * 3
         if totalWait+pause>=150 then break end
@@ -1080,7 +1093,7 @@ do
         self.moduleDownloadCount=self.moduleDownloadCount or 0
         self.moduleDownloadTotal=#reply.manifest.modules
         if not self.ready then
-            gui.Enabled=true
+            gui.Enabled=not quietStartup
             status.Text="Carregando modulos: "..self.moduleDownloadCount.."/"..self.moduleDownloadTotal.."..."
         end
         return reply.manifest
@@ -1100,7 +1113,7 @@ do
                 self.moduleDownloadSeen[moduleId]=true
                 self.moduleDownloadCount=(self.moduleDownloadCount or 0)+1
             end
-            gui.Enabled=true
+            gui.Enabled=not quietStartup
             status.Text="Carregando modulos: "..tostring(self.moduleDownloadCount or 0).."/"..tostring(self.moduleDownloadTotal or "?").."..."
         end
         return reply
@@ -1110,7 +1123,8 @@ end
 local function launch(key, automatic)
     if busy then return end
     busy = true
-    gui.Enabled=true;notice.Text="";UX.errorCode=nil;loaderView("checking","Verificando sua key...")
+    quietStartup=automatic==true and Policy.silentStartup(readJson("VykronHub/license.json"),game.GameId)
+    gui.Enabled=not quietStartup;notice.Text="";UX.errorCode=nil;loaderView("checking","Verificando sua key...")
     status.TextColor3=muted
     status.Text = "Conectando ao servidor de licencas..."
     local setupOK, setup = pcall(function()
@@ -1144,9 +1158,12 @@ local function launch(key, automatic)
         c:stop(problem(reply, "Nao foi possivel validar. Verifique o servidor e tente novamente."))
         busy = false return
     end
+    local testRuntime,testProblem=Policy.testRuntime(env.__VykronHubTestStartup,player.UserId,game.GameId,c.hubId)
+    if testProblem then c:stop(testProblem);busy=false;return end
     local function bindOriginal()
         local slot = c.hubId == "arise" and "__VykronHub" or "__VykronHubRuntime"
         local hub = env[slot]
+        if testRuntime and (not hub or not hub.state or hub.state.build~=testRuntime.build)then return end
         if hub and type(hub.destroy) == "function" and not c.boundHub then
             c.boundHub, c.hubSlot = hub, slot
             c:attach(function() hub.destroy() end)
@@ -1175,10 +1192,21 @@ local function launch(key, automatic)
         end
     end)
     status.Text = "Licenca validada. Carregando a hub..."
-    local scriptCode, scriptReply, source = startupPost("/v1/script", {sessao = c.token, dispositivo = device}, function() return c:isValid() end)
-    if c:isValid() and Policy.classify(scriptCode, scriptReply) == "reauth" and recoverSession(c) then
-        scriptCode, scriptReply, source = startupPost("/v1/script", {sessao = c.token, dispositivo = device}, function() return c:isValid() end)
+    local function authorizedRuntime()
+        assert(c:isValid(),"Autorizacao encerrada")
+        if testRuntime then
+            loaderView("integrity","Conferindo o runtime de teste...")
+            local digest=transferSHA256(testRuntime.source,function()return c:isValid()end)
+            if digest~=testRuntime.sha256 then return 409,{erro="SCRIPT_TRANSFER_INVALID"}end
+            return 200,nil,testRuntime.source
+        end
+        local code,reply,text=startupPost("/v1/script",{sessao=c.token,dispositivo=device},function()return c:isValid()end)
+        if c:isValid()and Policy.classify(code,reply)=="reauth"and recoverSession(c)then
+            code,reply,text=startupPost("/v1/script",{sessao=c.token,dispositivo=device},function()return c:isValid()end)
+        end
+        return code,reply,text
     end
+    local scriptCode,scriptReply,source=authorizedRuntime()
     if not c:isValid() then busy = false return end
     if scriptCode ~= 200 then
         c:stop(problem(scriptReply, "Nao foi possivel baixar a hub. Verifique a conexao e tente novamente."))
@@ -1241,10 +1269,7 @@ local function launch(key, automatic)
         status.Text = "Falha ao compilar a hub. Baixando novamente · tentativa " .. (compileAttempt + 1) .. "/3…"
         while c:isValid() and os.clock() < untilAt do task.wait(0.25) end
         if not c:isValid() then busy = false return end
-        scriptCode, scriptReply, source = startupPost("/v1/script", {sessao = c.token, dispositivo = device}, function() return c:isValid() end)
-        if c:isValid() and Policy.classify(scriptCode, scriptReply) == "reauth" and recoverSession(c) then
-            scriptCode, scriptReply, source = startupPost("/v1/script", {sessao = c.token, dispositivo = device}, function() return c:isValid() end)
-        end
+        scriptCode,scriptReply,source=authorizedRuntime()
         if not c:isValid() then busy = false return end
         if scriptCode ~= 200 then c:stop(problem(scriptReply, "Falha ao baixar novamente a hub. Confira a conexao.")) busy = false return end
         if type(source) ~= "string" or not source:find("-- STUDYHUB-LICENSED-1", 1, true) then
@@ -1337,7 +1362,7 @@ local function submit(automatic)
         end
         local first=text:match("^[^\r\n]+")or "Unknown error"
         local message="Falha ao carregar: "..first:sub(1,160)
-        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-UX-141",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
+        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-TEST166",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
         busy = false
         local c = env.__VykronHubLicense
         if c then c:stop(message)else show(message)end
@@ -1415,4 +1440,4 @@ end
 return session
 ]====])
 assert(readfile("VykronHub/Loader.luau")==source,"Falha ao salvar loader")
-assert(loadstring(source))(false)
+assert(loadstring(source))(...==true)
