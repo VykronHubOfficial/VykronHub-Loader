@@ -1,4 +1,4 @@
--- Licensed TEST156 bootstrap; preserves the normal key flow and installs local test continuity.
+-- Licensed TEST157 bootstrap; preserves the normal key flow and installs local test continuity.
 if game.GameId~=7074860883 then
     assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/a72570840d96a12190441d3aadffc9229cffd304/loader-library-test.lua")))()
     return
@@ -7,7 +7,7 @@ local env=getgenv()
 if type(env.VykronCraftTestStop)=="function"then env.VykronCraftTestStop()end
 local uid=game:GetService("Players").LocalPlayer.UserId
 local codec=game:GetService("HttpService")
-for version=142,155 do
+for version=142,156 do
     local path="VykronHub/Tests/QuestTest-TEST"..version.."-"..uid..".json"
     local ok,previous=pcall(function()return codec:JSONDecode(readfile(path))end)
     if ok and type(previous)=="table"and previous.userId==uid and previous.armed==true then previous.armed=false;writefile(path,codec:JSONEncode(previous))end
@@ -30,12 +30,12 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/7baadc43dcecfcdb54f04416e5876a553e2b85a9/"
-local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test156")
-assert(runtime:find("VYKRON-SYSTEM-SHARE-2.0-TEST156-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
-local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test156")
-assert(starter:find("TEST156",1,true),"Starter de teste ainda nao atualizado.")
-writefile("VykronHub/Tests/Arise-2.0-test156.lua",runtime)
-writefile("VykronHub/Tests/Iniciar-teste-2.0-test156.lua",starter)
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/6865c824002eba01e931d281cf86e9ce749bf885/"
+local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test157")
+assert(runtime:find("VYKRON-REROLL-QUEUE-2.0-TEST157-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test157")
+assert(starter:find("TEST157",1,true),"Starter de teste ainda nao atualizado.")
+writefile("VykronHub/Tests/Arise-2.0-test157.lua",runtime)
+writefile("VykronHub/Tests/Iniciar-teste-2.0-test157.lua",starter)
 assert(loadstring(starter))()
-print("[VykronHub TEST156] Separate Limit Breaker, Trial and Gauntlet sharing codes; scoped imports preserve activation and teams. Keep Auto Execute enabled for test continuity.")
+print("[VykronHub TEST157] Reroll queue accepts more shadows without replacing current selections; includes scoped system sharing. Keep Auto Execute enabled for test continuity.")
