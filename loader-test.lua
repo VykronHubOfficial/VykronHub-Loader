@@ -1,4 +1,4 @@
--- Licensed TEST164 bootstrap; preserves the normal key flow and installs local test continuity.
+-- Licensed TEST165 bootstrap; preserves the normal key flow and installs local test continuity.
 if game.GameId~=7074860883 then
     assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/a72570840d96a12190441d3aadffc9229cffd304/loader-library-test.lua")))()
     return
@@ -7,7 +7,7 @@ local env=getgenv()
 if type(env.VykronCraftTestStop)=="function"then env.VykronCraftTestStop()end
 local uid=game:GetService("Players").LocalPlayer.UserId
 local codec=game:GetService("HttpService")
-for version=142,163 do
+for version=142,164 do
     local path="VykronHub/Tests/QuestTest-TEST"..version.."-"..uid..".json"
     local ok,previous=pcall(function()return codec:JSONDecode(readfile(path))end)
     if ok and type(previous)=="table"and previous.userId==uid and previous.armed==true then previous.armed=false;writefile(path,codec:JSONEncode(previous))end
@@ -30,12 +30,12 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/86c63aa6dc4ffa18d957ae781dfcf95fb60cc302/"
-local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test164")
-assert(runtime:find("VYKRON-CASTLE-RECOVERY-2.0-TEST164-20261206",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
-local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test164")
-assert(starter:find("TEST164",1,true),"Starter de teste ainda nao atualizado.")
-writefile("VykronHub/Tests/Arise-2.0-test164.lua",runtime)
-writefile("VykronHub/Tests/Iniciar-teste-2.0-test164.lua",starter)
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/fd4a15f7b3874329197bedcd83ef27f7e9cc80f5/"
+local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test165")
+assert(runtime:find("VYKRON-CHECKPOINT-REPLAY-2.0-TEST165-20261206",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test165")
+assert(starter:find("TEST165",1,true),"Starter de teste ainda nao atualizado.")
+writefile("VykronHub/Tests/Arise-2.0-test165.lua",runtime)
+writefile("VykronHub/Tests/Iniciar-teste-2.0-test165.lua",starter)
 assert(loadstring(starter))()
-print("[VykronHub TEST164] Castle utilities: combat, teams, floor farming and guarded portal recovery. Smart Grind route execution available on test. Keep Auto Execute enabled for test continuity.")
+print("[VykronHub TEST165] Castle utilities: combat, teams, floor farming and guarded portal recovery. Smart Grind route execution available on test. Keep Auto Execute enabled for test continuity.")
