@@ -1,0 +1,282 @@
+{
+  "build": "VYKRON-GOALS-PREVIEW-2.0-TEST158-20261205",
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "test/smart-grind-158",
+  "sourceCommit": "db8c36899398028995000b8c98f7e11cfb7b7136",
+  "preset": "Weak",
+  "licensed": true,
+  "activeAuthorized": false,
+  "activeChanged": false,
+  "activeBaseline": "41cb88e39c3dce1997ac0d3f070dc5c8877b6831",
+  "testRollback": "758e74f9ca4b49bc225b04f9135f724e04217f0a",
+  "checks": 2537,
+  "changes": [
+    "Two INTERNAL bars: Goals SellBuy AutoClaim Misc above, Farm Dungeon Craft Upgrades below",
+    "UP Bar folds upper tabs into accessible scrolling lower bar; account-local persisted preference",
+    "Auto Collection moved once to Goals preserving runtime and settings",
+    "Native271-row relic/accessory catalog, assets, mode/name/boss/floor search and missing-only filter",
+    "Account-local verified saved route, dedupe, reorder, drag and per-item removal"
+  ],
+  "pending": [
+    "Smart Grind automatic entry, checkpoint choice, reward/replay semantics and progression",
+    "Smart Achievements requirement/capability audit and execution",
+    "Future three-system exclusivity once more than Auto Collection can execute",
+    "Shared route code scope"
+  ],
+  "validationGaps": [
+    "Physical Android/Delta touch interaction untested",
+    "Live route edits/resource consumption not deliberately initiated; isolated cross-boot route tests passed"
+  ],
+  "regression": [
+    {
+      "test": "collection_test",
+      "result": "PASS 28 collection planning, priority, preservation and restoration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_persistence_test",
+      "result": "PASS 10 Collection sidecar, bootstrap, account isolation and write verification checks",
+      "exitCode": 0
+    },
+    {
+      "test": "kamish_summon_test",
+      "result": "PASS 59 Kamish Summon integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "upgrades_shops_test",
+      "result": "PASS 87 native Upgrades queue, exchanges, UI and complete-shop checks",
+      "exitCode": 0
+    },
+    {
+      "test": "farm_categories_test",
+      "result": "PASS 321 Farm category integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "recurring_quests_test",
+      "result": "PASS 211 recurring quest policy/runtime checks",
+      "exitCode": 0
+    },
+    {
+      "test": "refill_teams_test",
+      "result": "PASS 47 Trial team equip/confirm/return/recovery checks",
+      "exitCode": 0
+    },
+    {
+      "test": "gate_sigil_test",
+      "result": "PASS 42 Gate Sigil natural priority, waves, completion, native use, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "guild_dps_controller_test",
+      "result": "PASS 6 real Guild controller DPS and cap-return gates",
+      "exitCode": 0
+    },
+    {
+      "test": "native_portal_replay_test",
+      "result": "PASS 14 native Portal replay/leave/rune checks",
+      "exitCode": 0
+    },
+    {
+      "test": "auto_buy_infusion_test",
+      "result": "PASS 114 Auto Buy/Infusion integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "craft_continuity_test",
+      "result": "PASS 41 Craft continuity/reload checks",
+      "exitCode": 0
+    },
+    {
+      "test": "visible_ui_scheduler_test",
+      "result": "PASS 22 scoped UI scheduling, minimized reset, navigation and warning checks",
+      "exitCode": 0
+    },
+    {
+      "test": "quest_reset_test",
+      "result": "PASS 106 native quest reset checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_tree_test",
+      "result": "PASS 72 Skill Tree native eligibility, queue, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_mastery_test",
+      "result": "PASS 59 Mastery balancing, native repeatable confirmation, persistence and Farm styling checks",
+      "exitCode": 0
+    },
+    {
+      "test": "skill_hunter_test",
+      "result": "PASS 20 Hunter, future branch/node discovery, native eligibility, persistence and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "buy_virtualization_test",
+      "result": "PASS 40 Buy viewport, pool, focus, filters and offscreen automation checks",
+      "exitCode": 0
+    },
+    {
+      "test": "fast_click_test",
+      "result": "PASS 95 Fast Click integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "mode_editor_persistence_test",
+      "result": "PASS 30 durable mode editor persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "navigation_persistence_test",
+      "result": "PASS 14 navigation persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "speed_preparation_test",
+      "result": "PASS 55 speed preparation, checkpoint, next-wave, replay and isolation checks",
+      "exitCode": 0
+    },
+    {
+      "test": "labyrinth_checkpoints_test",
+      "result": "PASS 20 Labyrinth native checkpoint checks",
+      "exitCode": 0
+    },
+    {
+      "test": "mode_speed_isolation_test",
+      "result": "PASS 39 mode speed isolation/UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "dungeon_utilities_test",
+      "result": "PASS 105 dungeon utility checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_order_test",
+      "result": "PASS 19 Collection stage order, key eligibility, safe handoff and save checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_ui_test",
+      "result": "PASS 30 Collection priority UI, arrows, mouse/touch, keys and persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "collection_owned_ingredients_test",
+      "result": "PASS 17 Collection existing/protected/equipped/Bank ingredient checks",
+      "exitCode": 0
+    },
+    {
+      "test": "pass_capacity_test",
+      "result": "PASS 10 pass reward capacity and resume checks",
+      "exitCode": 0
+    },
+    {
+      "test": "apex_claim_test",
+      "result": "PASS 44 Apex claim checks",
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_forge_test",
+      "result": "PASS 30 Spectral Forge discovery, stages, native packets, protections, receipts and persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_forge_ui_test",
+      "result": "PASS 22 Spectral type selector, pending counts, key-style grid and Auto Max UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_groups_test",
+      "result": "PASS 18 Auto Max resource suspension, completion filtering, type selection and persistence checks",
+      "exitCode": 0
+    },
+    {
+      "test": "auto_best_test",
+      "result": "PASS 32 Auto Best stock order, selector, manual fallback and profile checks",
+      "exitCode": 0
+    },
+    {
+      "test": "winter_buy_notice_test",
+      "result": "PASS 14 Winter closure, alternate shop, currency choice and warning checks",
+      "exitCode": 0
+    },
+    {
+      "test": "event_buy_diagnostics_test",
+      "result": "PASS 37 event shop currency isolation, native blockers, diagnostics and dispatch checks",
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_persistence_test",
+      "result": "PASS 11 Spectral persistence schema isolation, legacy rewrite, receipts and explicit reset checks",
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_teleport_test",
+      "result": "PASS 8 Spectral actual-engine teleport checkpoint, old bootstrap and toggle/list restore checks",
+      "exitCode": 0
+    },
+    {
+      "test": "settings_share_test",
+      "result": "PASS 89 portable settings, cross-account merge, privacy, rollback and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "shadow_craft_ui_test",
+      "result": "PASS 102 shadow Craft navigation and UI checks",
+      "exitCode": 0
+    },
+    {
+      "test": "shadow_craft_test",
+      "result": "PASS 238 shadow crafting policy/runtime checks",
+      "exitCode": 0
+    },
+    {
+      "test": "shadow_locale_test",
+      "result": "PASS 36 Craft language integration checks",
+      "exitCode": 0
+    },
+    {
+      "test": "goals_catalog_test",
+      "result": "PASS 42 internal navigation, native drop catalog, owned filtering and saved route checks",
+      "exitCode": 0
+    },
+    {
+      "test": "themes_test",
+      "result": "PASS 57 six-theme palette, persistence, contrast, clone and semantic-color checks",
+      "exitCode": 0
+    },
+    {
+      "test": "trial_responsive_test",
+      "result": "PASS 24 responsive Trial checks",
+      "exitCode": 0
+    }
+  ],
+  "livePreview": {
+    "account": "Supera13160",
+    "catalogCount": 271,
+    "nativeExample": {
+      "item": "PharaohShatteredCrown",
+      "level": 400,
+      "owned": true
+    },
+    "upperY": 58,
+    "bottomY": -10,
+    "pageY": 160,
+    "clipped": true,
+    "widthBefore": 543,
+    "widthAfter": 543,
+    "tabWidth": 76,
+    "headerSubtitle": [
+      61,
+      29
+    ],
+    "originalDockClone": true
+  },
+  "sha256": "05704ce083f8e1d315488a13d2d3ce8b0146d9553ac19ef7a46c58c8524d6003",
+  "bytes": 2849128,
+  "protectedCompile": true,
+  "protectedSharingChecks": 89
+}
