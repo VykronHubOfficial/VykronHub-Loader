@@ -1,7 +1,7 @@
 -- ARISE CROSSOVER TEST166: separate test link; never downloads/starts production Arise first.
 if game.GameId~=7074860883 then assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/main/loader.lua")))();return end
 local E=getgenv();local Http=game:GetService("HttpService")
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/686a4bc582891aaff67413fee8db0c61b1358ac6/"
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/ea0d5ec915d2674d162b6b693c91216e8d649b5b/"
 local dir="VykronHub/Tests/"
 for _,p in ipairs({"VykronHub","VykronHub/Tests"})do pcall(makefolder,p)end
 local metaText=game:HttpGet(base.."RELEASE-2.0-TEST166.json")
