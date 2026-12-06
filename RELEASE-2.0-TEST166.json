@@ -128,6 +128,30 @@
       "autoQuestAfter": false,
       "priorityAfter": false,
       "checkpointSuppressed": true
+    },
+    "revision169": {
+      "protectedHeavenlyPortalAndRepeat": true,
+      "noManualMovement": true,
+      "repeatCounts": [
+        29,
+        30,
+        31
+      ],
+      "roomSequence": [
+        0,
+        700,
+        701,
+        0,
+        1,
+        700,
+        701,
+        0
+      ],
+      "repeatSelectorRemoved": true,
+      "mastersArmedByRepeat": true,
+      "loadingToggleRestoreVerified": true,
+      "shadowBonusWinsObserved": 14,
+      "shadowBonusCreditEveryReplayConfirmed": false
     }
   },
   "validationGaps": [
@@ -136,7 +160,7 @@
     "Fresh user key first-ever visible prompt simulated, not tested using another real license",
     "For Clear route revision, focused runtime/UI tests rerun; inherited full57-group suite not rerun for this small change",
     "Owner revision: focused167 checks rerun; manual real repeat700 diagnosed, no prolonged replay sequence observed",
-    "169: native loading hide/restore checked on Guih; live first-portal patch reached/cleared Infernal700 automatically; protected Heavenly full loop not yet observed; full57-group suite not rerun",
+    "169: native loading hide/restore checked on Guih; live first-portal patch reached/cleared Infernal700 automatically; protected Heavenly loop subsequently observed; see revision169 proof; full57-group suite not rerun",
     "Heavenly counter increased13 to14 automatically; separate shadow bonus credit on each replay not established. Native completion is replay authority, not optional bonus counter."
   ],
   "bytes": 2826042,
