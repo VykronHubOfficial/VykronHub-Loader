@@ -1,14 +1,14 @@
--- Local Craft TEST163; waits for the normal licensed loader after each teleport.
+-- Local Craft TEST164; waits for the normal licensed loader after each teleport.
 local E=getgenv()
 local P=game:GetService("Players").LocalPlayer
 local Http=game:GetService("HttpService")
-local build="VYKRON-CASTLE-UTILITIES-2.0-TEST163-20261206"
-local marker="VykronHub/Tests/QuestTest-TEST163-"..P.UserId..".json"
+local build="VYKRON-CASTLE-RECOVERY-2.0-TEST164-20261206"
+local marker="VykronHub/Tests/QuestTest-TEST164-"..P.UserId..".json"
 local valid,licensed=pcall(function() return E.__VykronHubLicense:isValid() end)
 assert(valid and licensed,"Execute primeiro o loader normal com sua key valida.")
 if type(E.VykronCraftTestStop)=="function" then E.VykronCraftTestStop() end
 -- Retire prior test markers so an old queued continuation cannot replace this build.
-for version=142,162 do
+for version=142,163 do
     local oldPath="VykronHub/Tests/QuestTest-TEST"..version.."-"..P.UserId..".json"
     local ok,previous=pcall(function()return Http:JSONDecode(readfile(oldPath))end)
     if ok and type(previous)=="table"and previous.userId==P.UserId and previous.armed==true then
@@ -17,10 +17,10 @@ for version=142,162 do
 end
 local h=E.__VykronHub
 if not h or h.state.build~=build then
-    assert(loadstring(readfile("VykronHub/Tests/Arise-2.0-test163.lua")))()
+    assert(loadstring(readfile("VykronHub/Tests/Arise-2.0-test164.lua")))()
     h=assert(E.__VykronHub)
 end
-assert(h.state.build==build,"TEST163 nao carregada.")
+assert(h.state.build==build,"TEST164 nao carregada.")
 -- Use the controller's supported registration API so renewal and revocation
 -- stay attached to the test runtime, rather than its retired production handle.
 local auth=E.__VykronHubLicense
@@ -68,7 +68,7 @@ task.spawn(function()
         if not ready then task.wait(0.5) end
     until ready or os.clock()>=deadline
     if not ready then return end
-    local ok,m=pcall(function() return Http:JSONDecode(readfile("VykronHub/Tests/QuestTest-TEST163-"..P.UserId..".json")) end)
+    local ok,m=pcall(function() return Http:JSONDecode(readfile("VykronHub/Tests/QuestTest-TEST164-"..P.UserId..".json")) end)
     if not ok or type(m)~="table" or m.userId~=P.UserId or m.armed~=true or type(m.expires)~="number" or m.expires<os.time() then return end
     -- Preserve the test-owned Craft and quest intent across the normal bootstrap. Restore
     -- these fields across its normal bootstrap; retain all other live preferences.
@@ -103,7 +103,7 @@ task.spawn(function()
     if m.selectedMode=="rift" and type(m.riftSettings)=="table" then profile.dungeon=profile.dungeon or {};profile.dungeon.mode="rift";profile.dungeon.rift=m.riftSettings;profile.dungeon.enabled=m.riftEnabled==true end
     if type(profile.autoQuest)=="table" then profile.autoQuest.resetQuests=m.resetQuests==true;profile.autoQuest.resetPending=m.resetPending;profile.autoQuest.resetInterval=m.resetInterval;profile.autoQuest.resetDue=m.resetDue;profile.autoQuest.nativeAFK=m.nativeAFK end
     writefile(path,Http:JSONEncode(profile))
-    assert(loadstring(readfile("VykronHub/Tests/Iniciar-teste-2.0-test163.lua")))()
+    assert(loadstring(readfile("VykronHub/Tests/Iniciar-teste-2.0-test164.lua")))()
 end)
 ]====]
 local queue=queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport)
@@ -111,4 +111,4 @@ if E.__VykronCraftTestQueued~=build and type(queue)=="function" then
     local ok=pcall(queue,continuation)
     if ok then E.__VykronCraftTestQueued=build end
 end
-print("[VykronHub] TEST163: Header restored above internal bars; mobile purchase touch repair; saved native drop route preview. Auto Execute preserves test continuity.")
+print("[VykronHub] TEST164: Castle Spawn recovery and native Gem reset before checkpoint replay. Auto Execute preserves test continuity.")

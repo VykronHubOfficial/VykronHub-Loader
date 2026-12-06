@@ -1,0 +1,330 @@
+{
+  "build": "VYKRON-CASTLE-RECOVERY-2.0-TEST164-20261206",
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "test/castle-utilities-164",
+  "sourceCommit": "6deee880c8cc150bd8805681e47246ad97d402c6",
+  "preset": "Weak",
+  "licensed": true,
+  "activeChanged": false,
+  "testRollback": "2542a96",
+  "checks": 2884,
+  "regression": [
+    {
+      "test": "collection",
+      "exitCode": 0,
+      "result": "PASS 28 collection planning, priority, preservation and restoration checks"
+    },
+    {
+      "test": "collection_persistence",
+      "exitCode": 0,
+      "result": "PASS 10 Collection sidecar, bootstrap, account isolation and write verification checks"
+    },
+    {
+      "test": "kamish_summon",
+      "exitCode": 0,
+      "result": "PASS 59 Kamish Summon integration checks"
+    },
+    {
+      "test": "upgrades_shops",
+      "exitCode": 0,
+      "result": "PASS 87 native Upgrades queue, exchanges, UI and complete-shop checks"
+    },
+    {
+      "test": "farm_categories",
+      "exitCode": 0,
+      "result": "PASS 321 Farm category integration checks"
+    },
+    {
+      "test": "recurring_quests",
+      "exitCode": 0,
+      "result": "PASS 211 recurring quest policy/runtime checks"
+    },
+    {
+      "test": "refill_teams",
+      "exitCode": 0,
+      "result": "PASS 47 Trial team equip/confirm/return/recovery checks"
+    },
+    {
+      "test": "gate_sigil",
+      "exitCode": 0,
+      "result": "PASS 42 Gate Sigil natural priority, waves, completion, native use, persistence and UI checks"
+    },
+    {
+      "test": "guild_dps_controller",
+      "exitCode": 0,
+      "result": "PASS 6 real Guild controller DPS and cap-return gates"
+    },
+    {
+      "test": "native_portal_replay",
+      "exitCode": 0,
+      "result": "PASS 14 native Portal replay/leave/rune checks"
+    },
+    {
+      "test": "auto_buy_infusion",
+      "exitCode": 0,
+      "result": "PASS 114 Auto Buy/Infusion integration checks"
+    },
+    {
+      "test": "craft_continuity",
+      "exitCode": 0,
+      "result": "PASS 41 Craft continuity/reload checks"
+    },
+    {
+      "test": "visible_ui_scheduler",
+      "exitCode": 0,
+      "result": "PASS 22 scoped UI scheduling, minimized reset, navigation and warning checks"
+    },
+    {
+      "test": "quest_reset",
+      "exitCode": 0,
+      "result": "PASS 106 native quest reset checks"
+    },
+    {
+      "test": "skill_tree",
+      "exitCode": 0,
+      "result": "PASS 72 Skill Tree native eligibility, queue, persistence and UI checks"
+    },
+    {
+      "test": "skill_mastery",
+      "exitCode": 0,
+      "result": "PASS 59 Mastery balancing, native repeatable confirmation, persistence and Farm styling checks"
+    },
+    {
+      "test": "skill_hunter",
+      "exitCode": 0,
+      "result": "PASS 20 Hunter, future branch/node discovery, native eligibility, persistence and UI checks"
+    },
+    {
+      "test": "buy_virtualization",
+      "exitCode": 0,
+      "result": "PASS 40 Buy viewport, pool, focus, filters and offscreen automation checks"
+    },
+    {
+      "test": "fast_click",
+      "exitCode": 0,
+      "result": "PASS 95 Fast Click integration checks"
+    },
+    {
+      "test": "mode_editor_persistence",
+      "exitCode": 0,
+      "result": "PASS 30 durable mode editor persistence checks"
+    },
+    {
+      "test": "navigation_persistence",
+      "exitCode": 0,
+      "result": "PASS 14 navigation persistence checks"
+    },
+    {
+      "test": "speed_preparation",
+      "exitCode": 0,
+      "result": "PASS 55 speed preparation, checkpoint, next-wave, replay and isolation checks"
+    },
+    {
+      "test": "labyrinth_checkpoints",
+      "exitCode": 0,
+      "result": "PASS 20 Labyrinth native checkpoint checks"
+    },
+    {
+      "test": "mode_speed_isolation",
+      "exitCode": 0,
+      "result": "PASS 39 mode speed isolation/UI checks"
+    },
+    {
+      "test": "dungeon_utilities",
+      "exitCode": 0,
+      "result": "PASS 115 dungeon utility checks"
+    },
+    {
+      "test": "collection_order",
+      "exitCode": 0,
+      "result": "PASS 19 Collection stage order, key eligibility, safe handoff and save checks"
+    },
+    {
+      "test": "collection_ui",
+      "exitCode": 0,
+      "result": "PASS 30 Collection priority UI, arrows, mouse/touch, keys and persistence checks"
+    },
+    {
+      "test": "collection_owned_ingredients",
+      "exitCode": 0,
+      "result": "PASS 17 Collection existing/protected/equipped/Bank ingredient checks"
+    },
+    {
+      "test": "pass_capacity",
+      "exitCode": 0,
+      "result": "PASS 10 pass reward capacity and resume checks"
+    },
+    {
+      "test": "apex_claim",
+      "exitCode": 0,
+      "result": "PASS 44 Apex claim checks"
+    },
+    {
+      "test": "spectral_forge",
+      "exitCode": 0,
+      "result": "PASS 30 Spectral Forge discovery, stages, native packets, protections, receipts and persistence checks"
+    },
+    {
+      "test": "spectral_forge_ui",
+      "exitCode": 0,
+      "result": "PASS 22 Spectral type selector, pending counts, key-style grid and Auto Max UI checks"
+    },
+    {
+      "test": "spectral_groups",
+      "exitCode": 0,
+      "result": "PASS 18 Auto Max resource suspension, completion filtering, type selection and persistence checks"
+    },
+    {
+      "test": "auto_best",
+      "exitCode": 0,
+      "result": "PASS 32 Auto Best stock order, selector, manual fallback and profile checks"
+    },
+    {
+      "test": "winter_buy_notice",
+      "exitCode": 0,
+      "result": "PASS 14 Winter closure, alternate shop, currency choice and warning checks"
+    },
+    {
+      "test": "event_buy_diagnostics",
+      "exitCode": 0,
+      "result": "PASS 37 event shop currency isolation, native blockers, diagnostics and dispatch checks"
+    },
+    {
+      "test": "spectral_persistence",
+      "exitCode": 0,
+      "result": "PASS 11 Spectral persistence schema isolation, legacy rewrite, receipts and explicit reset checks"
+    },
+    {
+      "test": "spectral_teleport",
+      "exitCode": 0,
+      "result": "PASS 8 Spectral actual-engine teleport checkpoint, old bootstrap and toggle/list restore checks"
+    },
+    {
+      "test": "settings_share",
+      "exitCode": 0,
+      "result": "PASS 89 portable settings, cross-account merge, privacy, rollback and UI checks"
+    },
+    {
+      "test": "shadow_craft_ui",
+      "exitCode": 0,
+      "result": "PASS 102 shadow Craft navigation and UI checks"
+    },
+    {
+      "test": "shadow_craft",
+      "exitCode": 0,
+      "result": "PASS 238 shadow crafting policy/runtime checks"
+    },
+    {
+      "test": "shadow_locale",
+      "exitCode": 0,
+      "result": "PASS 36 Craft language integration checks"
+    },
+    {
+      "test": "goals_catalog",
+      "exitCode": 0,
+      "result": "PASS 46 internal navigation, native drop catalog, owned filtering and saved route checks"
+    },
+    {
+      "test": "themes",
+      "exitCode": 0,
+      "result": "PASS 57 six-theme palette, persistence, contrast, clone and semantic-color checks"
+    },
+    {
+      "test": "trial_responsive",
+      "exitCode": 0,
+      "result": "PASS 24 responsive Trial checks"
+    },
+    {
+      "test": "mobile_buy_touch",
+      "exitCode": 0,
+      "result": "PASS 14 mobile purchase touch checks"
+    },
+    {
+      "test": "buy_virtualization --touch",
+      "exitCode": 0,
+      "result": "PASS 40 Buy viewport, pool, focus, filters and offscreen automation checks"
+    },
+    {
+      "test": "toggle_paint_stability",
+      "exitCode": 0,
+      "result": "PASS 5 switch animation idempotence/cancellation checks"
+    },
+    {
+      "test": "heavenly_floor_teams",
+      "exitCode": 0,
+      "result": "PASS 37 Heavenly and floor team checks"
+    },
+    {
+      "test": "castle_prompt_entry",
+      "exitCode": 0,
+      "result": "PASS 13 checkpoint spawn and native prompt checks"
+    },
+    {
+      "test": "castle_floor_repeat",
+      "exitCode": 0,
+      "result": "PASS 20 native castle floor repetition checks"
+    },
+    {
+      "test": "smart_grind_runtime",
+      "exitCode": 0,
+      "result": "PASS 33 Smart Grind execution, input, checkpoints, resume, exclusivity and restoration checks"
+    },
+    {
+      "test": "party_play",
+      "exitCode": 0,
+      "result": "PASS 55 party profile, UI, readiness, native entry/replay and solo recovery checks"
+    },
+    {
+      "test": "dodge_engine",
+      "exitCode": 0,
+      "result": "PASS 104 shared Auto Dodge checks"
+    },
+    {
+      "test": "castle_reset",
+      "exitCode": 0,
+      "result": "PASS 12 native castle Gem reset checks"
+    }
+  ],
+  "changes": [
+    "Permit native Spawn portal during checkpoint confirmation instead of deadlocking farm",
+    "Native Castle BuyTicket Gems reset before Join inside castle; preserve original Auto Replay intent",
+    "Confirm reset by native completion state, save payment intent and avoid repeat charges",
+    "Wait20s before Join retry so observed12s native countdown finishes",
+    "Confirm fast progression after target room is re-created"
+  ],
+  "liveValidation": {
+    "account": "GuihDadesz",
+    "mode": "heavenly",
+    "target": 750,
+    "observedCompleted": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "observedReturnRooms": [
+      0,
+      750
+    ],
+    "nativeManualPackets": [
+      "CastleAction BuyTicket Gems Heavenly",
+      "CastleAction Join Floor750 Checktrue Heavenly"
+    ],
+    "laterCompleted": 12,
+    "nativeWindowAfterRuns": {
+      "Open": false,
+      "waitSeconds": 667
+    }
+  },
+  "validationGaps": [
+    "Infernal uses same native flow and isolated tests; full live Infernal cycle not observed",
+    "No physical Android test",
+    "No new UI redesign included",
+    "Next native opening resume not yet observed; closed window returned Open=false after12"
+  ],
+  "activeBaseline": "78eef88b02f09c4f409affd1d9f2eb253092522b",
+  "bytes": 2815919,
+  "sha256": "cb03a6a59d8912743179e235f9432535492e49ce01d2f59c657cd3a669bb998b",
+  "protectedCompile": true,
+  "protectedSharingChecks": 89
+}
