@@ -1,8 +1,8 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/grind-clear-167",
-  "sourceCommit": "ab536add35f65fdec4880e94529ac7fbf872d1c3",
+  "sourceBranch": "test/grind-owner-168",
+  "sourceCommit": "04283e671f66f160f06d35b9189d780484a9c337",
   "loaderSourceBranch": "test/loader-166",
   "loaderSourceCommit": "469aa2a",
   "preset": "Weak",
@@ -11,27 +11,27 @@
   "publicBranch": "test-arise-166",
   "entryFile": "loader-arise-166.lua",
   "previousSharedLinkUnchanged": false,
-  "checks": 236,
+  "checks": 167,
   "regression": [
     {
-      "test": "smart_grind_runtime",
+      "test": "automation_block_notices",
       "exitCode": 0,
-      "result": "PASS 40 Smart Grind execution, input, checkpoints, resume, exclusivity and restoration checks"
-    },
-    {
-      "test": "goals_catalog",
-      "exitCode": 0,
-      "result": "PASS 46 internal navigation, native drop catalog, owned filtering and saved route checks"
+      "checks": 38
     },
     {
       "test": "checkpoint_replay_ui",
       "exitCode": 0,
-      "result": "PASS 37 integrated checkpoint replay and native-row UI checks"
+      "checks": 43
     },
     {
-      "test": "dungeon_utilities",
+      "test": "smart_grind_runtime",
       "exitCode": 0,
-      "result": "PASS 113 dungeon utility checks"
+      "checks": 40
+    },
+    {
+      "test": "goals_catalog",
+      "exitCode": 0,
+      "checks": 46
     }
   ],
   "loaderChecks": {
@@ -53,7 +53,8 @@
     "Suspend progressionEnabled along with quest master while Grind owns route",
     "Persist checkpoint suppression after route start/stop; only explicit replay action rearms it",
     "Replace duplicate Enable Smart Grind with Clear route; persist empty route, stop active item route and release leases; leave independent checkpoint repeat intact",
-    "Remove Target switching submenu; Highest current HP automatically reevaluates targets and teleports at internal 0.5s interval; normal/priority/boss retain their own targeting policy"
+    "Remove Target switching submenu; Highest current HP automatically reevaluates targets and teleports at internal 0.5s interval; normal/priority/boss retain their own targeting policy",
+    "Separate checkpoint repeat owner from item Smart Grind in Farm warnings and Goals status; turning selected checkpoint Repeat OFF releases controller and leases immediately"
   ],
   "liveValidation": {
     "account": "GuihDadesz",
@@ -95,12 +96,13 @@
     "Physical Android/Delta not tested",
     "Full drop acquisition at target2750 not observed",
     "Fresh user key first-ever visible prompt simulated, not tested using another real license",
-    "For Clear route revision, focused runtime/UI tests rerun; inherited full57-group suite not rerun for this small change"
+    "For Clear route revision, focused runtime/UI tests rerun; inherited full57-group suite not rerun for this small change",
+    "Owner revision: focused167 checks rerun; manual real repeat700 diagnosed, no prolonged replay sequence observed"
   ],
-  "bytes": 2809699,
-  "sha256": "e5c5231a643f2354fc11426eabaac78ff7277d2503e9f47b863139ff05094613",
+  "bytes": 2915064,
+  "sha256": "389c888ac6212678d145ba25db8f37589a40f1f0f37fc31c2cae3d578854018b",
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "revision": "clear-route-167"
+  "revision": "checkpoint-owner-168"
 }
