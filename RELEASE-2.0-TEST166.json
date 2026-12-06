@@ -2,7 +2,7 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/castle-fast-repeat-169",
-  "sourceCommit": "a05c3088f8bb8619cb15776adfb58c7d341a5037",
+  "sourceCommit": "7800cd1bba278513e508753728b76f8a8ab8fd1a",
   "loaderSourceBranch": "test/loader-166",
   "loaderSourceCommit": "469aa2a",
   "preset": "Weak",
@@ -11,7 +11,7 @@
   "publicBranch": "test-arise-166",
   "entryFile": "loader-arise-166.lua",
   "previousSharedLinkUnchanged": false,
-  "checks": 252,
+  "checks": 262,
   "regression": [
     {
       "test": "goals_catalog",
@@ -26,7 +26,7 @@
     {
       "test": "castle_floor_repeat",
       "exitCode": 0,
-      "checks": 34
+      "checks": 35
     },
     {
       "test": "castle_reset",
@@ -57,6 +57,11 @@
       "test": "castle_spawn_combat",
       "exitCode": 0,
       "checks": 6
+    },
+    {
+      "test": "castle_replay_patch169",
+      "checks": 9,
+      "exitCode": 0
     }
   ],
   "loaderChecks": {
@@ -82,11 +87,12 @@
     "Separate checkpoint repeat owner from item Smart Grind in Farm warnings and Goals status; turning selected checkpoint Repeat OFF releases controller and leases immediately",
     "Allow castle Spawn portal travel while reset acknowledgement is pending; adopt already-active requested floor before checking next run payment",
     "Keep native selected checkpoint; physically enter Spawn portal first despite target-floor counter/enemies; reject Spawn/room0 as target arrival; poll active repeat every0.2s",
-    "Use native Heavenly boss win counter when available and below cap; persist baseline and never count/pay reset from empty room without confirmed win",
+    "Track native Heavenly wins for progress/fast boss proof; actual floor completion or confirmed boss death authorizes replay independently of the separate shadow bonus counter",
     "Add persistent Misc Hide loading screens control; hide only native transition artwork while preserving visibility/timer lifecycle and restoring layout on disable/cleanup",
     "Remove Repetitions selector; selected-floor repeat is continuous and explicitly arms Auto Dungeon and Auto Replay with rollback on rejection; replace fixed missing-replay warning with actual status",
     "Treat absent Heavenly win counter as initial zero; boss-only repeat may finish on native victory acknowledgement without waiting for local kill callback",
-    "Persist new physical Spawn arrival before movement: refresh native win baseline, clear prior counted flag and acknowledge previous Gem reset so next valid repeat cannot remain stuck"
+    "Persist new physical Spawn arrival before movement: refresh native win baseline, clear prior counted flag and acknowledge previous Gem reset so next valid repeat cannot remain stuck",
+    "Activating repeat after passing requested floor seeks a fresh native entry without counting a fictitious win"
   ],
   "liveValidation": {
     "account": "GuihDadesz",
@@ -130,12 +136,20 @@
     "Fresh user key first-ever visible prompt simulated, not tested using another real license",
     "For Clear route revision, focused runtime/UI tests rerun; inherited full57-group suite not rerun for this small change",
     "Owner revision: focused167 checks rerun; manual real repeat700 diagnosed, no prolonged replay sequence observed",
-    "169: native loading hide/restore checked on Guih; live first-portal patch reached/cleared Infernal700 automatically; protected Heavenly full loop not yet observed; full57-group suite not rerun"
+    "169: native loading hide/restore checked on Guih; live first-portal patch reached/cleared Infernal700 automatically; protected Heavenly full loop not yet observed; full57-group suite not rerun",
+    "Heavenly counter increased13 to14 automatically; separate shadow bonus credit on each replay not established. Native completion is replay authority, not optional bonus counter."
   ],
-  "bytes": 2812795,
-  "sha256": "3a3d3b955dd6b41da911a97b5603e446764c81e148225eee4b788753aab33634",
+  "bytes": 2826042,
+  "sha256": "60881e48509bf2d22ad1f1d67bfe33b46b0c4c1543a024cdf08161d4393bbeb1",
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "revision": "castle-fast-loading-169"
+  "revision": "castle-fast-loading-169",
+  "protectedComposition": {
+    "baseSourceCommit": "a05c3088f8bb8619cb15776adfb58c7d341a5037",
+    "baseSHA256": "3a3d3b955dd6b41da911a97b5603e446764c81e148225eee4b788753aab33634",
+    "deltaSource": "tools/patches/castle-replay-final-169.lua",
+    "preset": "Weak",
+    "licenseRequired": true
+  }
 }
