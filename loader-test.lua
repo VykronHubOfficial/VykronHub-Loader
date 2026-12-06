@@ -1,4 +1,4 @@
--- Licensed TEST154 bootstrap; preserves the normal key flow and installs local test continuity.
+-- Licensed TEST155 bootstrap; preserves the normal key flow and installs local test continuity.
 if game.GameId~=7074860883 then
     assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/a72570840d96a12190441d3aadffc9229cffd304/loader-library-test.lua")))()
     return
@@ -7,7 +7,7 @@ local env=getgenv()
 if type(env.VykronCraftTestStop)=="function"then env.VykronCraftTestStop()end
 local uid=game:GetService("Players").LocalPlayer.UserId
 local codec=game:GetService("HttpService")
-for version=142,153 do
+for version=142,154 do
     local path="VykronHub/Tests/QuestTest-TEST"..version.."-"..uid..".json"
     local ok,previous=pcall(function()return codec:JSONDecode(readfile(path))end)
     if ok and type(previous)=="table"and previous.userId==uid and previous.armed==true then previous.armed=false;writefile(path,codec:JSONEncode(previous))end
@@ -30,12 +30,12 @@ repeat task.wait(0.25) until ready() or os.clock()>=deadline
 assert(ready(),"Aguarde a inicializacao do loader normal e valide sua key para abrir o teste.")
 assert(type(writefile)=="function" and type(readfile)=="function" and type(makefolder)=="function","O executor precisa suportar arquivos para continuar o teste apos teleportes.")
 for _,path in ipairs({"VykronHub","VykronHub/Tests"}) do pcall(makefolder,path) end
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/9651a253ffbb3a4742b30de34667e5d8874861ea/"
-local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test154")
-assert(runtime:find("VYKRON-SPECTRAL-SAVE-2.0-TEST154-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
-local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test154")
-assert(starter:find("TEST154",1,true),"Starter de teste ainda nao atualizado.")
-writefile("VykronHub/Tests/Arise-2.0-test154.lua",runtime)
-writefile("VykronHub/Tests/Iniciar-teste-2.0-test154.lua",starter)
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/93542011b16dd427d337788215e2a8c8f518e315/"
+local runtime=game:HttpGet(base.."Arise.lua?v=2.0-test155")
+assert(runtime:find("VYKRON-BUY-SEARCH-2.0-TEST155-20261205",1,true),"Runtime de teste ainda nao atualizado; tente novamente.")
+local starter=game:HttpGet(base.."Iniciar-teste.lua?v=2.0-test155")
+assert(starter:find("TEST155",1,true),"Starter de teste ainda nao atualizado.")
+writefile("VykronHub/Tests/Arise-2.0-test155.lua",runtime)
+writefile("VykronHub/Tests/Iniciar-teste-2.0-test155.lua",starter)
 assert(loadstring(starter))()
-print("[VykronHub TEST154] Spectral saved Auto Max/types isolated from legacy bootstrap and checkpointed before teleport. Keep Auto Execute enabled for test continuity.")
+print("[VykronHub TEST155] Buy search native text visible through theme masking; includes Spectral persistence. Keep Auto Execute enabled for test continuity.")
