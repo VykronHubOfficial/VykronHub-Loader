@@ -1,14 +1,14 @@
--- Local Craft TEST153; waits for the normal licensed loader after each teleport.
+-- Local Craft TEST154; waits for the normal licensed loader after each teleport.
 local E=getgenv()
 local P=game:GetService("Players").LocalPlayer
 local Http=game:GetService("HttpService")
-local build="VYKRON-EVENT-BUY-2.0-TEST153-20261205"
-local marker="VykronHub/Tests/QuestTest-TEST153-"..P.UserId..".json"
+local build="VYKRON-SPECTRAL-SAVE-2.0-TEST154-20261205"
+local marker="VykronHub/Tests/QuestTest-TEST154-"..P.UserId..".json"
 local valid,licensed=pcall(function() return E.__VykronHubLicense:isValid() end)
 assert(valid and licensed,"Execute primeiro o loader normal com sua key valida.")
 if type(E.VykronCraftTestStop)=="function" then E.VykronCraftTestStop() end
 -- Retire prior test markers so an old queued continuation cannot replace this build.
-for version=142,152 do
+for version=142,153 do
     local oldPath="VykronHub/Tests/QuestTest-TEST"..version.."-"..P.UserId..".json"
     local ok,previous=pcall(function()return Http:JSONDecode(readfile(oldPath))end)
     if ok and type(previous)=="table"and previous.userId==P.UserId and previous.armed==true then
@@ -17,10 +17,10 @@ for version=142,152 do
 end
 local h=E.__VykronHub
 if not h or h.state.build~=build then
-    assert(loadstring(readfile("VykronHub/Tests/Arise-2.0-test153.lua")))()
+    assert(loadstring(readfile("VykronHub/Tests/Arise-2.0-test154.lua")))()
     h=assert(E.__VykronHub)
 end
-assert(h.state.build==build,"TEST153 nao carregada.")
+assert(h.state.build==build,"TEST154 nao carregada.")
 -- Use the controller's supported registration API so renewal and revocation
 -- stay attached to the test runtime, rather than its retired production handle.
 local auth=E.__VykronHubLicense
@@ -68,7 +68,7 @@ task.spawn(function()
         if not ready then task.wait(0.5) end
     until ready or os.clock()>=deadline
     if not ready then return end
-    local ok,m=pcall(function() return Http:JSONDecode(readfile("VykronHub/Tests/QuestTest-TEST153-"..P.UserId..".json")) end)
+    local ok,m=pcall(function() return Http:JSONDecode(readfile("VykronHub/Tests/QuestTest-TEST154-"..P.UserId..".json")) end)
     if not ok or type(m)~="table" or m.userId~=P.UserId or m.armed~=true or type(m.expires)~="number" or m.expires<os.time() then return end
     -- Preserve the test-owned Craft and quest intent across the normal bootstrap. Restore
     -- these fields across its normal bootstrap; retain all other live preferences.
@@ -79,7 +79,7 @@ task.spawn(function()
     if type(m.buySettings)=="table"then profile.autoBuy=m.buySettings end
     if type(m.upgradesSettings)=="table"then profile.upgrades=m.upgradesSettings;writefile("VykronHub/Upgrades-"..P.UserId..".json",Http:JSONEncode({userId=P.UserId,version=1,config=m.upgradesSettings}))end
     if type(m.collectionSettings)=="table"then profile.collection=m.collectionSettings;writefile("VykronHub/Collection-"..P.UserId..".json",Http:JSONEncode({version=1,userId=P.UserId,config=m.collectionSettings}))end
-    if type(m.spectralSettings)=="table"then profile.spectralForge=m.spectralSettings;writefile("VykronHub/SpectralForge-"..P.UserId..".json",Http:JSONEncode({version=1,userId=P.UserId,config=m.spectralSettings}))end
+    if type(m.spectralSettings)=="table"then profile.spectralForge=m.spectralSettings;writefile("VykronHub/SpectralForgeState-"..P.UserId..".json",Http:JSONEncode({version=2,userId=P.UserId,config=m.spectralSettings}));writefile("VykronHub/SpectralForge-"..P.UserId..".json",Http:JSONEncode({version=1,userId=P.UserId,config=m.spectralSettings}))end
     profile.craft.keyBatch=m.keyCraftBatch=="MAX" and "MAX" or "1x"
     profile.craft.activeMode=(m.activeMode=="rank" or m.activeMode=="reroll" or m.activeMode=="infusion") and m.activeMode or nil
     profile.craft.activeUID=type(m.activeUID)=="string" and #m.activeUID<=150 and m.activeUID or nil
@@ -102,7 +102,7 @@ task.spawn(function()
     if m.selectedMode=="rift" and type(m.riftSettings)=="table" then profile.dungeon=profile.dungeon or {};profile.dungeon.mode="rift";profile.dungeon.rift=m.riftSettings;profile.dungeon.enabled=m.riftEnabled==true end
     if type(profile.autoQuest)=="table" then profile.autoQuest.resetQuests=m.resetQuests==true;profile.autoQuest.resetPending=m.resetPending;profile.autoQuest.resetInterval=m.resetInterval;profile.autoQuest.resetDue=m.resetDue;profile.autoQuest.nativeAFK=m.nativeAFK end
     writefile(path,Http:JSONEncode(profile))
-    assert(loadstring(readfile("VykronHub/Tests/Iniciar-teste-2.0-test153.lua")))()
+    assert(loadstring(readfile("VykronHub/Tests/Iniciar-teste-2.0-test154.lua")))()
 end)
 ]====]
 local queue=queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport)
@@ -110,4 +110,4 @@ if E.__VykronCraftTestQueued~=build and type(queue)=="function" then
     local ok=pcall(queue,continuation)
     if ok then E.__VykronCraftTestQueued=build end
 end
-print("[VykronHub] TEST153: Event Buy currency isolation and per-item diagnostics; includes Spectral Max and Auto Best. Auto Execute preserves test continuity.")
+print("[VykronHub] TEST154: Spectral Auto Max/type persistence across teleport and legacy bootstrap. Auto Execute preserves test continuity.")
