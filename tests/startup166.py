@@ -25,5 +25,5 @@ finally:p.unlink()
 assert 'gui.Enabled=not quietStartup;notice.Text' in inner
 assert 'if modes[key]=="parts"then' not in inner
 assert inner.index('Policy.testRuntime(env.__VykronHubTestStartup')>inner.index('not c:accept(reply, startedAt)')
-assert 'transferSHA256(testRuntime.source,function()return c:isValid()end)'in inner
+assert 'transferVerifySHA256(testRuntime.source,testRuntime.sha256,function()return c:isValid()end,progress)'in inner
 print('PASS silent-stage guards, fast-first policy and post-authorization integrity placement')
