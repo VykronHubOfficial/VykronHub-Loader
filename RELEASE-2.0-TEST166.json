@@ -1,8 +1,8 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/smart-achievements-175",
-  "sourceCommit": "c2cafbc71205811ea915c5eb5fd5a4cd141dae51",
+  "sourceBranch": "test/limit-breaker-islands-176",
+  "sourceCommit": "effcab06583882942e9e46c0d07038c3c3135bb0",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
   "preset": "Weak",
@@ -11,16 +11,36 @@
   "publicBranch": "test-arise-166",
   "entryFile": "loader-arise-166.lua",
   "previousSharedLinkUnchanged": true,
-  "checks": 940,
+  "checks": 623,
   "regression": [
     {
-      "test": "smart_achievements",
-      "checks": 45,
+      "test": "recurring_quests",
+      "checks": 222,
       "exitCode": 0
     },
     {
-      "test": "goals_catalog",
-      "checks": 57,
+      "test": "recurring_quest_integration",
+      "checks": 60,
+      "exitCode": 0
+    },
+    {
+      "test": "quest_profiles",
+      "checks": 62,
+      "exitCode": 0
+    },
+    {
+      "test": "quest_reset",
+      "checks": 106,
+      "exitCode": 0
+    },
+    {
+      "test": "quest_afk",
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "smart_achievements",
+      "checks": 45,
       "exitCode": 0
     },
     {
@@ -31,61 +51,6 @@
     {
       "test": "checkpoint_replay_ui",
       "checks": 42,
-      "exitCode": 0
-    },
-    {
-      "test": "castle_floor_repeat",
-      "checks": 35,
-      "exitCode": 0
-    },
-    {
-      "test": "castle_portal_flow",
-      "checks": 19,
-      "exitCode": 0
-    },
-    {
-      "test": "party_play",
-      "checks": 55,
-      "exitCode": 0
-    },
-    {
-      "test": "settings_share",
-      "checks": 89,
-      "exitCode": 0
-    },
-    {
-      "test": "apex_claim",
-      "checks": 44,
-      "exitCode": 0
-    },
-    {
-      "test": "quest_reset",
-      "checks": 106,
-      "exitCode": 0
-    },
-    {
-      "test": "mode_speed_isolation",
-      "checks": 39,
-      "exitCode": 0
-    },
-    {
-      "test": "spectral_teleport",
-      "checks": 8,
-      "exitCode": 0
-    },
-    {
-      "test": "auto_best",
-      "checks": 32,
-      "exitCode": 0
-    },
-    {
-      "test": "native_mode_afk",
-      "checks": 202,
-      "exitCode": 0
-    },
-    {
-      "test": "dungeon_utilities",
-      "checks": 113,
       "exitCode": 0
     }
   ],
@@ -315,38 +280,19 @@
     }
   },
   "validationGaps": [
+    "Live Limit Breaker island handoff timing not measured",
     "Physical Android/Delta not tested",
-    "Not every mapped mode and DPS/shield scenario has live validation",
-    "No native achievement claim became ready during live QA; claim protocol covered by simulated regression tests",
-    "Existing Rift and Limit Breaker configurations are reused",
-    "Gacha Master is observed through configured gachas; this queue does not start gacha spending"
+    "Changes do not speed server spawning or network response"
   ],
-  "bytes": 3026916,
-  "sha256": "9931e7c3cca509dac74592a7b6803a17a643fa76d8a65e123a4799ef849952fb",
+  "bytes": 2875769,
+  "sha256": "de526cf5c30a4430d2bcaeca779c9b4090e1e4dc331078bf411b8be584611e2e",
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "revision": "smart-achievements-175",
+  "revision": "limit-breaker-islands-176",
   "protectedFullBuild": true,
-  "protectedComposition": {
-    "preset": "Weak",
-    "licensed": true,
-    "fullBase": {
-      "sourceCommit": "94c70a31547add2ba502b231b2fbf27172ced1bc",
-      "sourceSHA256": "7008cdcd06dc641756aaf378378c6271af48b621a73ccfaae4b6c8aa818b8c9c",
-      "bytes": 3003909,
-      "sha256": "b16fdd6d5756bdfc11c499cbc4c9565f1152bbd45f449b28cdeacaad8d9c4536",
-      "seconds": 731
-    },
-    "adapterLicensed": true,
-    "sources": [
-      "src/dungeon/castle-afk-policy-175.lua",
-      "src/ui/checkpoint-targets-175.lua"
-    ],
-    "reproduce": "tools/compose-castle-policy-175.py"
-  },
   "loaderRevision": "FAST174",
-  "sourceSHA256": "430d0ec4dca755027e7b3739e4fb8db6cc3a13f02617cf9e8c03977d444b9d3e",
+  "sourceSHA256": "f670805e41c7ef110f8ed669f750e413d7f64ebeab8486594f20412fa231441e",
   "liveQA": {
     "achievements175": {
       "account": "Supera13160",
@@ -383,6 +329,11 @@
         "midRunNativeAFK": true,
         "midRunRoom": 486
       }
+    },
+    "islands176": {
+      "nativePlannerReadOnlyProfileAverageMs": 0.00672000169288367,
+      "profileSequence": 2095,
+      "nativeIslandHandoffMeasured": false
     }
   }
 }
