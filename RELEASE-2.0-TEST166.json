@@ -222,11 +222,23 @@
         2,
         3
       ],
-      "finalProtectedLoad": false
+      "finalProtectedLoad": true,
+      "protectedVerification": {
+        "revision": "replay-controls-172",
+        "licenseValid": true,
+        "loadingGuard": true,
+        "checkpoint": 700,
+        "shortcutVisible": true,
+        "shortcutEnabled": true,
+        "shortcutIcon": "↻",
+        "mainReplay": true,
+        "floorOnly": true,
+        "smartGrind": false,
+        "consoleSequence": 248
+      }
     }
   },
   "validationGaps": [
-    "Final protected client load to verify after publication",
     "Physical Android/Delta not tested",
     "Heavenly win credit rule is server-owned and absent from Studio copy: native Regent counter was18 across manual/script resets and19 following new opening; exact eligibility not proven",
     "Full-run completion at native max not observed live in revision172; behavior covered by controller/UI tests"
