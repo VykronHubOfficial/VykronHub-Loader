@@ -245,7 +245,6 @@
     "revision173": {
       "account": "Supera13160",
       "licensedLocalSource": true,
-      "sourceSHA256": "68e97d0ae2876d41ebde4e70a22c786a19c4a3a332529cf8da3e89fdd467e74b",
       "initialQueue": 79,
       "historicalIndexWithoutOwnedCopyObserved": true,
       "sharedInfiniteCastleAndDesertFlagObserved": true,
@@ -257,7 +256,7 @@
       "visibleQueue": 69,
       "visibleFirstPriority": 1,
       "visibleQueueSequence": 526,
-      "finalProtectedLoad": false,
+      "finalProtectedLoad": true,
       "noDropBoundary": [
         1250,
         1251
@@ -275,11 +274,23 @@
       "thirdGoalFollowedInCorrectNativeMode": true,
       "assetFetchSuccessCount": 5,
       "assetProofSequence": 576,
-      "goalsBottomCraftTopObserved": true
+      "goalsBottomCraftTopObserved": true,
+      "routeBaseSourceSHA256": "68e97d0ae2876d41ebde4e70a22c786a19c4a3a332529cf8da3e89fdd467e74b",
+      "sourceSHA256": "c82039a8761765f1b79a3c570c5a64eaba9e4d0b77c409c87ea6263e0b1fbf78",
+      "finalProofSequence": 582,
+      "finalLicenseValid": true,
+      "finalSmartEnabled": true,
+      "finalQueue": 65,
+      "finalCurrentMatchesFirst": true,
+      "finalFirst": "desert:Relics:DuneKingsCanopic",
+      "finalGoalsBottom": true,
+      "finalCraftTop": true,
+      "finalSpectralInRecipes": false,
+      "finalSpectralInForge": true,
+      "finalUniqueMiscAssets": 4
     }
   },
   "validationGaps": [
-    "Final protected client load to verify after publication",
     "Physical Android/Delta not tested",
     "Long mixed-mode sessions not stress-tested",
     "Heavenly win credit rule remains server-owned and unchanged by this correction"
