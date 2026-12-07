@@ -1,8 +1,8 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/castle-portal-170",
-  "sourceCommit": "40178ae35fb37cbf3854ebdbcc5a05ac92671ce2",
+  "sourceBranch": "test/castle-reentry-171",
+  "sourceCommit": "51a58abfdb64c51b59875c9d08278d3de6e7f94f",
   "loaderSourceBranch": "test/loader-166",
   "loaderSourceCommit": "469aa2a",
   "preset": "Weak",
@@ -11,21 +11,11 @@
   "publicBranch": "test-arise-166",
   "entryFile": "loader-arise-166.lua",
   "previousSharedLinkUnchanged": false,
-  "checks": 113,
+  "checks": 997,
   "regression": [
     {
-      "test": "castle_portal_flow",
-      "checks": 13,
-      "exitCode": 0
-    },
-    {
-      "test": "castle_spawn_combat",
-      "checks": 6,
-      "exitCode": 0
-    },
-    {
-      "test": "castle_prompt_entry",
-      "checks": 15,
+      "test": "checkpoint_replay_ui",
+      "checks": 149,
       "exitCode": 0
     },
     {
@@ -34,8 +24,113 @@
       "exitCode": 0
     },
     {
-      "test": "checkpoint_replay_ui",
-      "checks": 44,
+      "test": "castle_portal_flow",
+      "checks": 18,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_reset",
+      "checks": 12,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_prompt_entry",
+      "checks": 15,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_spawn_combat",
+      "checks": 6,
+      "exitCode": 0
+    },
+    {
+      "test": "smart_grind_runtime",
+      "checks": 40,
+      "exitCode": 0
+    },
+    {
+      "test": "goals_catalog",
+      "checks": 49,
+      "exitCode": 0
+    },
+    {
+      "test": "native_mode_afk",
+      "checks": 162,
+      "exitCode": 0
+    },
+    {
+      "test": "native_portal_replay",
+      "checks": 14,
+      "exitCode": 0
+    },
+    {
+      "test": "hospital_replay",
+      "checks": 30,
+      "exitCode": 0
+    },
+    {
+      "test": "automation_block_notices",
+      "checks": 38,
+      "exitCode": 0
+    },
+    {
+      "test": "collection",
+      "checks": 28,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_persistence",
+      "checks": 10,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_owned_ingredients",
+      "checks": 17,
+      "exitCode": 0
+    },
+    {
+      "test": "settings_share",
+      "checks": 89,
+      "exitCode": 0
+    },
+    {
+      "test": "dragon_replay",
+      "checks": 17,
+      "exitCode": 0
+    },
+    {
+      "test": "architect_replay_readiness",
+      "checks": 9,
+      "exitCode": 0
+    },
+    {
+      "test": "key_replay_recovery",
+      "checks": 18,
+      "exitCode": 0
+    },
+    {
+      "test": "speed_preparation",
+      "checks": 55,
+      "exitCode": 0
+    },
+    {
+      "test": "quest_profiles",
+      "checks": 62,
+      "exitCode": 0
+    },
+    {
+      "test": "party_play",
+      "checks": 55,
+      "exitCode": 0
+    },
+    {
+      "test": "mode_speed_isolation",
+      "checks": 39,
+      "exitCode": 0
+    },
+    {
+      "test": "dungeon_party_cleanup",
+      "checks": 30,
       "exitCode": 0
     }
   ],
@@ -47,30 +142,14 @@
     "bootstrapEarlyPlayerLicense": 19
   },
   "changes": [
-    "Start only new test Hub after server authorization, exact SHA and build verification",
-    "Fast runtime transport first even when previous fallback was saved; parts only after failure",
-    "Confirmed cached key starts stay invisible; terminal errors remain visible",
-    "Cached authenticated test launcher waits for game/player and owns teleport continuation; duplicate queued starts coalesce",
-    "Smart Grind adopts matching native run after real teleport instead of immediately leaving it",
-    "Nested checkpoint repeat submenus retain Back history",
-    "Disable native automatic castle progression when repeating exact floor",
-    "Hold completed target portal so600/700 cannot race to602/702; stable empty-room recovery still confirms clear",
-    "Suspend progressionEnabled along with quest master while Grind owns route",
-    "Persist checkpoint suppression after route start/stop; only explicit replay action rearms it",
-    "Replace duplicate Enable Smart Grind with Clear route; persist empty route, stop active item route and release leases; leave independent checkpoint repeat intact",
-    "Remove Target switching submenu; Highest current HP automatically reevaluates targets and teleports at internal 0.5s interval; normal/priority/boss retain their own targeting policy",
-    "Separate checkpoint repeat owner from item Smart Grind in Farm warnings and Goals status; turning selected checkpoint Repeat OFF releases controller and leases immediately",
-    "Allow castle Spawn portal travel while reset acknowledgement is pending; adopt already-active requested floor before checking next run payment",
-    "Keep native selected checkpoint; physically enter Spawn portal first despite target-floor counter/enemies; reject Spawn/room0 as target arrival; poll active repeat every0.2s",
-    "Track native Heavenly wins for progress/fast boss proof; actual floor completion or confirmed boss death authorizes replay independently of the separate shadow bonus counter",
-    "Add persistent Misc Hide loading screens control; hide only native transition artwork while preserving visibility/timer lifecycle and restoring layout on disable/cleanup",
-    "Remove Repetitions selector; selected-floor repeat is continuous and explicitly arms Auto Dungeon and Auto Replay with rollback on rejection; replace fixed missing-replay warning with actual status",
-    "Treat absent Heavenly win counter as initial zero; boss-only repeat may finish on native victory acknowledgement without waiting for local kill callback",
-    "Persist new physical Spawn arrival before movement: refresh native win baseline, clear prior counted flag and acknowledge previous Gem reset so next valid repeat cannot remain stuck",
-    "Activating repeat after passing requested floor seeks a fresh native entry without counting a fictitious win",
-    "Grounded stand position next to portal; no repeated upward root positioning; immediate direct prompt with guarded native input fallback",
-    "Do not request/pay replay while previous native countdown is active; if an earlier request overlapped transition retry when it ends instead of fixed20s",
-    "Show native Restarting in Ns in Dungeon Status even with transition artwork hidden"
+    "Retain licensed quiet direct test startup and loader integrity; active runtime untouched",
+    "Dungeon Auto Replay owns native Infernal/Heavenly floor resets; Smart Grind item route has independent enabled state and storage",
+    "Remove duplicate Repeat button beside each checkpoint; selected floor with Auto Dungeon plus Auto Replay repeats continuously; Start0 completes the full castle",
+    "Migrate prior manual castle job into account-local CastleReplay sidecar without altering saved item route",
+    "Respond to native room/completion changes with serialized steps and0.1s recovery sampling; bounded3s retry if Join receives no confirmation; no repeated pending Gem charges",
+    "Treat room0/physical Spawn/game loading as transition; old countdown artwork and model removal after reset do not block natively available replay",
+    "Preserve ticket replay paths, Dungeon native votes, Party ownership and higher-priority automation",
+    "Grounded initial portal interaction and native restart status retained"
   ],
   "liveValidation": {
     "account": "GuihDadesz",
@@ -130,29 +209,52 @@
       "loadingToggleRestoreVerified": true,
       "shadowBonusWinsObserved": 14,
       "shadowBonusCreditEveryReplayConfirmed": false
+    },
+    "revision171": {
+      "account": "GuihDadesz",
+      "mode": "infernal",
+      "checkpoint": 700,
+      "licensedLocalSource": true,
+      "independentDungeonReplay": true,
+      "smartGrindEnabled": false,
+      "roomSequence": [
+        0,
+        1,
+        700,
+        701,
+        0,
+        1,
+        700,
+        701
+      ],
+      "completedCounts": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "nativeWindowClosedAfterTest": true,
+      "finalProtectedLoad": false,
+      "finalTransitionRefinementFullCycleObserved": false
     }
   },
   "validationGaps": [
     "Physical Android/Delta not tested",
-    "Full drop acquisition at target2750 not observed",
-    "Fresh user key first-ever visible prompt simulated, not tested using another real license",
-    "For Clear route revision, focused runtime/UI tests rerun; inherited full57-group suite not rerun for this small change",
-    "Owner revision: focused167 checks rerun; manual real repeat700 diagnosed, no prolonged replay sequence observed",
-    "169: native loading hide/restore checked on Guih; live first-portal patch reached/cleared Infernal700 automatically; protected Heavenly loop subsequently observed; see revision169 proof; full57-group suite not rerun",
-    "Heavenly counter increased13 to14 automatically; separate shadow bonus credit on each replay not established. Native completion is replay authority, not optional bonus counter.",
-    "170: Infernal trace proved request sent3s before countdown ended and retried18s late; new live full replay pending; native window may be closed"
+    "Final transition refinement was tested in focused regression; native window closed before another complete live cycle",
+    "Separate Heavenly shadow-bonus credit on each replay has not been established",
+    "Protected final client load still to verify after publication"
   ],
-  "bytes": 2853762,
-  "sha256": "f4a35e654ade79ce7ba6e509762eed4a9b417a71b8196821cc9699c78887c568",
+  "bytes": 2939580,
+  "sha256": "a9b9514f88d087c9bb06e0a050428a0c6f017f763fb616a7b422657d9ab3e852",
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "revision": "castle-portal-countdown-170",
-  "protectedComposition": {
-    "baseSourceRevision": "castle-fast-loading-169",
-    "baseSHA256": "60881e48509bf2d22ad1f1d67bfe33b46b0c4c1543a024cdf08161d4393bbeb1",
-    "deltaSource": "src/dungeon/castle-portal-flow.lua",
+  "revision": "castle-auto-replay-171",
+  "protection": {
     "preset": "Weak",
-    "licenseRequired": true
+    "fullSourceBuild": true,
+    "licensed": true,
+    "baseCompositions169170Used": false
   }
 }
