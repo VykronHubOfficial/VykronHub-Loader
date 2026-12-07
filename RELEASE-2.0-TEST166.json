@@ -1,8 +1,8 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/castle-fast-repeat-169",
-  "sourceCommit": "7800cd1bba278513e508753728b76f8a8ab8fd1a",
+  "sourceBranch": "test/castle-portal-170",
+  "sourceCommit": "40178ae35fb37cbf3854ebdbcc5a05ac92671ce2",
   "loaderSourceBranch": "test/loader-166",
   "loaderSourceCommit": "469aa2a",
   "preset": "Weak",
@@ -11,56 +11,31 @@
   "publicBranch": "test-arise-166",
   "entryFile": "loader-arise-166.lua",
   "previousSharedLinkUnchanged": false,
-  "checks": 262,
+  "checks": 113,
   "regression": [
     {
-      "test": "goals_catalog",
-      "exitCode": 0,
-      "checks": 49
-    },
-    {
-      "test": "automation_block_notices",
-      "exitCode": 0,
-      "checks": 38
-    },
-    {
-      "test": "castle_floor_repeat",
-      "exitCode": 0,
-      "checks": 35
-    },
-    {
-      "test": "castle_reset",
-      "exitCode": 0,
-      "checks": 12
-    },
-    {
-      "test": "checkpoint_replay_ui",
-      "exitCode": 0,
-      "checks": 44
-    },
-    {
-      "test": "smart_grind_runtime",
-      "exitCode": 0,
-      "checks": 40
-    },
-    {
-      "test": "hide_mode_loading",
-      "exitCode": 0,
-      "checks": 14
-    },
-    {
-      "test": "castle_prompt_entry",
-      "exitCode": 0,
-      "checks": 15
+      "test": "castle_portal_flow",
+      "checks": 13,
+      "exitCode": 0
     },
     {
       "test": "castle_spawn_combat",
-      "exitCode": 0,
-      "checks": 6
+      "checks": 6,
+      "exitCode": 0
     },
     {
-      "test": "castle_replay_patch169",
-      "checks": 9,
+      "test": "castle_prompt_entry",
+      "checks": 15,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_floor_repeat",
+      "checks": 35,
+      "exitCode": 0
+    },
+    {
+      "test": "checkpoint_replay_ui",
+      "checks": 44,
       "exitCode": 0
     }
   ],
@@ -92,7 +67,10 @@
     "Remove Repetitions selector; selected-floor repeat is continuous and explicitly arms Auto Dungeon and Auto Replay with rollback on rejection; replace fixed missing-replay warning with actual status",
     "Treat absent Heavenly win counter as initial zero; boss-only repeat may finish on native victory acknowledgement without waiting for local kill callback",
     "Persist new physical Spawn arrival before movement: refresh native win baseline, clear prior counted flag and acknowledge previous Gem reset so next valid repeat cannot remain stuck",
-    "Activating repeat after passing requested floor seeks a fresh native entry without counting a fictitious win"
+    "Activating repeat after passing requested floor seeks a fresh native entry without counting a fictitious win",
+    "Grounded stand position next to portal; no repeated upward root positioning; immediate direct prompt with guarded native input fallback",
+    "Do not request/pay replay while previous native countdown is active; if an earlier request overlapped transition retry when it ends instead of fixed20s",
+    "Show native Restarting in Ns in Dungeon Status even with transition artwork hidden"
   ],
   "liveValidation": {
     "account": "GuihDadesz",
@@ -161,18 +139,19 @@
     "For Clear route revision, focused runtime/UI tests rerun; inherited full57-group suite not rerun for this small change",
     "Owner revision: focused167 checks rerun; manual real repeat700 diagnosed, no prolonged replay sequence observed",
     "169: native loading hide/restore checked on Guih; live first-portal patch reached/cleared Infernal700 automatically; protected Heavenly loop subsequently observed; see revision169 proof; full57-group suite not rerun",
-    "Heavenly counter increased13 to14 automatically; separate shadow bonus credit on each replay not established. Native completion is replay authority, not optional bonus counter."
+    "Heavenly counter increased13 to14 automatically; separate shadow bonus credit on each replay not established. Native completion is replay authority, not optional bonus counter.",
+    "170: Infernal trace proved request sent3s before countdown ended and retried18s late; new live full replay pending; native window may be closed"
   ],
-  "bytes": 2826042,
-  "sha256": "60881e48509bf2d22ad1f1d67bfe33b46b0c4c1543a024cdf08161d4393bbeb1",
+  "bytes": 2853762,
+  "sha256": "f4a35e654ade79ce7ba6e509762eed4a9b417a71b8196821cc9699c78887c568",
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "revision": "castle-fast-loading-169",
+  "revision": "castle-portal-countdown-170",
   "protectedComposition": {
-    "baseSourceCommit": "a05c3088f8bb8619cb15776adfb58c7d341a5037",
-    "baseSHA256": "3a3d3b955dd6b41da911a97b5603e446764c81e148225eee4b788753aab33634",
-    "deltaSource": "tools/patches/castle-replay-final-169.lua",
+    "baseSourceRevision": "castle-fast-loading-169",
+    "baseSHA256": "60881e48509bf2d22ad1f1d67bfe33b46b0c4c1543a024cdf08161d4393bbeb1",
+    "deltaSource": "src/dungeon/castle-portal-flow.lua",
     "preset": "Weak",
     "licenseRequired": true
   }
