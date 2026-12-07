@@ -1,8 +1,8 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/smart-grind-retry-173",
-  "sourceCommit": "5bf356012c0fb908432a5b964ae671e6a6ea0c0b",
+  "sourceBranch": "test/smart-achievements-175",
+  "sourceCommit": "f79c74ee9e76948c8bd6f3db2ff971955e77eb60",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
   "preset": "Weak",
@@ -10,32 +10,12 @@
   "activeChanged": false,
   "publicBranch": "test-arise-166",
   "entryFile": "loader-arise-166.lua",
-  "previousSharedLinkUnchanged": false,
-  "checks": 664,
+  "previousSharedLinkUnchanged": true,
+  "checks": 938,
   "regression": [
     {
-      "test": "checkpoint_replay_ui",
-      "checks": 31,
-      "exitCode": 0
-    },
-    {
-      "test": "castle_floor_repeat",
-      "checks": 35,
-      "exitCode": 0
-    },
-    {
-      "test": "castle_reset",
-      "checks": 18,
-      "exitCode": 0
-    },
-    {
-      "test": "smart_grind_runtime",
-      "checks": 54,
-      "exitCode": 0
-    },
-    {
-      "test": "castle_portal_flow",
-      "checks": 19,
+      "test": "smart_achievements",
+      "checks": 45,
       "exitCode": 0
     },
     {
@@ -44,18 +24,23 @@
       "exitCode": 0
     },
     {
-      "test": "native_mode_afk",
-      "checks": 162,
+      "test": "smart_grind_runtime",
+      "checks": 54,
       "exitCode": 0
     },
     {
-      "test": "native_portal_replay",
-      "checks": 14,
+      "test": "checkpoint_replay_ui",
+      "checks": 40,
       "exitCode": 0
     },
     {
-      "test": "hospital_replay",
-      "checks": 30,
+      "test": "castle_floor_repeat",
+      "checks": 35,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_portal_flow",
+      "checks": 19,
       "exitCode": 0
     },
     {
@@ -64,13 +49,18 @@
       "exitCode": 0
     },
     {
-      "test": "dungeon_party_cleanup",
-      "checks": 30,
+      "test": "settings_share",
+      "checks": 89,
       "exitCode": 0
     },
     {
-      "test": "settings_share",
-      "checks": 89,
+      "test": "apex_claim",
+      "checks": 44,
+      "exitCode": 0
+    },
+    {
+      "test": "quest_reset",
+      "checks": 106,
       "exitCode": 0
     },
     {
@@ -79,8 +69,23 @@
       "exitCode": 0
     },
     {
-      "test": "forge_craft",
-      "checks": 31,
+      "test": "spectral_teleport",
+      "checks": 8,
+      "exitCode": 0
+    },
+    {
+      "test": "auto_best",
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "native_mode_afk",
+      "checks": 202,
+      "exitCode": 0
+    },
+    {
+      "test": "dungeon_utilities",
+      "checks": 113,
       "exitCode": 0
     }
   ],
@@ -213,7 +218,7 @@
       "account": "GuihDadesz",
       "licensedLocalSource": true,
       "checkpoint": 700,
-      "shortcutIcon": "↻",
+      "shortcutIcon": "\u21bb",
       "shortcutVisible": true,
       "independentStatesObserved": true,
       "mainReplay": true,
@@ -242,7 +247,7 @@
         "checkpoint": 700,
         "shortcutVisible": true,
         "shortcutEnabled": true,
-        "shortcutIcon": "↻",
+        "shortcutIcon": "\u21bb",
         "mainReplay": true,
         "floorOnly": true,
         "smartGrind": false,
@@ -311,26 +316,79 @@
   },
   "validationGaps": [
     "Physical Android/Delta not tested",
-    "Long mixed-mode sessions not stress-tested",
-    "Heavenly win credit rule remains server-owned and unchanged by this correction"
+    "Not every mapped mode and DPS/shield scenario has live validation",
+    "No native achievement claim became ready during live QA; claim protocol covered by simulated regression tests",
+    "Existing Rift and Limit Breaker configurations are reused",
+    "Gacha Master is observed through configured gachas; this queue does not start gacha spending"
   ],
-  "bytes": 2959249,
-  "sha256": "aa787bece0ef5029cdfb5ba13f27e1c5d5b3bda364c8b4920c29c63e3cd37f82",
+  "bytes": 3020765,
+  "sha256": "0aa6adafe02286ed5c316b5d452389173f2e201347938907b661b72b69002f47",
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "revision": "smart-grind-retry-173",
+  "revision": "smart-achievements-175",
   "protectedFullBuild": true,
   "protectedComposition": {
     "preset": "Weak",
     "licensed": true,
-    "fullBaseSourceCommit": "9a85628546fe1443397cacd3835f5397122ccf27",
-    "baseBytes": 2944409,
-    "baseSHA256": "9c590550e80b9a420b488e2bf301871eb4f149189a436355fb48b475c4bbd3c4",
-    "baseSeconds": 768,
-    "uiSource": "src/ui/refinements-173.lua",
+    "fullBase": {
+      "sourceCommit": "94c70a31547add2ba502b231b2fbf27172ced1bc",
+      "sourceSHA256": "7008cdcd06dc641756aaf378378c6271af48b621a73ccfaae4b6c8aa818b8c9c",
+      "bytes": 3003909,
+      "sha256": "b16fdd6d5756bdfc11c499cbc4c9565f1152bbd45f449b28cdeacaad8d9c4536",
+      "seconds": 731
+    },
     "adapterLicensed": true,
-    "reproduce": "tools/compose-ui-refinements-173.py"
+    "sources": [
+      "src/dungeon/castle-afk-policy-175.lua",
+      "src/ui/checkpoint-targets-175.lua"
+    ],
+    "reproduce": "tools/compose-castle-policy-175.py"
   },
-  "loaderRevision": "FAST174"
+  "loaderRevision": "FAST174",
+  "sourceSHA256": "0eaa91f4a1d891199bdeeb21619616083c921298b7d6092d7f581371536b0fdf",
+  "liveQA": {
+    "achievements175": {
+      "account": "Supera13160",
+      "nativeDefinitions": 51,
+      "nativeClearBefore": 42333,
+      "nativeClearAfter": 42348,
+      "nativeProgressSequence": 759,
+      "nativeFinalSequence": 1615,
+      "nativeUILayoutSequence": 1637,
+      "visibleLabels": 79,
+      "clippedLabels": 0,
+      "backPresent": true,
+      "quietTeleportContinuation": true,
+      "claimRewardObserved": false,
+      "previousGrindRestored": true,
+      "nativeDrivers": {
+        "mode": 41,
+        "event": 2,
+        "farm": 4,
+        "limit": 2,
+        "passive": 1,
+        "observe": 1
+      },
+      "castleAFK": {
+        "account": "GuihDadesz",
+        "beforeSequence": 1695,
+        "afterSequence": 1702,
+        "beforeNativeAFK": false,
+        "afterNativeAFK": true,
+        "masterOn": true,
+        "floorOnly": false,
+        "continuedSequence": 1801,
+        "continuedRoom": 411,
+        "nativeAFKStillOn": true
+      },
+      "protectedLocalStart": true,
+      "protectedProofSequence": 1853,
+      "protectedLicenseValid": true,
+      "protectedNativeDefinitions": 51,
+      "targetChoicesInCheckpoint": true,
+      "targetChoiceBackReturnsToFloor": true,
+      "oldCombatCategoryRemoved": true
+    }
+  }
 }
