@@ -1,8 +1,8 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/castle-reentry-171",
-  "sourceCommit": "51a58abfdb64c51b59875c9d08278d3de6e7f94f",
+  "sourceBranch": "test/replay-controls-172",
+  "sourceCommit": "a1928810b4f26bb9da7567ea8ff883120cdb5196",
   "loaderSourceBranch": "test/loader-166",
   "loaderSourceCommit": "469aa2a",
   "preset": "Weak",
@@ -11,11 +11,11 @@
   "publicBranch": "test-arise-166",
   "entryFile": "loader-arise-166.lua",
   "previousSharedLinkUnchanged": false,
-  "checks": 997,
+  "checks": 617,
   "regression": [
     {
       "test": "checkpoint_replay_ui",
-      "checks": 149,
+      "checks": 31,
       "exitCode": 0
     },
     {
@@ -24,28 +24,18 @@
       "exitCode": 0
     },
     {
-      "test": "castle_portal_flow",
-      "checks": 18,
-      "exitCode": 0
-    },
-    {
       "test": "castle_reset",
-      "checks": 12,
-      "exitCode": 0
-    },
-    {
-      "test": "castle_prompt_entry",
-      "checks": 15,
-      "exitCode": 0
-    },
-    {
-      "test": "castle_spawn_combat",
-      "checks": 6,
+      "checks": 18,
       "exitCode": 0
     },
     {
       "test": "smart_grind_runtime",
       "checks": 40,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_portal_flow",
+      "checks": 19,
       "exitCode": 0
     },
     {
@@ -69,23 +59,13 @@
       "exitCode": 0
     },
     {
-      "test": "automation_block_notices",
-      "checks": 38,
+      "test": "party_play",
+      "checks": 55,
       "exitCode": 0
     },
     {
-      "test": "collection",
-      "checks": 28,
-      "exitCode": 0
-    },
-    {
-      "test": "collection_persistence",
-      "checks": 10,
-      "exitCode": 0
-    },
-    {
-      "test": "collection_owned_ingredients",
-      "checks": 17,
+      "test": "dungeon_party_cleanup",
+      "checks": 30,
       "exitCode": 0
     },
     {
@@ -94,43 +74,13 @@
       "exitCode": 0
     },
     {
-      "test": "dragon_replay",
-      "checks": 17,
-      "exitCode": 0
-    },
-    {
-      "test": "architect_replay_readiness",
-      "checks": 9,
-      "exitCode": 0
-    },
-    {
-      "test": "key_replay_recovery",
-      "checks": 18,
-      "exitCode": 0
-    },
-    {
-      "test": "speed_preparation",
-      "checks": 55,
-      "exitCode": 0
-    },
-    {
-      "test": "quest_profiles",
-      "checks": 62,
-      "exitCode": 0
-    },
-    {
-      "test": "party_play",
-      "checks": 55,
-      "exitCode": 0
-    },
-    {
       "test": "mode_speed_isolation",
       "checks": 39,
       "exitCode": 0
     },
     {
-      "test": "dungeon_party_cleanup",
-      "checks": 30,
+      "test": "licensed_loading_patch",
+      "checks": 6,
       "exitCode": 0
     }
   ],
@@ -142,14 +92,12 @@
     "bootstrapEarlyPlayerLicense": 19
   },
   "changes": [
-    "Retain licensed quiet direct test startup and loader integrity; active runtime untouched",
-    "Dungeon Auto Replay owns native Infernal/Heavenly floor resets; Smart Grind item route has independent enabled state and storage",
-    "Remove duplicate Repeat button beside each checkpoint; selected floor with Auto Dungeon plus Auto Replay repeats continuously; Start0 completes the full castle",
-    "Migrate prior manual castle job into account-local CastleReplay sidecar without altering saved item route",
-    "Respond to native room/completion changes with serialized steps and0.1s recovery sampling; bounded3s retry if Join receives no confirmation; no repeated pending Gem charges",
-    "Treat room0/physical Spawn/game loading as transition; old countdown artwork and model removal after reset do not block natively available replay",
-    "Preserve ticket replay paths, Dungeon native votes, Party ownership and higher-priority automation",
-    "Grounded initial portal interaction and native restart status retained"
+    "Main Auto Replay repeats the completed full run; a starting checkpoint does not trap it on that floor",
+    "Restore independent Repeat shortcut on selected castle checkpoint with caption, replay icon, green ON/red OFF and persisted state",
+    "Internal floor repeat can reset inside the matching castle while main Auto Replay is OFF; cannot buy island reset or exit for a repeat",
+    "Internal repeat takes precedence while ON; OFF returns main Auto Replay to complete-run behavior; Smart Grind remains independent",
+    "Preserve native reset pricing, confirmation, bounded retries and save-before-payment; prevent duplicate Join while native room0 loading is active",
+    "Preserve first-portal traversal and previous loader/quiet teleport integrity; ticket and native Dungeon replay paths unchanged"
   ],
   "liveValidation": {
     "account": "GuihDadesz",
@@ -248,23 +196,53 @@
         "savedCheckpointRespected": 660,
         "savedAutoDungeonOffRespected": true
       }
+    },
+    "revision172": {
+      "account": "GuihDadesz",
+      "licensedLocalSource": true,
+      "checkpoint": 700,
+      "shortcutIcon": "↻",
+      "shortcutVisible": true,
+      "independentStatesObserved": true,
+      "mainReplay": true,
+      "internalInitially": false,
+      "internalUserEnabled": true,
+      "smartGrind": false,
+      "roomSequence": [
+        701,
+        0,
+        1,
+        700,
+        701,
+        0,
+        1,
+        700
+      ],
+      "completedCounts": [
+        2,
+        3
+      ],
+      "finalProtectedLoad": false
     }
   },
   "validationGaps": [
+    "Final protected client load to verify after publication",
     "Physical Android/Delta not tested",
-    "Final transition refinement was tested in focused regression; native window closed before another complete live cycle",
-    "Separate Heavenly shadow-bonus credit on each replay has not been established"
+    "Heavenly win credit rule is server-owned and absent from Studio copy: native Regent counter was18 across manual/script resets and19 following new opening; exact eligibility not proven",
+    "Full-run completion at native max not observed live in revision172; behavior covered by controller/UI tests"
   ],
-  "bytes": 2939580,
-  "sha256": "a9b9514f88d087c9bb06e0a050428a0c6f017f763fb616a7b422657d9ab3e852",
+  "bytes": 2827838,
+  "sha256": "e11c0e16f1329a874842973fa3c8ed61b52cc51bb0fc90a3e71ef17765244fbe",
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "revision": "castle-auto-replay-171",
-  "protection": {
+  "revision": "replay-controls-172",
+  "protectedComposition": {
     "preset": "Weak",
-    "fullSourceBuild": true,
     "licensed": true,
-    "baseCompositions169170Used": false
+    "fullBaseSourceCommit": "82b259a8619bc64861477baddee0fd3d5b907b24",
+    "baseSHA256": "a4381852a79d60fa5b8cd36f9211f9595805e6edb8ec43919aea8b50a329ed96",
+    "patch": "tools/patches/replay-loading-172.lua",
+    "patchLicensed": true
   }
 }
