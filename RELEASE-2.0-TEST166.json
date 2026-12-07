@@ -301,7 +301,12 @@
       "priorPortableSeconds": 4.1355594,
       "isolatedNativeSeconds": 0.0016966,
       "isolatedDownloadSeconds": 1.2279131,
-      "finalProtectedStart": false
+      "finalProtectedStart": true,
+      "fullStartSeconds": 3.5184463,
+      "verificationMethod": "native",
+      "licenseValid": true,
+      "smartGrindEnabled": true,
+      "consoleSequence": 602
     }
   },
   "validationGaps": [
