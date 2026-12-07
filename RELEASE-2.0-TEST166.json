@@ -2,7 +2,7 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/smart-achievements-175",
-  "sourceCommit": "f79c74ee9e76948c8bd6f3db2ff971955e77eb60",
+  "sourceCommit": "c2cafbc71205811ea915c5eb5fd5a4cd141dae51",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
   "preset": "Weak",
@@ -11,7 +11,7 @@
   "publicBranch": "test-arise-166",
   "entryFile": "loader-arise-166.lua",
   "previousSharedLinkUnchanged": true,
-  "checks": 938,
+  "checks": 940,
   "regression": [
     {
       "test": "smart_achievements",
@@ -30,7 +30,7 @@
     },
     {
       "test": "checkpoint_replay_ui",
-      "checks": 40,
+      "checks": 42,
       "exitCode": 0
     },
     {
@@ -321,8 +321,8 @@
     "Existing Rift and Limit Breaker configurations are reused",
     "Gacha Master is observed through configured gachas; this queue does not start gacha spending"
   ],
-  "bytes": 3020765,
-  "sha256": "0aa6adafe02286ed5c316b5d452389173f2e201347938907b661b72b69002f47",
+  "bytes": 3026916,
+  "sha256": "9931e7c3cca509dac74592a7b6803a17a643fa76d8a65e123a4799ef849952fb",
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
@@ -346,7 +346,7 @@
     "reproduce": "tools/compose-castle-policy-175.py"
   },
   "loaderRevision": "FAST174",
-  "sourceSHA256": "0eaa91f4a1d891199bdeeb21619616083c921298b7d6092d7f581371536b0fdf",
+  "sourceSHA256": "430d0ec4dca755027e7b3739e4fb8db6cc3a13f02617cf9e8c03977d444b9d3e",
   "liveQA": {
     "achievements175": {
       "account": "Supera13160",
@@ -378,17 +378,11 @@
         "afterNativeAFK": true,
         "masterOn": true,
         "floorOnly": false,
-        "continuedSequence": 1801,
-        "continuedRoom": 411,
-        "nativeAFKStillOn": true
-      },
-      "protectedLocalStart": true,
-      "protectedProofSequence": 1853,
-      "protectedLicenseValid": true,
-      "protectedNativeDefinitions": 51,
-      "targetChoicesInCheckpoint": true,
-      "targetChoiceBackReturnsToFloor": true,
-      "oldCombatCategoryRemoved": true
+        "midRunProofSequence": 1914,
+        "adoptedMiddleFloor": true,
+        "midRunNativeAFK": true,
+        "midRunRoom": 486
+      }
     }
   }
 }
