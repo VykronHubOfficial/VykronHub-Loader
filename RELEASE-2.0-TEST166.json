@@ -1,8 +1,8 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/replay-controls-172",
-  "sourceCommit": "a1928810b4f26bb9da7567ea8ff883120cdb5196",
+  "sourceBranch": "test/smart-grind-retry-173",
+  "sourceCommit": "5bf356012c0fb908432a5b964ae671e6a6ea0c0b",
   "loaderSourceBranch": "test/loader-166",
   "loaderSourceCommit": "469aa2a",
   "preset": "Weak",
@@ -11,7 +11,7 @@
   "publicBranch": "test-arise-166",
   "entryFile": "loader-arise-166.lua",
   "previousSharedLinkUnchanged": false,
-  "checks": 617,
+  "checks": 664,
   "regression": [
     {
       "test": "checkpoint_replay_ui",
@@ -30,7 +30,7 @@
     },
     {
       "test": "smart_grind_runtime",
-      "checks": 40,
+      "checks": 54,
       "exitCode": 0
     },
     {
@@ -40,7 +40,7 @@
     },
     {
       "test": "goals_catalog",
-      "checks": 49,
+      "checks": 57,
       "exitCode": 0
     },
     {
@@ -79,8 +79,8 @@
       "exitCode": 0
     },
     {
-      "test": "licensed_loading_patch",
-      "checks": 6,
+      "test": "forge_craft",
+      "checks": 31,
       "exitCode": 0
     }
   ],
@@ -92,12 +92,17 @@
     "bootstrapEarlyPlayerLicense": 19
   },
   "changes": [
-    "Main Auto Replay repeats the completed full run; a starting checkpoint does not trap it on that floor",
-    "Restore independent Repeat shortcut on selected castle checkpoint with caption, replay icon, green ON/red OFF and persisted state",
-    "Internal floor repeat can reset inside the matching castle while main Auto Replay is OFF; cannot buy island reset or exit for a repeat",
-    "Internal repeat takes precedence while ON; OFF returns main Auto Replay to complete-run behavior; Smart Grind remains independent",
-    "Preserve native reset pricing, confirmation, bounded retries and save-before-payment; prevent duplicate Join while native room0 loading is active",
-    "Preserve first-portal traversal and previous loader/quiet teleport integrity; ticket and native Dungeon replay paths unchanged"
+    "Smart Grind respects the first currently missing goal in saved route order across native modes",
+    "Actual inventory/equipped/locked/banked copies count as owned; historical Index alone no longer skips missing copies",
+    "Confirmed obtained goals are removed from the saved queue atomically; failed storage or unknown inventory retains the pending goal",
+    "Native Infinite Castle/Labyrinth flags take precedence over shared InInfinite instead of being mistaken for Desert",
+    "Passing a target without its drop latches departure until return; a reset wave during exit cannot resume the old run",
+    "Reentry rebuilds the unlocked checkpoint strictly before the drop target",
+    "Clear route redraws immediately; visible route rows/count refresh after background changes; ordinary Auto Replay and checkpoint-repeat remain independent",
+    "Move Goals to the bottom navigation dock and Craft to the upper dock; preserve original sizing, styling, tab handlers and collapsed-bar access",
+    "Show Spectral Forge only in Forge, removing its Recipes duplicate",
+    "Use separate image assets for Anti-AFK, Mask Name, Free Camera and Hide loading screens",
+    "Use a native circular refresh image on the checkpoint Repeat button instead of an unsupported font glyph; retain green/red states"
   ],
   "liveValidation": {
     "account": "GuihDadesz",
@@ -236,25 +241,65 @@
         "smartGrind": false,
         "consoleSequence": 248
       }
+    },
+    "revision173": {
+      "account": "Supera13160",
+      "licensedLocalSource": true,
+      "sourceSHA256": "68e97d0ae2876d41ebde4e70a22c786a19c4a3a332529cf8da3e89fdd467e74b",
+      "initialQueue": 79,
+      "historicalIndexWithoutOwnedCopyObserved": true,
+      "sharedInfiniteCastleAndDesertFlagObserved": true,
+      "target275ObtainedAndRemoved": true,
+      "nextObjective": "desert:Acessorys:MirageVeilCloak",
+      "nextTarget": 1250,
+      "correctModeAndCheckpointObserved": true,
+      "nativeOldCheck": 1240,
+      "visibleQueue": 69,
+      "visibleFirstPriority": 1,
+      "visibleQueueSequence": 526,
+      "finalProtectedLoad": false,
+      "noDropBoundary": [
+        1250,
+        1251
+      ],
+      "sameGoalRetainedAfterNoDrop": true,
+      "nativeReturnCheckpoint": 1240,
+      "noDropExitSequence": 528,
+      "noDropReturnSequence": 536,
+      "licensedQuietContinuationObserved": true,
+      "retryResumedWave": 1241,
+      "retryProofSequence": 537,
+      "queueAfterSecondGoal": 68,
+      "thirdGoal": "infcastle:Acessorys:UpperMoonHaori",
+      "thirdTarget": 400,
+      "thirdGoalFollowedInCorrectNativeMode": true,
+      "assetFetchSuccessCount": 5,
+      "assetProofSequence": 576,
+      "goalsBottomCraftTopObserved": true
     }
   },
   "validationGaps": [
+    "Final protected client load to verify after publication",
     "Physical Android/Delta not tested",
-    "Heavenly win credit rule is server-owned and absent from Studio copy: native Regent counter was18 across manual/script resets and19 following new opening; exact eligibility not proven",
-    "Full-run completion at native max not observed live in revision172; behavior covered by controller/UI tests"
+    "Long mixed-mode sessions not stress-tested",
+    "Heavenly win credit rule remains server-owned and unchanged by this correction"
   ],
-  "bytes": 2827838,
-  "sha256": "e11c0e16f1329a874842973fa3c8ed61b52cc51bb0fc90a3e71ef17765244fbe",
+  "bytes": 2959249,
+  "sha256": "aa787bece0ef5029cdfb5ba13f27e1c5d5b3bda364c8b4920c29c63e3cd37f82",
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "revision": "replay-controls-172",
+  "revision": "smart-grind-retry-173",
+  "protectedFullBuild": true,
   "protectedComposition": {
     "preset": "Weak",
     "licensed": true,
-    "fullBaseSourceCommit": "82b259a8619bc64861477baddee0fd3d5b907b24",
-    "baseSHA256": "a4381852a79d60fa5b8cd36f9211f9595805e6edb8ec43919aea8b50a329ed96",
-    "patch": "tools/patches/replay-loading-172.lua",
-    "patchLicensed": true
+    "fullBaseSourceCommit": "9a85628546fe1443397cacd3835f5397122ccf27",
+    "baseBytes": 2944409,
+    "baseSHA256": "9c590550e80b9a420b488e2bf301871eb4f149189a436355fb48b475c4bbd3c4",
+    "baseSeconds": 768,
+    "uiSource": "src/ui/refinements-173.lua",
+    "adapterLicensed": true,
+    "reproduce": "tools/compose-ui-refinements-173.py"
   }
 }
