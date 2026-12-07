@@ -235,15 +235,25 @@
         18
       ],
       "nativeWindowClosedAfterTest": true,
-      "finalProtectedLoad": false,
-      "finalTransitionRefinementFullCycleObserved": false
+      "finalProtectedLoad": true,
+      "finalTransitionRefinementFullCycleObserved": false,
+      "licenseValid": true,
+      "protectedVerification": {
+        "account": "GuihDadesz",
+        "revision": "castle-auto-replay-171",
+        "licenseValid": true,
+        "castleReplayAPI": true,
+        "smartGrindEnabled": false,
+        "savedModeRespected": "heavenly",
+        "savedCheckpointRespected": 660,
+        "savedAutoDungeonOffRespected": true
+      }
     }
   },
   "validationGaps": [
     "Physical Android/Delta not tested",
     "Final transition refinement was tested in focused regression; native window closed before another complete live cycle",
-    "Separate Heavenly shadow-bonus credit on each replay has not been established",
-    "Protected final client load still to verify after publication"
+    "Separate Heavenly shadow-bonus credit on each replay has not been established"
   ],
   "bytes": 2939580,
   "sha256": "a9b9514f88d087c9bb06e0a050428a0c6f017f763fb616a7b422657d9ab3e852",
