@@ -759,7 +759,7 @@ local function transferSHA256(data,allowed,progress)
     local hex={};for i=1,8 do hex[i]=string.format("%08x",H[i])end;return table.concat(hex)
 end
 local function transferVerifySHA256(data,expected,allowed,progress)
-    local providers={};local function add(fn)if type(fn)=="function"then providers[#providers+1]=fn end end
+    local providers,seen={},{};local function add(fn)if type(fn)=="function"and not seen[fn]then seen[fn]=true;providers[#providers+1]=fn end end
     add(crypt and crypt.hash);add(syn and syn.crypt and syn.crypt.hash)
     if type(task.spawn)=="function"then
         for _,fn in ipairs(providers)do
@@ -775,7 +775,7 @@ local function transferVerifySHA256(data,expected,allowed,progress)
                 if not abandoned then digest,done=value,true end
             end)
             local waited=0
-            while not done and waited<8 and allowed()do
+            while not done and waited<2 and allowed()do
                 if progress and progress(nil,#data,"native")==false then break end
                 local dt=task.wait(0.1);waited+=type(dt)=="number"and math.max(0.1,dt)or 0.1
             end
@@ -1196,8 +1196,20 @@ local function launch(key, automatic)
         assert(c:isValid(),"Autorizacao encerrada")
         if testRuntime then
             loaderView("integrity","Conferindo o runtime de teste...")
-            local digest=transferSHA256(testRuntime.source,function()return c:isValid()end)
+            local stage=env.__VykronHubLoaderStatus or{};env.__VykronHubLoaderStatus=stage
+            stage.stage="/startup/test-integrity";stage.phase="integrity"
+            local began=loaderSeconds()
+            local function progress(bytes,total,method)
+                stage.hashMethod=method;stage.elapsed=math.max(0,loaderSeconds()-began)
+                stage.progress=bytes and math.floor(bytes/total*100)or nil
+                loaderView("integrity","Conferindo o runtime de teste...",bytes and bytes/total or nil)
+                return c:isValid()
+            end
+            networkNote("/startup/test-integrity","pending","integrity",began,0)
+            local digest=transferVerifySHA256(testRuntime.source,testRuntime.sha256,function()return c:isValid()end,progress)
+            networkNote("/startup/test-integrity",digest==testRuntime.sha256 and"verified"or"failed",stage.hashMethod,began,digest==testRuntime.sha256 and 200 or 409)
             if digest~=testRuntime.sha256 then return 409,{erro="SCRIPT_TRANSFER_INVALID"}end
+            stage.phase="opening";stage.stage="/startup/open"
             return 200,nil,testRuntime.source
         end
         local code,reply,text=startupPost("/v1/script",{sessao=c.token,dispositivo=device},function()return c:isValid()end)

@@ -3,8 +3,8 @@
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/smart-grind-retry-173",
   "sourceCommit": "5bf356012c0fb908432a5b964ae671e6a6ea0c0b",
-  "loaderSourceBranch": "test/loader-166",
-  "loaderSourceCommit": "469aa2a",
+  "loaderSourceBranch": "test/loader-fast-174",
+  "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
   "preset": "Weak",
   "licensed": true,
   "activeChanged": false,
@@ -89,7 +89,13 @@
     "integrity": 25,
     "quietIntegrity": 25,
     "authScope": 8,
-    "bootstrapEarlyPlayerLicense": 19
+    "bootstrapEarlyPlayerLicense": 19,
+    "fastFirst174": 10,
+    "testScope174": 8,
+    "visibleIntegrity174": 25,
+    "quietIntegrity174": 25,
+    "downloadPolicy174": 17,
+    "bootstrap174": 19
   },
   "changes": [
     "Smart Grind respects the first currently missing goal in saved route order across native modes",
@@ -102,7 +108,8 @@
     "Move Goals to the bottom navigation dock and Craft to the upper dock; preserve original sizing, styling, tab handlers and collapsed-bar access",
     "Show Spectral Forge only in Forge, removing its Recipes duplicate",
     "Use separate image assets for Anti-AFK, Mask Name, Free Camera and Hide loading screens",
-    "Use a native circular refresh image on the checkpoint Repeat button instead of an unsupported font glyph; retain green/red states"
+    "Use a native circular refresh image on the checkpoint Repeat button instead of an unsupported font glyph; retain green/red states",
+    "Loader FAST174 always tries validated native integrity first, then other native providers, and portable integrity only after failure; no sticky slow mode"
   ],
   "liveValidation": {
     "account": "GuihDadesz",
@@ -288,6 +295,13 @@
       "finalSpectralInRecipes": false,
       "finalSpectralInForge": true,
       "finalUniqueMiscAssets": 4
+    },
+    "loader174": {
+      "account": "Supera13160",
+      "priorPortableSeconds": 4.1355594,
+      "isolatedNativeSeconds": 0.0016966,
+      "isolatedDownloadSeconds": 1.2279131,
+      "finalProtectedStart": false
     }
   },
   "validationGaps": [
@@ -312,5 +326,6 @@
     "uiSource": "src/ui/refinements-173.lua",
     "adapterLicensed": true,
     "reproduce": "tools/compose-ui-refinements-173.py"
-  }
+  },
+  "loaderRevision": "FAST174"
 }
