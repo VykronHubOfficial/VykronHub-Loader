@@ -1,8 +1,6 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/limit-breaker-islands-176",
-  "sourceCommit": "effcab06583882942e9e46c0d07038c3c3135bb0",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
   "preset": "Weak",
@@ -11,49 +9,6 @@
   "publicBranch": "test-arise-166",
   "entryFile": "loader-arise-166.lua",
   "previousSharedLinkUnchanged": true,
-  "checks": 623,
-  "regression": [
-    {
-      "test": "recurring_quests",
-      "checks": 222,
-      "exitCode": 0
-    },
-    {
-      "test": "recurring_quest_integration",
-      "checks": 60,
-      "exitCode": 0
-    },
-    {
-      "test": "quest_profiles",
-      "checks": 62,
-      "exitCode": 0
-    },
-    {
-      "test": "quest_reset",
-      "checks": 106,
-      "exitCode": 0
-    },
-    {
-      "test": "quest_afk",
-      "checks": 32,
-      "exitCode": 0
-    },
-    {
-      "test": "smart_achievements",
-      "checks": 45,
-      "exitCode": 0
-    },
-    {
-      "test": "smart_grind_runtime",
-      "checks": 54,
-      "exitCode": 0
-    },
-    {
-      "test": "checkpoint_replay_ui",
-      "checks": 42,
-      "exitCode": 0
-    }
-  ],
   "loaderChecks": {
     "fastFirstUi": 17,
     "integrity": 25,
@@ -279,61 +234,144 @@
       "consoleSequence": 602
     }
   },
-  "validationGaps": [
-    "Live Limit Breaker island handoff timing not measured",
-    "Physical Android/Delta not tested",
-    "Changes do not speed server spawning or network response"
-  ],
-  "bytes": 2875769,
-  "sha256": "de526cf5c30a4430d2bcaeca779c9b4090e1e4dc331078bf411b8be584611e2e",
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "revision": "limit-breaker-islands-176",
   "protectedFullBuild": true,
   "loaderRevision": "FAST174",
-  "sourceSHA256": "f670805e41c7ef110f8ed669f750e413d7f64ebeab8486594f20412fa231441e",
+  "sourceBranch": "test/automation-fixes-177",
+  "sourceCommit": "3fa52e33ce961620e132f43ea1ec5b2311b1658b",
+  "sourceSHA256": "67ef4ff912b7bcd7295a20949140f1d54ff9ea90427c12540a74430a54e58d5d",
+  "revision": "automation-fixes-177",
+  "bytes": 3020737,
+  "sha256": "8283a726c33eb88df4a57551af483664775a5769cbb8bdb1762d772e15badb54",
+  "checks": 796,
   "liveQA": {
-    "achievements175": {
-      "account": "Supera13160",
-      "nativeDefinitions": 51,
-      "nativeClearBefore": 42333,
-      "nativeClearAfter": 42348,
-      "nativeProgressSequence": 759,
-      "nativeFinalSequence": 1615,
-      "nativeUILayoutSequence": 1637,
-      "visibleLabels": 79,
-      "clippedLabels": 0,
-      "backPresent": true,
-      "quietTeleportContinuation": true,
-      "claimRewardObserved": false,
-      "previousGrindRestored": true,
-      "nativeDrivers": {
-        "mode": 41,
-        "event": 2,
-        "farm": 4,
-        "limit": 2,
-        "passive": 1,
-        "observe": 1
-      },
-      "castleAFK": {
-        "account": "GuihDadesz",
-        "beforeSequence": 1695,
-        "afterSequence": 1702,
-        "beforeNativeAFK": false,
-        "afterNativeAFK": true,
-        "masterOn": true,
-        "floorOnly": false,
-        "midRunProofSequence": 1914,
-        "adoptedMiddleFloor": true,
-        "midRunNativeAFK": true,
-        "midRunRoom": 486
-      }
+    "account": "Supera13160",
+    "licensedSourceStartup": true,
+    "nativeCatalogueRows": 51,
+    "offRowRetained": true,
+    "offRowSequence": 4961,
+    "nativeCombatModules": true,
+    "nativeClickCallSucceeded": true,
+    "combatSequence": 4974,
+    "callerContextRestored": true,
+    "preferencesRestored": true,
+    "achievementRun": {
+      "id": "ApexUltimate",
+      "seconds": 30,
+      "progressBefore": 59,
+      "progressAfter": 87,
+      "killsBefore": 56,
+      "killsAfter": 85,
+      "attacksBefore": 64,
+      "attacksAfter": 97,
+      "attackError": false,
+      "firstSequence": 5058,
+      "lastSequence": 5066
     },
-    "islands176": {
-      "nativePlannerReadOnlyProfileAverageMs": 0.00672000169288367,
-      "profileSequence": 2095,
-      "nativeIslandHandoffMeasured": false
+    "nativeCollection": {
+      "done": 129,
+      "total": 133,
+      "pending": 4,
+      "sequence": 5062
+    },
+    "nextAchievementRun": {
+      "id": "BossRushChaotic",
+      "phase": "running",
+      "attacks": 70,
+      "kills": 59,
+      "attackError": false,
+      "sequence": 5073,
+      "privateSourceSurvivedTeleport": true
     }
-  }
+  },
+  "validationGaps": [
+    "Physical Android/Delta not tested",
+    "Long unattended multi-mode Achievement operation not established",
+    "Real ordinary Auto Farm island handoff timing not measured",
+    "Native Click success does not prove server-side DPS increase"
+  ],
+  "regression": [
+    {
+      "test": "smart_achievements",
+      "checks": 59,
+      "exitCode": 0
+    },
+    {
+      "test": "collection",
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_ui",
+      "checks": 34,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_order",
+      "checks": 19,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_owned_ingredients",
+      "checks": 17,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_persistence",
+      "checks": 10,
+      "exitCode": 0
+    },
+    {
+      "test": "fast_click",
+      "checks": 96,
+      "exitCode": 0
+    },
+    {
+      "test": "native_combat_context",
+      "checks": 8,
+      "exitCode": 0
+    },
+    {
+      "test": "world_mob_route",
+      "checks": 16,
+      "exitCode": 0
+    },
+    {
+      "test": "smart_grind_runtime",
+      "checks": 54,
+      "exitCode": 0
+    },
+    {
+      "test": "checkpoint_replay_ui",
+      "checks": 42,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_spawn_combat",
+      "checks": 6,
+      "exitCode": 0
+    },
+    {
+      "test": "recurring_quests",
+      "checks": 222,
+      "exitCode": 0
+    },
+    {
+      "test": "recurring_quest_integration",
+      "checks": 60,
+      "exitCode": 0
+    },
+    {
+      "test": "quest_afk",
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "settings_share",
+      "checks": 89,
+      "exitCode": 0
+    }
+  ]
 }
