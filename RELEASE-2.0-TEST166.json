@@ -239,27 +239,38 @@
   "oldEntryRetiredCommit": "c69f698",
   "protectedFullBuild": false,
   "loaderRevision": "FAST174",
-  "sourceBranch": "test/checkpoint-targets-178",
-  "sourceCommit": "03d9ad87f8823590cd55cad725df90e7908ff78c",
-  "sourceSHA256": "595367003c4945ef012f791c1596d7903056e115c9c7c59ca2e037488277a144",
-  "revision": "checkpoint-targets-178",
-  "bytes": 3032835,
-  "sha256": "4966986486c42ee93443db1ce56cd1899ff4836427658d6e07836f8d66dde3cc",
-  "checks": 311,
+  "sourceBranch": "test/goals-queue-icon-179",
+  "sourceCommit": "a81a57d3a4dc29d43fd9735d87a0a53490c4b226",
+  "sourceSHA256": "fa91ff9a0400034c3a970a54ba834551f3633d91c06434d599ca64785f96913f",
+  "revision": "goals-queue-icon-179",
+  "bytes": 3058343,
+  "sha256": "f85f5e6e986448442658a0bbb4800f34cf2205b80591e04713546bf1eb70f89c",
+  "checks": 424,
   "liveQA": {
-    "account": "GuihDadesz",
-    "mode": "desert",
-    "stableVisible": true,
-    "sequence": 5201
+    "account": "Supera13160",
+    "currentAchievement": "Chaos Bringer",
+    "progress": "13/25",
+    "pending": [
+      "Deadly Ascent",
+      "Beginner Marathon",
+      "Hardened Warrior"
+    ],
+    "sequence": 5261
   },
   "validationGaps": [
     "Physical Android/Delta not tested",
-    "Other three modes covered by regression; live check performed in Desert"
+    "No new extended gameplay run required; change is read-only UI"
   ],
   "regression": [
     {
-      "test": "checkpoint_target_visibility",
+      "test": "goals_live_queue",
       "protected": false,
+      "checks": 25,
+      "exitCode": 0
+    },
+    {
+      "test": "goals_live_queue",
+      "protected": true,
       "checks": 27,
       "exitCode": 0
     },
@@ -288,6 +299,18 @@
       "exitCode": 0
     },
     {
+      "test": "smart_grind_runtime",
+      "protected": false,
+      "checks": 54,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_ui",
+      "protected": false,
+      "checks": 34,
+      "exitCode": 0
+    },
+    {
       "test": "settings_share",
       "protected": true,
       "checks": 89,
@@ -297,15 +320,29 @@
   "protectedComposition": {
     "preset": "Weak",
     "licensed": true,
-    "fullBase": {
-      "sourceCommit": "3fa52e33ce961620e132f43ea1ec5b2311b1658b",
-      "bundleCommit": "8371fe24dbc2ef26eb3bc2ec3af2a362b09af9fe",
-      "sha256": "8283a726c33eb88df4a57551af483664775a5769cbb8bdb1762d772e15badb54"
+    "protectedBase": {
+      "sourceCommit": "03d9ad87f8823590cd55cad725df90e7908ff78c",
+      "bundleCommit": "05722a8bb165a82475f5523916f733f2e68472ed",
+      "sha256": "4966986486c42ee93443db1ce56cd1899ff4836427658d6e07836f8d66dde3cc",
+      "composition": {
+        "preset": "Weak",
+        "licensed": true,
+        "fullBase": {
+          "sourceCommit": "3fa52e33ce961620e132f43ea1ec5b2311b1658b",
+          "bundleCommit": "8371fe24dbc2ef26eb3bc2ec3af2a362b09af9fe",
+          "sha256": "8283a726c33eb88df4a57551af483664775a5769cbb8bdb1762d772e15badb54"
+        },
+        "adapterLicensed": true,
+        "sources": [
+          "src/ui/checkpoint-target-visibility-178.lua"
+        ],
+        "reproduce": "tools/compose-checkpoint-targets-178.py"
+      }
     },
     "adapterLicensed": true,
     "sources": [
-      "src/ui/checkpoint-target-visibility-178.lua"
+      "src/ui/goals-live-queue-179.lua"
     ],
-    "reproduce": "tools/compose-checkpoint-targets-178.py"
+    "reproduce": "tools/compose-goals-queue-179.py"
   }
 }
