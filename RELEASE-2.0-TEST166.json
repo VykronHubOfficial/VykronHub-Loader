@@ -237,141 +237,75 @@
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "protectedFullBuild": true,
+  "protectedFullBuild": false,
   "loaderRevision": "FAST174",
-  "sourceBranch": "test/automation-fixes-177",
-  "sourceCommit": "3fa52e33ce961620e132f43ea1ec5b2311b1658b",
-  "sourceSHA256": "67ef4ff912b7bcd7295a20949140f1d54ff9ea90427c12540a74430a54e58d5d",
-  "revision": "automation-fixes-177",
-  "bytes": 3020737,
-  "sha256": "8283a726c33eb88df4a57551af483664775a5769cbb8bdb1762d772e15badb54",
-  "checks": 796,
+  "sourceBranch": "test/checkpoint-targets-178",
+  "sourceCommit": "03d9ad87f8823590cd55cad725df90e7908ff78c",
+  "sourceSHA256": "595367003c4945ef012f791c1596d7903056e115c9c7c59ca2e037488277a144",
+  "revision": "checkpoint-targets-178",
+  "bytes": 3032835,
+  "sha256": "4966986486c42ee93443db1ce56cd1899ff4836427658d6e07836f8d66dde3cc",
+  "checks": 311,
   "liveQA": {
-    "account": "Supera13160",
-    "licensedSourceStartup": true,
-    "nativeCatalogueRows": 51,
-    "offRowRetained": true,
-    "offRowSequence": 4961,
-    "nativeCombatModules": true,
-    "nativeClickCallSucceeded": true,
-    "combatSequence": 4974,
-    "callerContextRestored": true,
-    "preferencesRestored": true,
-    "achievementRun": {
-      "id": "ApexUltimate",
-      "seconds": 30,
-      "progressBefore": 59,
-      "progressAfter": 87,
-      "killsBefore": 56,
-      "killsAfter": 85,
-      "attacksBefore": 64,
-      "attacksAfter": 97,
-      "attackError": false,
-      "firstSequence": 5058,
-      "lastSequence": 5066
-    },
-    "nativeCollection": {
-      "done": 129,
-      "total": 133,
-      "pending": 4,
-      "sequence": 5062
-    },
-    "nextAchievementRun": {
-      "id": "BossRushChaotic",
-      "phase": "running",
-      "attacks": 70,
-      "kills": 59,
-      "attackError": false,
-      "sequence": 5073,
-      "privateSourceSurvivedTeleport": true
-    }
+    "account": "GuihDadesz",
+    "mode": "desert",
+    "stableVisible": true,
+    "sequence": 5201
   },
   "validationGaps": [
     "Physical Android/Delta not tested",
-    "Long unattended multi-mode Achievement operation not established",
-    "Real ordinary Auto Farm island handoff timing not measured",
-    "Native Click success does not prove server-side DPS increase"
+    "Other three modes covered by regression; live check performed in Desert"
   ],
   "regression": [
     {
-      "test": "smart_achievements",
-      "checks": 59,
+      "test": "checkpoint_target_visibility",
+      "protected": false,
+      "checks": 27,
       "exitCode": 0
     },
     {
-      "test": "collection",
-      "checks": 32,
-      "exitCode": 0
-    },
-    {
-      "test": "collection_ui",
-      "checks": 34,
-      "exitCode": 0
-    },
-    {
-      "test": "collection_order",
-      "checks": 19,
-      "exitCode": 0
-    },
-    {
-      "test": "collection_owned_ingredients",
-      "checks": 17,
-      "exitCode": 0
-    },
-    {
-      "test": "collection_persistence",
-      "checks": 10,
-      "exitCode": 0
-    },
-    {
-      "test": "fast_click",
-      "checks": 96,
-      "exitCode": 0
-    },
-    {
-      "test": "native_combat_context",
-      "checks": 8,
-      "exitCode": 0
-    },
-    {
-      "test": "world_mob_route",
-      "checks": 16,
-      "exitCode": 0
-    },
-    {
-      "test": "smart_grind_runtime",
-      "checks": 54,
+      "test": "checkpoint_target_visibility",
+      "protected": true,
+      "checks": 27,
       "exitCode": 0
     },
     {
       "test": "checkpoint_replay_ui",
-      "checks": 42,
+      "protected": false,
+      "checks": 52,
       "exitCode": 0
     },
     {
-      "test": "castle_spawn_combat",
-      "checks": 6,
+      "test": "goals_catalog",
+      "protected": false,
+      "checks": 57,
       "exitCode": 0
     },
     {
-      "test": "recurring_quests",
-      "checks": 222,
-      "exitCode": 0
-    },
-    {
-      "test": "recurring_quest_integration",
-      "checks": 60,
-      "exitCode": 0
-    },
-    {
-      "test": "quest_afk",
-      "checks": 32,
+      "test": "smart_achievements",
+      "protected": false,
+      "checks": 59,
       "exitCode": 0
     },
     {
       "test": "settings_share",
+      "protected": true,
       "checks": 89,
       "exitCode": 0
     }
-  ]
+  ],
+  "protectedComposition": {
+    "preset": "Weak",
+    "licensed": true,
+    "fullBase": {
+      "sourceCommit": "3fa52e33ce961620e132f43ea1ec5b2311b1658b",
+      "bundleCommit": "8371fe24dbc2ef26eb3bc2ec3af2a362b09af9fe",
+      "sha256": "8283a726c33eb88df4a57551af483664775a5769cbb8bdb1762d772e15badb54"
+    },
+    "adapterLicensed": true,
+    "sources": [
+      "src/ui/checkpoint-target-visibility-178.lua"
+    ],
+    "reproduce": "tools/compose-checkpoint-targets-178.py"
+  }
 }
