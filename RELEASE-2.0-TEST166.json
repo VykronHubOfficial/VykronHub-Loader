@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/bank-191",
-  "sourceCommit": "94a3baecf421a6342b93ca6c20e8ee157c869a77",
-  "sourceBase": "484ec877136ac1a544b167de57c16ca55470b015",
-  "sourceSHA256": "721edf24c3e57fdc69de5df131323e3057c35680d720876fc13560ea9a7c80b9",
-  "revision": "bank-priority-off-193",
+  "sourceCommit": "577a208844031204ea13dd756a16e93efa35f8a7",
+  "sourceBase": "94a3baecf421a6342b93ca6c20e8ee157c869a77",
+  "sourceSHA256": "f79075b0c128680eccd036bd0ec7ffbcc21a57e655182bc5aab9189f4e58519a",
+  "revision": "free-movement-native-advance-194",
   "preset": "Weak",
   "licensed": true,
-  "protectedFullBuild": false,
-  "protectedComposition": true,
-  "bytes": 3342018,
-  "sha256": "2097791c5cca660ad1fd566b49dc9379e6ce10f3d05d3a399570751b7f2a06c5",
-  "checks": 1819,
+  "protectedFullBuild": true,
+  "protectedComposition": false,
+  "bytes": 3059066,
+  "sha256": "3864cb8977bdeeaf1dfc973b37b870990180866584caa762ddbdfb98fbc14d6c",
+  "checks": 2207,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -117,6 +117,72 @@
       "exitCode": 0
     },
     {
+      "test": "bank",
+      "protected": false,
+      "checks": 44,
+      "exitCode": 0
+    },
+    {
+      "test": "bank_ui",
+      "protected": false,
+      "checks": 16,
+      "exitCode": 0
+    },
+    {
+      "test": "target_priority_off",
+      "protected": false,
+      "checks": 13,
+      "exitCode": 0
+    },
+    {
+      "test": "checkpoint_target_visibility",
+      "protected": false,
+      "checks": 39,
+      "exitCode": 0
+    },
+    {
+      "test": "checkpoint_replay_ui",
+      "protected": false,
+      "checks": 52,
+      "exitCode": 0
+    },
+    {
+      "test": "free_movement",
+      "protected": false,
+      "checks": 9,
+      "exitCode": 0
+    },
+    {
+      "test": "native_mode_afk",
+      "protected": false,
+      "checks": 202,
+      "exitCode": 0
+    },
+    {
+      "test": "dodge_engine",
+      "protected": false,
+      "checks": 104,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_spawn_combat",
+      "protected": false,
+      "checks": 6,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_floor_repeat",
+      "protected": false,
+      "checks": 35,
+      "exitCode": 0
+    },
+    {
+      "test": "quest_afk",
+      "protected": false,
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
       "test": "duplicate_cleanup_ui",
       "protected": true,
       "checks": 17,
@@ -141,45 +207,15 @@
       "exitCode": 0
     },
     {
-      "test": "bank",
-      "protected": false,
-      "checks": 44,
-      "exitCode": 0
-    },
-    {
-      "test": "bank_ui",
-      "protected": false,
-      "checks": 16,
-      "exitCode": 0
-    },
-    {
       "test": "bank_ui",
       "protected": true,
       "checks": 16,
       "exitCode": 0
     },
     {
-      "test": "target_priority_off",
-      "protected": false,
-      "checks": 13,
-      "exitCode": 0
-    },
-    {
-      "test": "checkpoint_target_visibility",
-      "protected": false,
-      "checks": 39,
-      "exitCode": 0
-    },
-    {
       "test": "checkpoint_target_visibility",
       "protected": true,
       "checks": 39,
-      "exitCode": 0
-    },
-    {
-      "test": "checkpoint_replay_ui",
-      "protected": false,
-      "checks": 52,
       "exitCode": 0
     }
   ],
@@ -190,20 +226,20 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "49b37546fd955c48434cc114b714b36967439e36",
+  "previousTestEntry": "43ef8c66d619a68f04e2800942af94a9d0eaa64d",
   "liveQA": {
     "validatedLive": false,
-    "scope": "Ace native empty Bank read confirmed; no live transfers. Supera modules read only, mode and equipment unchanged."
+    "scope": "Offline regression only for194; no player session manipulated."
   },
   "validationGaps": [
-    "No real Deposit or Withdraw executed",
+    "No full live floor/wave transition observed",
     "No physical mobile test",
-    "Three identical swords not implemented; server acceptance unconfirmed"
+    "Bank transfers still not tested with real items"
   ],
   "changes": [
-    "Manual Bank tab for native Pets, Weapons, Relics and Acessorys with preview and confirmation",
-    "UID journal and craft/sale reservations, inventory plus Bank confirmation, no transfer replay",
-    "Persistent Off option disables only target preference while preserving movement and combat",
-    "All test190 systems retained"
+    "Off yields NPC pursuit, search teleports, farm combat and Auto Dodge movement inside modes",
+    "Native castle AFK and desert wave flow remain independent; Auto Dungeon stays enabled",
+    "World farm outside modes and other priority choices retain original behavior",
+    "Bank193 and prior test features retained"
   ]
 }
