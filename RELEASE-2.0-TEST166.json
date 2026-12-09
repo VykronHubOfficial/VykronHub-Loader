@@ -23,34 +23,40 @@
     "bootstrap174": 19
   },
   "changes": [
-    "Show active collection crafting materials and replacement ingredients as current objectives",
-    "Update collapsed header with the actual dependency; preserve upcoming item queue and saved priorities"
+    "Select available higher key alternatives only when the drop source explicitly allows them",
+    "Retain committed difficulty during an active run; preserve native eligibility and saved priorities"
   ],
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
   "protectedFullBuild": false,
   "loaderRevision": "FAST174",
-  "sourceBranch": "fix/collection-material-current-182",
-  "sourceCommit": "8ed8193a0cbbe114b1fec3bbbda04a3a96f5e114",
-  "sourceSHA256": "7cc4cf539c0ff117821479a495fa024f3d7c0dc1083dcb9262e299e0681523ea",
-  "revision": "collection-material-current-182",
-  "bytes": 3028080,
-  "sha256": "96891ebe565bafd5beac92bba71044d93b74795171c0c1530942e0063917deac",
-  "checks": 298,
+  "sourceBranch": "fix/collection-eligible-key-183",
+  "sourceCommit": "5e21be3a02688bb91462687e32aac995df5bee4e",
+  "sourceSHA256": "e09e0b37480d811fa12892ccf58c8dfd833ab9f84a61d298d515adf345f5d621",
+  "revision": "collection-eligible-key-183",
+  "bytes": 3044797,
+  "sha256": "0b09c047dcb090e30fd7b1bfc6f587969b759953f8c94623d743da5e135355b4",
+  "checks": 264,
   "liveQA": {
     "validatedLive": false,
-    "scope": "own Hub UI labels only; live check pending"
+    "scope": "read-only native key eligibility verified; no live controller modified"
   },
   "validationGaps": [
     "Physical mobile visual review not performed",
-    "No planner or priority changes in this fix"
+    "No saved order or manual configuration changes in this fix"
   ],
   "regression": [
     {
-      "test": "collection_material_current",
+      "test": "collection_eligible_keys",
       "protected": false,
-      "checks": 21,
+      "checks": 26,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_eligible_keys",
+      "protected": true,
+      "checks": 28,
       "exitCode": 0
     },
     {
@@ -60,15 +66,21 @@
       "exitCode": 0
     },
     {
-      "test": "goals_live_queue",
-      "protected": true,
-      "checks": 27,
+      "test": "collection_ui",
+      "protected": false,
+      "checks": 34,
       "exitCode": 0
     },
     {
-      "test": "goals_presentation",
+      "test": "auto_best",
       "protected": false,
-      "checks": 104,
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "collection",
+      "protected": false,
+      "checks": 32,
       "exitCode": 0
     },
     {
@@ -76,23 +88,17 @@
       "protected": true,
       "checks": 89,
       "exitCode": 0
-    },
-    {
-      "test": "collection_ui",
-      "protected": false,
-      "checks": 34,
-      "exitCode": 0
     }
   ],
   "protectedComposition": {
     "preset": "Weak",
     "licensed": true,
-    "baseCommit": "b6e56323ca7225b0cef28d30351d8023b5a8f5dc",
-    "baseSHA256": "d824579e2354b643bfa92866d2510c6c59aa9479a9652b6cf5a2573fccc789a2",
+    "baseCommit": "c00c37692d508c75abb6b1301be3b978d1ba0394",
+    "baseSHA256": "96891ebe565bafd5beac92bba71044d93b74795171c0c1530942e0063917deac",
     "adapterLicensed": true,
     "sources": [
-      "src/ui/collection-material-current.lua"
+      "src/collection/eligible-keys.lua"
     ],
-    "reproduce": "tools/compose-collection-ui-182.py"
+    "reproduce": "tools/compose-collection-keys-183.py"
   }
 }
