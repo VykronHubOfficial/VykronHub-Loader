@@ -23,60 +23,52 @@
     "bootstrap174": 19
   },
   "changes": [
-    "Expandable Goals list with independent existing toggles",
-    "Current objective, optional native art, numeric progress and three numbered queue rows",
-    "Contextual PT/EN/ES achievement names, requirements, rewards and messages",
-    "Achievement search accepts original or translated names"
+    "Show active collection crafting materials and replacement ingredients as current objectives",
+    "Update collapsed header with the actual dependency; preserve upcoming item queue and saved priorities"
   ],
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "protectedFullBuild": true,
+  "protectedFullBuild": false,
   "loaderRevision": "FAST174",
-  "sourceBranch": "test/goals-presentation-181",
-  "sourceCommit": "1b6543392d706384c2741598a3c5c7c83f55ea51",
-  "sourceSHA256": "a7ffc302d8c2d5d4146ded774da51bebabe84f1d994c05113efc00a78c11e38b",
-  "revision": "goals-layout-181",
-  "bytes": 3017497,
-  "sha256": "d824579e2354b643bfa92866d2510c6c59aa9479a9652b6cf5a2573fccc789a2",
-  "checks": 378,
+  "sourceBranch": "fix/collection-material-current-182",
+  "sourceCommit": "8ed8193a0cbbe114b1fec3bbbda04a3a96f5e114",
+  "sourceSHA256": "7cc4cf539c0ff117821479a495fa024f3d7c0dc1083dcb9262e299e0681523ea",
+  "revision": "collection-material-current-182",
+  "bytes": 3028080,
+  "sha256": "96891ebe565bafd5beac92bba71044d93b74795171c0c1530942e0063917deac",
+  "checks": 298,
   "liveQA": {
     "validatedLive": false,
-    "scope": "offline UI and protected regression checks only"
+    "scope": "own Hub UI labels only; live check pending"
   },
   "validationGaps": [
-    "No live client launch or physical mobile visual validation for revision181",
-    "No changes to native Ticket replay or Boss Rush speed automation"
+    "Physical mobile visual review not performed",
+    "No planner or priority changes in this fix"
   ],
   "regression": [
+    {
+      "test": "collection_material_current",
+      "protected": false,
+      "checks": 21,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_material_current",
+      "protected": true,
+      "checks": 23,
+      "exitCode": 0
+    },
+    {
+      "test": "goals_live_queue",
+      "protected": true,
+      "checks": 27,
+      "exitCode": 0
+    },
     {
       "test": "goals_presentation",
       "protected": false,
       "checks": 104,
-      "exitCode": 0
-    },
-    {
-      "test": "goals_live_queue",
-      "protected": false,
-      "checks": 25,
-      "exitCode": 0
-    },
-    {
-      "test": "goals_live_queue",
-      "protected": true,
-      "checks": 27,
-      "exitCode": 0
-    },
-    {
-      "test": "achievement_identity",
-      "protected": true,
-      "checks": 20,
-      "exitCode": 0
-    },
-    {
-      "test": "checkpoint_target_visibility",
-      "protected": true,
-      "checks": 27,
       "exitCode": 0
     },
     {
@@ -90,12 +82,17 @@
       "protected": false,
       "checks": 34,
       "exitCode": 0
-    },
-    {
-      "test": "checkpoint_replay_ui",
-      "protected": false,
-      "checks": 52,
-      "exitCode": 0
     }
-  ]
+  ],
+  "protectedComposition": {
+    "preset": "Weak",
+    "licensed": true,
+    "baseCommit": "b6e56323ca7225b0cef28d30351d8023b5a8f5dc",
+    "baseSHA256": "d824579e2354b643bfa92866d2510c6c59aa9479a9652b6cf5a2573fccc789a2",
+    "adapterLicensed": true,
+    "sources": [
+      "src/ui/collection-material-current.lua"
+    ],
+    "reproduce": "tools/compose-collection-ui-182.py"
+  }
 }
