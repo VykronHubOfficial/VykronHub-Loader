@@ -1,56 +1,76 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "loaderSourceBranch": "test/loader-fast-174",
-  "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
+  "sourceBranch": "fix/collection-pumpkin-prerequisite-185",
+  "sourceCommit": "66ba6c9bcc8d2fd73c144f2fd22e507870127d26",
+  "sourceBase": "5e21be3a02688bb91462687e32aac995df5bee4e",
+  "sourceSHA256": "30aefe4af7d0d69aa64e201302ba8211c63ad6c1bab71cac9ad145bad143b934",
+  "revision": "collection-pumpkin-prerequisite-185",
   "preset": "Weak",
   "licensed": true,
-  "activeChanged": false,
-  "publicBranch": "test-arise-166",
-  "entryFile": "loader-arise-166.lua",
-  "previousSharedLinkUnchanged": true,
-  "loaderChecks": {
-    "fastFirstUi": 17,
-    "integrity": 25,
-    "quietIntegrity": 25,
-    "authScope": 8,
-    "bootstrapEarlyPlayerLicense": 19,
-    "fastFirst174": 10,
-    "testScope174": 8,
-    "visibleIntegrity174": 25,
-    "quietIntegrity174": 25,
-    "downloadPolicy174": 17,
-    "bootstrap174": 19
-  },
-  "changes": [
-    "Select available higher key alternatives only when the drop source explicitly allows them",
-    "Retain committed difficulty during an active run; preserve native eligibility and saved priorities"
-  ],
-  "protectedCompile": true,
-  "protectedSharingChecks": 89,
-  "oldEntryRetiredCommit": "c69f698",
-  "protectedFullBuild": false,
-  "loaderRevision": "FAST174",
-  "sourceBranch": "fix/collection-eligible-key-183",
-  "sourceCommit": "5e21be3a02688bb91462687e32aac995df5bee4e",
-  "sourceSHA256": "e09e0b37480d811fa12892ccf58c8dfd833ab9f84a61d298d515adf345f5d621",
-  "revision": "collection-eligible-key-183",
-  "bytes": 3044797,
-  "sha256": "0b09c047dcb090e30fd7b1bfc6f587969b759953f8c94623d743da5e135355b4",
-  "checks": 264,
-  "liveQA": {
-    "validatedLive": false,
-    "scope": "read-only native key eligibility verified; no live controller modified"
-  },
-  "validationGaps": [
-    "Physical mobile visual review not performed",
-    "No saved order or manual configuration changes in this fix"
-  ],
+  "protectedFullBuild": true,
+  "bytes": 3081060,
+  "sha256": "3774b6971f24b37878a081ad2779d338f08d3ed21bad97b8990ecd466c5e8ca5",
+  "checks": 682,
   "regression": [
+    {
+      "test": "collection_pumpkin",
+      "protected": false,
+      "checks": 34,
+      "exitCode": 0
+    },
+    {
+      "test": "collection",
+      "protected": false,
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_order",
+      "protected": false,
+      "checks": 19,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_persistence",
+      "protected": false,
+      "checks": 10,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_owned_ingredients",
+      "protected": false,
+      "checks": 17,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_ui",
+      "protected": false,
+      "checks": 34,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_material_current",
+      "protected": false,
+      "checks": 21,
+      "exitCode": 0
+    },
     {
       "test": "collection_eligible_keys",
       "protected": false,
       "checks": 26,
+      "exitCode": 0
+    },
+    {
+      "test": "goals_presentation",
+      "protected": false,
+      "checks": 127,
+      "exitCode": 0
+    },
+    {
+      "test": "recurring_quests",
+      "protected": false,
+      "checks": 222,
       "exitCode": 0
     },
     {
@@ -66,39 +86,33 @@
       "exitCode": 0
     },
     {
-      "test": "collection_ui",
-      "protected": false,
-      "checks": 34,
-      "exitCode": 0
-    },
-    {
-      "test": "auto_best",
-      "protected": false,
-      "checks": 32,
-      "exitCode": 0
-    },
-    {
-      "test": "collection",
-      "protected": false,
-      "checks": 32,
-      "exitCode": 0
-    },
-    {
       "test": "settings_share",
       "protected": true,
       "checks": 89,
       "exitCode": 0
     }
   ],
-  "protectedComposition": {
-    "preset": "Weak",
-    "licensed": true,
-    "baseCommit": "c00c37692d508c75abb6b1301be3b978d1ba0394",
-    "baseSHA256": "96891ebe565bafd5beac92bba71044d93b74795171c0c1530942e0063917deac",
-    "adapterLicensed": true,
-    "sources": [
-      "src/collection/eligible-keys.lua"
-    ],
-    "reproduce": "tools/compose-collection-keys-183.py"
-  }
+  "sourceCompile": true,
+  "protectedCompile": true,
+  "activeChanged": false,
+  "keyServerChanged": false,
+  "loaderRevision": "FAST174",
+  "loaderSourceBranch": "test/loader-fast-174",
+  "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
+  "previousTestEntry": "7f38495d8c3bd731367f5907fcb1d1d8b39782d1",
+  "liveQA": {
+    "validatedLive": false,
+    "scope": "offline native planner, movement gate, existing collector handoff, completion and preservation fixtures"
+  },
+  "validationGaps": [
+    "No live pumpkin collection and Zombie Goto drop confirmed",
+    "No physical mobile test",
+    "Current native pumpkin quota not assumed"
+  ],
+  "changes": [
+    "Auto Collection starts existing pumpkin collection prerequisite during Halloween Night",
+    "Only a live Pumpkin King or current-world native notice receives urgent priority",
+    "Restore leased settings and clear owned movement after completion or OFF",
+    "Show pending prerequisite reasons and current preparation status"
+  ]
 }
