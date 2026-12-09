@@ -1,18 +1,18 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/duplicate-cleanup-186",
-  "sourceCommit": "484ec877136ac1a544b167de57c16ca55470b015",
-  "sourceBase": "66ba6c9bcc8d2fd73c144f2fd22e507870127d26",
-  "sourceSHA256": "c016b11c6512868927d4be644baf4cc8b2993bcea125a741e38d22baf104c311",
-  "revision": "duplicates-collection-grind-190",
+  "sourceBranch": "test/bank-191",
+  "sourceCommit": "94a3baecf421a6342b93ca6c20e8ee157c869a77",
+  "sourceBase": "484ec877136ac1a544b167de57c16ca55470b015",
+  "sourceSHA256": "721edf24c3e57fdc69de5df131323e3057c35680d720876fc13560ea9a7c80b9",
+  "revision": "bank-priority-off-193",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3180273,
-  "sha256": "a4c36b86368770f6cb8a50c8de4ccd58f7b54ca5b6f7dc3babbf1cd3ba541019",
-  "checks": 1600,
+  "bytes": 3342018,
+  "sha256": "2097791c5cca660ad1fd566b49dc9379e6ce10f3d05d3a399570751b7f2a06c5",
+  "checks": 1819,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -139,6 +139,48 @@
       "protected": true,
       "checks": 89,
       "exitCode": 0
+    },
+    {
+      "test": "bank",
+      "protected": false,
+      "checks": 44,
+      "exitCode": 0
+    },
+    {
+      "test": "bank_ui",
+      "protected": false,
+      "checks": 16,
+      "exitCode": 0
+    },
+    {
+      "test": "bank_ui",
+      "protected": true,
+      "checks": 16,
+      "exitCode": 0
+    },
+    {
+      "test": "target_priority_off",
+      "protected": false,
+      "checks": 13,
+      "exitCode": 0
+    },
+    {
+      "test": "checkpoint_target_visibility",
+      "protected": false,
+      "checks": 39,
+      "exitCode": 0
+    },
+    {
+      "test": "checkpoint_target_visibility",
+      "protected": true,
+      "checks": 39,
+      "exitCode": 0
+    },
+    {
+      "test": "checkpoint_replay_ui",
+      "protected": false,
+      "checks": 52,
+      "exitCode": 0
     }
   ],
   "sourceCompile": true,
@@ -148,22 +190,20 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "d4506087e93d24912df0509271904bc75007fc78",
+  "previousTestEntry": "49b37546fd955c48434cc114b714b36967439e36",
   "liveQA": {
     "validatedLive": false,
-    "scope": "Supera Index and checkpoint session corrections observed; duplicate cleanup tested offline only"
+    "scope": "Ace native empty Bank read confirmed; no live transfers. Supera modules read only, mode and equipment unchanged."
   },
   "validationGaps": [
-    "No real accessory/relic sale executed",
-    "No full live pumpkin-to-drop cycle confirmed",
+    "No real Deposit or Withdraw executed",
     "No physical mobile test",
-    "Native checkpoint eligibility preserved; drop floor never skipped"
+    "Three identical swords not implemented; server acceptance unconfirmed"
   ],
   "changes": [
-    "Duplicate cleanup for accessories/relics with preview, keep limit and protected copies",
-    "Inventory-confirmed one-batch journal; persistence, timeout pause and fresh revalidation",
-    "Fix actual Heartbeat movement gate during Collection delegation to Pumpkins/King",
-    "Smart Grind recognizes permanent native Index completion",
-    "Use eligible higher checkpoints instead of continuing an unnecessarily lower run"
+    "Manual Bank tab for native Pets, Weapons, Relics and Acessorys with preview and confirmation",
+    "UID journal and craft/sale reservations, inventory plus Bank confirmation, no transfer replay",
+    "Persistent Off option disables only target preference while preserving movement and combat",
+    "All test190 systems retained"
   ]
 }
