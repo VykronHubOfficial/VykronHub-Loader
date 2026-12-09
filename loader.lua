@@ -879,7 +879,7 @@ local function runtimeDownload(body,canContinue)
         end
         return code,reply,source,started
     end
-    if modes[key]=="parts"then return parts(true)end
+    -- Always try the fast direct transfer first, even after prior compatibility recovery.
     loaderView("download","Baixando a hub...")
     local code,reply,source,started=identifyPost("/v1/script",body,canContinue,{total=8,perClient=8,primaryOnly=true})
     local valid=code==200 and type(source)=="string"and source:find("-- STUDYHUB-LICENSED-1",1,true)
