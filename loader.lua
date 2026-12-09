@@ -892,7 +892,8 @@ end
 -- END RUNTIME DOWNLOAD POLICY 141
 
 local function post(route, body, canContinue)
-    if route=="/v1/script"and game.GameId==7074860883 then return runtimeDownload(body,canContinue)end
+    -- Session selects the hub server-side; recover downloads for every licensed game.
+    if route=="/v1/script"then return runtimeDownload(body,canContinue)end
     if route=="/v1/jogo"or route=="/v1/script"then return identifyPost(route,body,canContinue)end
     local elapsed=0
     local startedAt = os.clock()
