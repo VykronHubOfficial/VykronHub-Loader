@@ -1,22 +1,65 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "fix/collection-pumpkin-prerequisite-185",
-  "sourceCommit": "66ba6c9bcc8d2fd73c144f2fd22e507870127d26",
-  "sourceBase": "5e21be3a02688bb91462687e32aac995df5bee4e",
-  "sourceSHA256": "30aefe4af7d0d69aa64e201302ba8211c63ad6c1bab71cac9ad145bad143b934",
-  "revision": "collection-pumpkin-prerequisite-185",
+  "sourceBranch": "test/duplicate-cleanup-186",
+  "sourceCommit": "484ec877136ac1a544b167de57c16ca55470b015",
+  "sourceBase": "66ba6c9bcc8d2fd73c144f2fd22e507870127d26",
+  "sourceSHA256": "c016b11c6512868927d4be644baf4cc8b2993bcea125a741e38d22baf104c311",
+  "revision": "duplicates-collection-grind-190",
   "preset": "Weak",
   "licensed": true,
-  "protectedFullBuild": true,
-  "bytes": 3081060,
-  "sha256": "3774b6971f24b37878a081ad2779d338f08d3ed21bad97b8990ecd466c5e8ca5",
-  "checks": 682,
+  "protectedFullBuild": false,
+  "protectedComposition": true,
+  "bytes": 3180273,
+  "sha256": "a4c36b86368770f6cb8a50c8de4ccd58f7b54ca5b6f7dc3babbf1cd3ba541019",
+  "checks": 1600,
   "regression": [
+    {
+      "test": "duplicate_cleanup",
+      "protected": false,
+      "checks": 731,
+      "exitCode": 0
+    },
+    {
+      "test": "duplicate_cleanup_ui",
+      "protected": false,
+      "checks": 17,
+      "exitCode": 0
+    },
+    {
+      "test": "grind_index_completion",
+      "protected": false,
+      "checks": 19,
+      "exitCode": 0
+    },
+    {
+      "test": "grind_checkpoint_handoff",
+      "protected": false,
+      "checks": 13,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_pumpkin_movement",
+      "protected": false,
+      "checks": 10,
+      "exitCode": 0
+    },
     {
       "test": "collection_pumpkin",
       "protected": false,
       "checks": 34,
+      "exitCode": 0
+    },
+    {
+      "test": "goals_catalog",
+      "protected": false,
+      "checks": 57,
+      "exitCode": 0
+    },
+    {
+      "test": "smart_grind_runtime",
+      "protected": false,
+      "checks": 54,
       "exitCode": 0
     },
     {
@@ -74,6 +117,12 @@
       "exitCode": 0
     },
     {
+      "test": "duplicate_cleanup_ui",
+      "protected": true,
+      "checks": 17,
+      "exitCode": 0
+    },
+    {
       "test": "collection_eligible_keys",
       "protected": true,
       "checks": 28,
@@ -99,20 +148,22 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "7f38495d8c3bd731367f5907fcb1d1d8b39782d1",
+  "previousTestEntry": "d4506087e93d24912df0509271904bc75007fc78",
   "liveQA": {
     "validatedLive": false,
-    "scope": "offline native planner, movement gate, existing collector handoff, completion and preservation fixtures"
+    "scope": "Supera Index and checkpoint session corrections observed; duplicate cleanup tested offline only"
   },
   "validationGaps": [
-    "No live pumpkin collection and Zombie Goto drop confirmed",
+    "No real accessory/relic sale executed",
+    "No full live pumpkin-to-drop cycle confirmed",
     "No physical mobile test",
-    "Current native pumpkin quota not assumed"
+    "Native checkpoint eligibility preserved; drop floor never skipped"
   ],
   "changes": [
-    "Auto Collection starts existing pumpkin collection prerequisite during Halloween Night",
-    "Only a live Pumpkin King or current-world native notice receives urgent priority",
-    "Restore leased settings and clear owned movement after completion or OFF",
-    "Show pending prerequisite reasons and current preparation status"
+    "Duplicate cleanup for accessories/relics with preview, keep limit and protected copies",
+    "Inventory-confirmed one-batch journal; persistence, timeout pause and fresh revalidation",
+    "Fix actual Heartbeat movement gate during Collection delegation to Pumpkins/King",
+    "Smart Grind recognizes permanent native Index completion",
+    "Use eligible higher checkpoints instead of continuing an unnecessarily lower run"
   ]
 }
