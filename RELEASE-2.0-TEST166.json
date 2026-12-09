@@ -23,273 +23,54 @@
     "bootstrap174": 19
   },
   "changes": [
-    "Smart Grind respects the first currently missing goal in saved route order across native modes",
-    "Actual inventory/equipped/locked/banked copies count as owned; historical Index alone no longer skips missing copies",
-    "Confirmed obtained goals are removed from the saved queue atomically; failed storage or unknown inventory retains the pending goal",
-    "Native Infinite Castle/Labyrinth flags take precedence over shared InInfinite instead of being mistaken for Desert",
-    "Passing a target without its drop latches departure until return; a reset wave during exit cannot resume the old run",
-    "Reentry rebuilds the unlocked checkpoint strictly before the drop target",
-    "Clear route redraws immediately; visible route rows/count refresh after background changes; ordinary Auto Replay and checkpoint-repeat remain independent",
-    "Move Goals to the bottom navigation dock and Craft to the upper dock; preserve original sizing, styling, tab handlers and collapsed-bar access",
-    "Show Spectral Forge only in Forge, removing its Recipes duplicate",
-    "Use separate image assets for Anti-AFK, Mask Name, Free Camera and Hide loading screens",
-    "Use a native circular refresh image on the checkpoint Repeat button instead of an unsupported font glyph; retain green/red states",
-    "Loader FAST174 always tries validated native integrity first, then other native providers, and portable integrity only after failure; no sticky slow mode"
+    "Expandable Goals list with independent existing toggles",
+    "Current objective, optional native art, numeric progress and three numbered queue rows",
+    "Contextual PT/EN/ES achievement names, requirements, rewards and messages",
+    "Achievement search accepts original or translated names"
   ],
-  "liveValidation": {
-    "account": "GuihDadesz",
-    "directStartSeconds": 5,
-    "onlyNewBuildLogged": true,
-    "licenseValid": true,
-    "loaderHidden": true,
-    "resumedJob": "ced87a5d-8492-46b9-b514-bc40aefa9ec4",
-    "routeTarget": "desert:Acessorys:SunforgedPharaohArmor",
-    "wavesObserved": [
-      2551,
-      2552
-    ],
-    "routePhase": "farming",
-    "earlyLocalPlayerFixedBeforePublication": true,
-    "exactCheckpoint": {
-      "selected": 700,
-      "roomSequence": [
-        701,
-        0,
-        700,
-        701,
-        0,
-        700
-      ],
-      "nativeAfkCastle": false,
-      "repeatCountAtFirstReset": 1
-    },
-    "routeStop": {
-      "started": true,
-      "enabledAfter": false,
-      "autoQuestBefore": false,
-      "autoQuestAfter": false,
-      "priorityAfter": false,
-      "checkpointSuppressed": true
-    },
-    "revision169": {
-      "protectedHeavenlyPortalAndRepeat": true,
-      "noManualMovement": true,
-      "repeatCounts": [
-        29,
-        30,
-        31
-      ],
-      "roomSequence": [
-        0,
-        700,
-        701,
-        0,
-        1,
-        700,
-        701,
-        0
-      ],
-      "repeatSelectorRemoved": true,
-      "mastersArmedByRepeat": true,
-      "loadingToggleRestoreVerified": true,
-      "shadowBonusWinsObserved": 14,
-      "shadowBonusCreditEveryReplayConfirmed": false
-    },
-    "revision171": {
-      "account": "GuihDadesz",
-      "mode": "infernal",
-      "checkpoint": 700,
-      "licensedLocalSource": true,
-      "independentDungeonReplay": true,
-      "smartGrindEnabled": false,
-      "roomSequence": [
-        0,
-        1,
-        700,
-        701,
-        0,
-        1,
-        700,
-        701
-      ],
-      "completedCounts": [
-        14,
-        15,
-        16,
-        17,
-        18
-      ],
-      "nativeWindowClosedAfterTest": true,
-      "finalProtectedLoad": true,
-      "finalTransitionRefinementFullCycleObserved": false,
-      "licenseValid": true,
-      "protectedVerification": {
-        "account": "GuihDadesz",
-        "revision": "castle-auto-replay-171",
-        "licenseValid": true,
-        "castleReplayAPI": true,
-        "smartGrindEnabled": false,
-        "savedModeRespected": "heavenly",
-        "savedCheckpointRespected": 660,
-        "savedAutoDungeonOffRespected": true
-      }
-    },
-    "revision172": {
-      "account": "GuihDadesz",
-      "licensedLocalSource": true,
-      "checkpoint": 700,
-      "shortcutIcon": "\u21bb",
-      "shortcutVisible": true,
-      "independentStatesObserved": true,
-      "mainReplay": true,
-      "internalInitially": false,
-      "internalUserEnabled": true,
-      "smartGrind": false,
-      "roomSequence": [
-        701,
-        0,
-        1,
-        700,
-        701,
-        0,
-        1,
-        700
-      ],
-      "completedCounts": [
-        2,
-        3
-      ],
-      "finalProtectedLoad": true,
-      "protectedVerification": {
-        "revision": "replay-controls-172",
-        "licenseValid": true,
-        "loadingGuard": true,
-        "checkpoint": 700,
-        "shortcutVisible": true,
-        "shortcutEnabled": true,
-        "shortcutIcon": "\u21bb",
-        "mainReplay": true,
-        "floorOnly": true,
-        "smartGrind": false,
-        "consoleSequence": 248
-      }
-    },
-    "revision173": {
-      "account": "Supera13160",
-      "licensedLocalSource": true,
-      "initialQueue": 79,
-      "historicalIndexWithoutOwnedCopyObserved": true,
-      "sharedInfiniteCastleAndDesertFlagObserved": true,
-      "target275ObtainedAndRemoved": true,
-      "nextObjective": "desert:Acessorys:MirageVeilCloak",
-      "nextTarget": 1250,
-      "correctModeAndCheckpointObserved": true,
-      "nativeOldCheck": 1240,
-      "visibleQueue": 69,
-      "visibleFirstPriority": 1,
-      "visibleQueueSequence": 526,
-      "finalProtectedLoad": true,
-      "noDropBoundary": [
-        1250,
-        1251
-      ],
-      "sameGoalRetainedAfterNoDrop": true,
-      "nativeReturnCheckpoint": 1240,
-      "noDropExitSequence": 528,
-      "noDropReturnSequence": 536,
-      "licensedQuietContinuationObserved": true,
-      "retryResumedWave": 1241,
-      "retryProofSequence": 537,
-      "queueAfterSecondGoal": 68,
-      "thirdGoal": "infcastle:Acessorys:UpperMoonHaori",
-      "thirdTarget": 400,
-      "thirdGoalFollowedInCorrectNativeMode": true,
-      "assetFetchSuccessCount": 5,
-      "assetProofSequence": 576,
-      "goalsBottomCraftTopObserved": true,
-      "routeBaseSourceSHA256": "68e97d0ae2876d41ebde4e70a22c786a19c4a3a332529cf8da3e89fdd467e74b",
-      "sourceSHA256": "c82039a8761765f1b79a3c570c5a64eaba9e4d0b77c409c87ea6263e0b1fbf78",
-      "finalProofSequence": 582,
-      "finalLicenseValid": true,
-      "finalSmartEnabled": true,
-      "finalQueue": 65,
-      "finalCurrentMatchesFirst": true,
-      "finalFirst": "desert:Relics:DuneKingsCanopic",
-      "finalGoalsBottom": true,
-      "finalCraftTop": true,
-      "finalSpectralInRecipes": false,
-      "finalSpectralInForge": true,
-      "finalUniqueMiscAssets": 4
-    },
-    "loader174": {
-      "account": "Supera13160",
-      "priorPortableSeconds": 4.1355594,
-      "isolatedNativeSeconds": 0.0016966,
-      "isolatedDownloadSeconds": 1.2279131,
-      "finalProtectedStart": true,
-      "fullStartSeconds": 3.5184463,
-      "verificationMethod": "native",
-      "licenseValid": true,
-      "smartGrindEnabled": true,
-      "consoleSequence": 602
-    }
-  },
   "protectedCompile": true,
   "protectedSharingChecks": 89,
   "oldEntryRetiredCommit": "c69f698",
-  "protectedFullBuild": false,
+  "protectedFullBuild": true,
   "loaderRevision": "FAST174",
-  "sourceBranch": "test/achievement-identity-180",
-  "sourceCommit": "00eccc28a67d567b07c6ec78c9d1d4a6dc928533",
-  "sourceSHA256": "dea1403e88fd885d7a368773f461ba2bae4558c652aa9f92eaf411dff9a849b4",
-  "revision": "achievement-identity-180",
-  "bytes": 3068984,
-  "sha256": "780ddee983f8ff41292df44c1d9584adc2fb68bf90a0aa62c5cb9c7dfff304d7",
-  "checks": 354,
+  "sourceBranch": "test/goals-presentation-181",
+  "sourceCommit": "1b6543392d706384c2741598a3c5c7c83f55ea51",
+  "sourceSHA256": "a7ffc302d8c2d5d4146ded774da51bebabe84f1d994c05113efc00a78c11e38b",
+  "revision": "goals-layout-181",
+  "bytes": 3017497,
+  "sha256": "d824579e2354b643bfa92866d2510c6c59aa9479a9652b6cf5a2573fccc789a2",
+  "checks": 378,
   "liveQA": {
-    "account": "Supera13160",
-    "diagnosisSequence": 5468,
-    "actualArena": "DragonMonarchRaid",
-    "nativeRaidTitle": "THE DRAGON MONARCH",
-    "DungeonMapAbsent": true,
-    "oldClassification": "portal",
-    "oldPhase": "entering",
-    "oldStatus": "Confirmando o modo carregado: Antares' Bane",
-    "wrongClassificationSequence": 5470,
-    "unaffectedBossRushProgress": {
-      "before": 20,
-      "after": 21,
-      "sequence": 5457
-    },
-    "clientsDisconnectedBeforeCorrectedRaidRun": true
+    "validatedLive": false,
+    "scope": "offline UI and protected regression checks only"
   },
   "validationGaps": [
-    "No connected clients at final validation; published startup and full corrected Dragon fight not validated live",
-    "Physical Android/Delta not tested"
+    "No live client launch or physical mobile visual validation for revision181",
+    "No changes to native Ticket replay or Boss Rush speed automation"
   ],
   "regression": [
     {
-      "test": "achievement_identity",
+      "test": "goals_presentation",
       "protected": false,
-      "checks": 20,
+      "checks": 104,
       "exitCode": 0
     },
     {
-      "test": "achievement_identity",
-      "protected": true,
-      "checks": 20,
-      "exitCode": 0
-    },
-    {
-      "test": "smart_achievements",
+      "test": "goals_live_queue",
       "protected": false,
-      "checks": 61,
+      "checks": 25,
       "exitCode": 0
     },
     {
       "test": "goals_live_queue",
       "protected": true,
       "checks": 27,
+      "exitCode": 0
+    },
+    {
+      "test": "achievement_identity",
+      "protected": true,
+      "checks": 20,
       "exitCode": 0
     },
     {
@@ -311,58 +92,10 @@
       "exitCode": 0
     },
     {
-      "test": "recurring_quest_integration",
+      "test": "checkpoint_replay_ui",
       "protected": false,
-      "checks": 60,
-      "exitCode": 0
-    },
-    {
-      "test": "world_mob_route",
-      "protected": false,
-      "checks": 16,
+      "checks": 52,
       "exitCode": 0
     }
-  ],
-  "protectedComposition": {
-    "preset": "Weak",
-    "licensed": true,
-    "protectedBase": {
-      "sourceCommit": "a81a57d3a4dc29d43fd9735d87a0a53490c4b226",
-      "bundleCommit": "35386942c004863dfd1f90a1696130406eb9a92c",
-      "sha256": "f85f5e6e986448442658a0bbb4800f34cf2205b80591e04713546bf1eb70f89c",
-      "composition": {
-        "preset": "Weak",
-        "licensed": true,
-        "protectedBase": {
-          "sourceCommit": "03d9ad87f8823590cd55cad725df90e7908ff78c",
-          "bundleCommit": "05722a8bb165a82475f5523916f733f2e68472ed",
-          "sha256": "4966986486c42ee93443db1ce56cd1899ff4836427658d6e07836f8d66dde3cc",
-          "composition": {
-            "preset": "Weak",
-            "licensed": true,
-            "fullBase": {
-              "sourceCommit": "3fa52e33ce961620e132f43ea1ec5b2311b1658b",
-              "bundleCommit": "8371fe24dbc2ef26eb3bc2ec3af2a362b09af9fe",
-              "sha256": "8283a726c33eb88df4a57551af483664775a5769cbb8bdb1762d772e15badb54"
-            },
-            "adapterLicensed": true,
-            "sources": [
-              "src/ui/checkpoint-target-visibility-178.lua"
-            ],
-            "reproduce": "tools/compose-checkpoint-targets-178.py"
-          }
-        },
-        "adapterLicensed": true,
-        "sources": [
-          "src/ui/goals-live-queue-179.lua"
-        ],
-        "reproduce": "tools/compose-goals-queue-179.py"
-      }
-    },
-    "adapterLicensed": true,
-    "sources": [
-      "src/achievements/identity-180.lua"
-    ],
-    "reproduce": "tools/compose-achievement-identity-180.py"
-  }
+  ]
 }
