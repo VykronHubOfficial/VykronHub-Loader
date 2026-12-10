@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/bank-191",
-  "sourceCommit": "6860174234f7eeec19c03cfa1a447718213cf7c2",
-  "sourceBase": "577a208844031204ea13dd756a16e93efa35f8a7",
-  "sourceSHA256": "3864fa59a1b831c634d125931b24200750cd69775421b7242256220f8587fe25",
-  "revision": "native-event-craft-195",
+  "sourceCommit": "03b228347769629b18185132e6ef97e8484fc53b",
+  "sourceBase": "6860174234f7eeec19c03cfa1a447718213cf7c2",
+  "sourceSHA256": "e4573e74dc5a4a03c6f08deb82ad6410b064889613077ccf6d3b83298682a6bf",
+  "revision": "stable-event-ui-pinned-craft-196",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3205191,
-  "sha256": "cf8d941b49262b2aa3f98b9eb13582992f24430c11c4d211eb1254dbf6d8b0f8",
-  "checks": 2307,
+  "bytes": 3210490,
+  "sha256": "50a59bfe0ef599812db9febc0d41e93174d4e5dae994e3940fc923fcd5080de3",
+  "checks": 2317,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -227,13 +227,13 @@
     {
       "test": "event_craft_ui",
       "protected": false,
-      "checks": 17,
+      "checks": 22,
       "exitCode": 0
     },
     {
       "test": "event_craft_ui",
       "protected": true,
-      "checks": 17,
+      "checks": 22,
       "exitCode": 0
     }
   ],
@@ -244,7 +244,7 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "0ac28e075d7b7902d9614e0be8684e9d79c38ef6",
+  "previousTestEntry": "612fbeaea71a63a78638b4254480a6510fe00521",
   "liveQA": {
     "validatedLive": false,
     "scope": "Offline runtime/native-fixture/UI tests. Ace found in another game; no craft or inventory action executed."
@@ -256,10 +256,9 @@
     "Bank real transfers and live floor transition remain unverified"
   ],
   "changes": [
-    "Craft > Recipes > Events with live native catalog, icons, owned/needed ingredients and search",
-    "Finite quantity or affordable Max, full input-pool preview and explicit confirmation",
-    "Protect equipped/locked/expedition/Bank/sale/Craft copies; revalidate after journal write",
-    "Output plus input/material confirmation; no replay of uncertain transactions",
-    "Exact test194 base retained, including Bank and free movement Off"
+    "Dedicated CraftEvents page removes visibility contention with native Craft worker",
+    "Compact selected-recipe form; Change Recipe returns to list",
+    "Craft and Confirm actions pinned outside the scrolling ingredients/preview",
+    "Event crafting transaction logic195 retained; Bank and free movement194 retained"
   ]
 }
