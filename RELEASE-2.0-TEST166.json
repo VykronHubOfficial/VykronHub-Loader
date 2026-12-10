@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/bank-191",
-  "sourceCommit": "577a208844031204ea13dd756a16e93efa35f8a7",
-  "sourceBase": "94a3baecf421a6342b93ca6c20e8ee157c869a77",
-  "sourceSHA256": "f79075b0c128680eccd036bd0ec7ffbcc21a57e655182bc5aab9189f4e58519a",
-  "revision": "free-movement-native-advance-194",
+  "sourceCommit": "6860174234f7eeec19c03cfa1a447718213cf7c2",
+  "sourceBase": "577a208844031204ea13dd756a16e93efa35f8a7",
+  "sourceSHA256": "3864fa59a1b831c634d125931b24200750cd69775421b7242256220f8587fe25",
+  "revision": "native-event-craft-195",
   "preset": "Weak",
   "licensed": true,
-  "protectedFullBuild": true,
-  "protectedComposition": false,
-  "bytes": 3059066,
-  "sha256": "3864cb8977bdeeaf1dfc973b37b870990180866584caa762ddbdfb98fbc14d6c",
-  "checks": 2207,
+  "protectedFullBuild": false,
+  "protectedComposition": true,
+  "bytes": 3205191,
+  "sha256": "cf8d941b49262b2aa3f98b9eb13582992f24430c11c4d211eb1254dbf6d8b0f8",
+  "checks": 2307,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -217,6 +217,24 @@
       "protected": true,
       "checks": 39,
       "exitCode": 0
+    },
+    {
+      "test": "event_craft",
+      "protected": false,
+      "checks": 66,
+      "exitCode": 0
+    },
+    {
+      "test": "event_craft_ui",
+      "protected": false,
+      "checks": 17,
+      "exitCode": 0
+    },
+    {
+      "test": "event_craft_ui",
+      "protected": true,
+      "checks": 17,
+      "exitCode": 0
     }
   ],
   "sourceCompile": true,
@@ -226,20 +244,22 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "43ef8c66d619a68f04e2800942af94a9d0eaa64d",
+  "previousTestEntry": "0ac28e075d7b7902d9614e0be8684e9d79c38ef6",
   "liveQA": {
     "validatedLive": false,
-    "scope": "Offline regression only for194; no player session manipulated."
+    "scope": "Offline runtime/native-fixture/UI tests. Ace found in another game; no craft or inventory action executed."
   },
   "validationGaps": [
-    "No full live floor/wave transition observed",
+    "No live NPC craft or reward delivery tested",
+    "Current server NPC-distance restrictions unverified",
     "No physical mobile test",
-    "Bank transfers still not tested with real items"
+    "Bank real transfers and live floor transition remain unverified"
   ],
   "changes": [
-    "Off yields NPC pursuit, search teleports, farm combat and Auto Dodge movement inside modes",
-    "Native castle AFK and desert wave flow remain independent; Auto Dungeon stays enabled",
-    "World farm outside modes and other priority choices retain original behavior",
-    "Bank193 and prior test features retained"
+    "Craft > Recipes > Events with live native catalog, icons, owned/needed ingredients and search",
+    "Finite quantity or affordable Max, full input-pool preview and explicit confirmation",
+    "Protect equipped/locked/expedition/Bank/sale/Craft copies; revalidate after journal write",
+    "Output plus input/material confirmation; no replay of uncertain transactions",
+    "Exact test194 base retained, including Bank and free movement Off"
   ]
 }
