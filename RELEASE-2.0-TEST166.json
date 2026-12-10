@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/bank-191",
-  "sourceCommit": "03b228347769629b18185132e6ef97e8484fc53b",
-  "sourceBase": "6860174234f7eeec19c03cfa1a447718213cf7c2",
-  "sourceSHA256": "e4573e74dc5a4a03c6f08deb82ad6410b064889613077ccf6d3b83298682a6bf",
-  "revision": "stable-event-ui-pinned-craft-196",
+  "sourceCommit": "5f1aa90d13f87adf73395a1b8125b3b69205995c",
+  "sourceBase": "03b228347769629b18185132e6ef97e8484fc53b",
+  "sourceSHA256": "360f187ab65b0e65fa3faf0e396bcf8f760bdf040a1232929168ec9c474a0277",
+  "revision": "spectral-target-duplicate-ui-197",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3210490,
-  "sha256": "50a59bfe0ef599812db9febc0d41e93174d4e5dae994e3940fc923fcd5080de3",
-  "checks": 2317,
+  "bytes": 3279137,
+  "sha256": "870ed8ed854abd1ab665d8676fed519e94d16506c8516484b8a79c823652b207",
+  "checks": 2457,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -23,7 +23,7 @@
     {
       "test": "duplicate_cleanup_ui",
       "protected": false,
-      "checks": 17,
+      "checks": 21,
       "exitCode": 0
     },
     {
@@ -185,7 +185,7 @@
     {
       "test": "duplicate_cleanup_ui",
       "protected": true,
-      "checks": 17,
+      "checks": 21,
       "exitCode": 0
     },
     {
@@ -235,6 +235,48 @@
       "protected": true,
       "checks": 22,
       "exitCode": 0
+    },
+    {
+      "test": "spectral_target",
+      "protected": false,
+      "checks": 15,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_forge",
+      "protected": false,
+      "checks": 30,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_groups",
+      "protected": false,
+      "checks": 18,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_persistence",
+      "protected": false,
+      "checks": 11,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_teleport",
+      "protected": false,
+      "checks": 8,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_forge_ui",
+      "protected": false,
+      "checks": 25,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_forge_ui",
+      "protected": true,
+      "checks": 25,
+      "exitCode": 0
     }
   ],
   "sourceCompile": true,
@@ -244,21 +286,21 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "612fbeaea71a63a78638b4254480a6510fe00521",
+  "previousTestEntry": "1c1ef643920060aa2b7bd61f8b00724702ef836a",
   "liveQA": {
     "validatedLive": false,
-    "scope": "Offline runtime/native-fixture/UI tests. Ace found in another game; no craft or inventory action executed."
+    "scope": "Supera read-only configuration and native image metadata checked; no sale or upgrade performed."
   },
   "validationGaps": [
-    "No live NPC craft or reward delivery tested",
-    "Current server NPC-distance restrictions unverified",
-    "No physical mobile test",
-    "Bank real transfers and live floor transition remain unverified"
+    "No real duplicate sale or Spectral stage upgrade in this task",
+    "No physical mobile rendering test",
+    "Earlier real Bank/event-craft checks remain pending"
   ],
   "changes": [
-    "Dedicated CraftEvents page removes visibility contention with native Craft worker",
-    "Compact selected-recipe form; Change Recipe returns to list",
-    "Craft and Confirm actions pinned outside the scrolling ingredients/preview",
-    "Event crafting transaction logic195 retained; Bank and free movement194 retained"
+    "Select Spectral/Soul/Eclipsed target for chosen shadow types with persisted account preference",
+    "Goal filtering/reservations and native preview respect selected stage; existing receipts preserved",
+    "Duplicate cleanup confirmation moved near switch; unchanged keep field no longer disables cleanup",
+    "Native assets drawn in headers and duplicate rows; stable preview prevents image rebuild flicker",
+    "Exact test196 base retained including Bank, free movement and stable event screen"
   ]
 }
