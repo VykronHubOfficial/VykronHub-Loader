@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/bank-191",
-  "sourceCommit": "5f1aa90d13f87adf73395a1b8125b3b69205995c",
-  "sourceBase": "03b228347769629b18185132e6ef97e8484fc53b",
-  "sourceSHA256": "360f187ab65b0e65fa3faf0e396bcf8f760bdf040a1232929168ec9c474a0277",
-  "revision": "spectral-target-duplicate-ui-197",
+  "sourceCommit": "fc25c989b64f27989b4e313f6aa4502b3dc16210",
+  "sourceBase": "5f1aa90d13f87adf73395a1b8125b3b69205995c",
+  "sourceSHA256": "7c57007d6d87c010e27f53b67300d71fc42aee52b546c84947d2bc5396577aa9",
+  "revision": "event-entry-asset-active-198",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3279137,
-  "sha256": "870ed8ed854abd1ab665d8676fed519e94d16506c8516484b8a79c823652b207",
-  "checks": 2457,
+  "bytes": 3276257,
+  "sha256": "a9232aeb6682ed2c8eeb49d6f518127b0da60124c7af411150b0716e6ca7951d",
+  "checks": 2459,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -227,13 +227,13 @@
     {
       "test": "event_craft_ui",
       "protected": false,
-      "checks": 22,
+      "checks": 23,
       "exitCode": 0
     },
     {
       "test": "event_craft_ui",
       "protected": true,
-      "checks": 22,
+      "checks": 23,
       "exitCode": 0
     },
     {
@@ -286,7 +286,7 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "1c1ef643920060aa2b7bd61f8b00724702ef836a",
+  "previousTestEntry": "000fcfbaf34e9c343bcf9b435362ed66840417ba",
   "liveQA": {
     "validatedLive": false,
     "scope": "Supera read-only configuration and native image metadata checked; no sale or upgrade performed."
@@ -297,10 +297,8 @@
     "Earlier real Bank/event-craft checks remain pending"
   ],
   "changes": [
-    "Select Spectral/Soul/Eclipsed target for chosen shadow types with persisted account preference",
-    "Goal filtering/reservations and native preview respect selected stage; existing receipts preserved",
-    "Duplicate cleanup confirmation moved near switch; unchanged keep field no longer disables cleanup",
-    "Native assets drawn in headers and duplicate rows; stable preview prevents image rebuild flicker",
-    "Exact test196 base retained including Bank, free movement and stable event screen"
+    "Native recipe artwork and aligned label on Events entry",
+    "Current tested Bank, free movement, event crafting and Spectral/duplicate corrections retained",
+    "Prepare identical tested artifact for user-authorized active promotion"
   ]
 }
