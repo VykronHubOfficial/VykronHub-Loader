@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/bank-191",
-  "sourceCommit": "fc25c989b64f27989b4e313f6aa4502b3dc16210",
-  "sourceBase": "5f1aa90d13f87adf73395a1b8125b3b69205995c",
-  "sourceSHA256": "7c57007d6d87c010e27f53b67300d71fc42aee52b546c84947d2bc5396577aa9",
-  "revision": "event-entry-asset-active-198",
+  "sourceCommit": "73743f1814c45fea91e52d100f454e9b70a7c332",
+  "sourceBase": "fc25c989b64f27989b4e313f6aa4502b3dc16210",
+  "sourceSHA256": "df333c9223fc90965c5bc5ba6524da0d30979c03bad9a64f47ad68b2e7c9103f",
+  "revision": "boss-only-free-after-death-199",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3276257,
-  "sha256": "a9232aeb6682ed2c8eeb49d6f518127b0da60124c7af411150b0716e6ca7951d",
-  "checks": 2459,
+  "bytes": 3308216,
+  "sha256": "3743f4511e63a3a6e44fc1342eb472e2f30f8264b768403d9cd119a1ca1a8f7d",
+  "checks": 2487,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -277,6 +277,12 @@
       "protected": true,
       "checks": 25,
       "exitCode": 0
+    },
+    {
+      "test": "boss_only_free",
+      "protected": false,
+      "checks": 28,
+      "exitCode": 0
     }
   ],
   "sourceCompile": true,
@@ -286,19 +292,21 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "000fcfbaf34e9c343bcf9b435362ed66840417ba",
+  "previousTestEntry": "dcb4bc2e799d1d43e571acc1ce4d4dfe03f42782",
   "liveQA": {
     "validatedLive": false,
-    "scope": "Supera read-only configuration and native image metadata checked; no sale or upgrade performed."
+    "scope": "Offline controller/source/protected tests only; no player session modified."
   },
   "validationGaps": [
-    "No real duplicate sale or Spectral stage upgrade in this task",
-    "No physical mobile rendering test",
-    "Earlier real Bank/event-craft checks remain pending"
+    "No live boss fight/floor transition validation for199",
+    "No physical mobile test",
+    "Strict boss mode bypasses add/puzzle controllers; choose another priority where those mechanics are required",
+    "Previous Bank/craft/sale operation validation gaps remain"
   ],
   "changes": [
-    "Native recipe artwork and aligned label on Events entry",
-    "Current tested Bank, free movement, event crafting and Spectral/duplicate corrections retained",
-    "Prepare identical tested artifact for user-authorized active promotion"
+    "Bosses only keeps the exact boss target until confirmed death",
+    "After death or with no eligible boss, movement and Auto Dodge yield instead of searching other NPCs",
+    "New floor/wave/native restart rearms; initial native entry and existing replay rules retained",
+    "Other target modes and Off retain their behavior; active198 preserved"
   ]
 }
