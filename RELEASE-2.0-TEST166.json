@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/bank-191",
-  "sourceCommit": "73743f1814c45fea91e52d100f454e9b70a7c332",
-  "sourceBase": "fc25c989b64f27989b4e313f6aa4502b3dc16210",
-  "sourceSHA256": "df333c9223fc90965c5bc5ba6524da0d30979c03bad9a64f47ad68b2e7c9103f",
-  "revision": "boss-only-free-after-death-199",
+  "sourceCommit": "e7557deff1c94ec28c987e27994683be3264accd",
+  "sourceBase": "73743f1814c45fea91e52d100f454e9b70a7c332",
+  "sourceSHA256": "3fc8509e95069c1c6c64c6510871a210222477e8eb74e7e82140e873efdf5226",
+  "revision": "boss-rush-speed-replay-200",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3308216,
-  "sha256": "3743f4511e63a3a6e44fc1342eb472e2f30f8264b768403d9cd119a1ca1a8f7d",
-  "checks": 2487,
+  "bytes": 3364262,
+  "sha256": "028b621d2f3df4e6bd44b103e0d8b9bba12b59866cbf1011934e34d7a31c51a0",
+  "checks": 2647,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -283,6 +283,36 @@
       "protected": false,
       "checks": 28,
       "exitCode": 0
+    },
+    {
+      "test": "bossrush200",
+      "protected": false,
+      "checks": 39,
+      "exitCode": 0
+    },
+    {
+      "test": "bossrush200",
+      "protected": true,
+      "checks": 39,
+      "exitCode": 0
+    },
+    {
+      "test": "bossrush200_ui",
+      "protected": false,
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "bossrush200_ui",
+      "protected": true,
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "bossrush200_integration",
+      "protected": false,
+      "checks": 18,
+      "exitCode": 0
     }
   ],
   "sourceCompile": true,
@@ -292,21 +322,29 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "dcb4bc2e799d1d43e571acc1ce4d4dfe03f42782",
+  "previousTestEntry": "c32692bb9b8f9c1d603956ed244e04da7e671fc8",
   "liveQA": {
-    "validatedLive": false,
-    "scope": "Offline controller/source/protected tests only; no player session modified."
+    "protectedAddonLoaded": true,
+    "nativeControlsRead": true,
+    "difficultyRows": 10,
+    "speedControls": 50,
+    "actualSpeedChangeValidated": false,
+    "paidReplayCycleValidated": false,
+    "scope": "Protected addon loaded in licensed GuihDadesz session. Ten difficulty rows and fifty controls observed; original mode restored. No paid replay or speed change performed."
   },
   "validationGaps": [
-    "No live boss fight/floor transition validation for199",
+    "No complete live paid Boss Rush restart cycle",
+    "No live speed change/confirmation test",
     "No physical mobile test",
-    "Strict boss mode bypasses add/puzzle controllers; choose another priority where those mechanics are required",
-    "Previous Bank/craft/sale operation validation gaps remain"
+    "Loading after a reset offer was already open does not reconstruct that offer",
+    "Mid-run reload uses saved entry difficulty when native difficulty metadata is absent",
+    "Earlier Bank/craft/sale validation gaps remain"
   ],
   "changes": [
-    "Bosses only keeps the exact boss target until confirmed death",
-    "After death or with no eligible boss, movement and Auto Dodge yield instead of searching other NPCs",
-    "New floor/wave/native restart rearms; initial native entry and existing replay rules retained",
-    "Other target modes and Off retain their behavior; active198 preserved"
+    "Auto Speed and 1x/2x/3x/4x independently persisted for each Boss Rush difficulty",
+    "Native RushOwner and BossRushSpeed eligibility retained",
+    "Current InRush and legacy InBossRush replay supported with native offer price and Ticket balance",
+    "Single-dispatch paid reset respects priority, pause, party and native AFK ownership",
+    "Active runtime, source main, license server and other games preserved"
   ]
 }
