@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/bank-191",
-  "sourceCommit": "d293983734506de30bad6b4e3831b83baa664b9d",
-  "sourceBase": "e7557deff1c94ec28c987e27994683be3264accd",
-  "sourceSHA256": "14ccf806fdc1307d03ef2b38fc262b9538eecbcef1a6d6bdb5c1773bc903aed8",
+  "sourceCommit": "95d6087bf08b8da29bf7f91b80684e6606280b65",
+  "sourceBase": "d293983734506de30bad6b4e3831b83baa664b9d",
+  "sourceSHA256": "f0a9ffed2cf719d19ab43fb7ee987b21efb336feb28146e9ae8ec458893ce694",
   "revision": "boss-rush-readable-controls-internal-replay-201",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3376445,
-  "sha256": "d320bd12a32abf78ed514a8ec55399ea81f9505f2c91a8add39776450dd8a484",
-  "checks": 2674,
+  "bytes": 3384288,
+  "sha256": "a59db1872d5e420565f17a4137433710961e0b21b1af76b44ea19a9787936db9",
+  "checks": 2763,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -311,7 +311,19 @@
     {
       "test": "bossrush200_integration",
       "protected": false,
-      "checks": 25,
+      "checks": 33,
+      "exitCode": 0
+    },
+    {
+      "test": "smart_achievements",
+      "protected": false,
+      "checks": 61,
+      "exitCode": 0
+    },
+    {
+      "test": "achievement_identity",
+      "protected": false,
+      "checks": 20,
       "exitCode": 0
     }
   ],
@@ -322,7 +334,7 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "883827b988a40bee9fabdf1871f764ef91c0bb4c",
+  "previousTestEntry": "75cdfe1a0a58dbe22425828a9cfceae09efe67ce",
   "liveQA": {
     "nativeControlsRead": true,
     "protectedAddonLoaded": false,
@@ -340,6 +352,8 @@
     "Untimed native reset offers remain valid until native acknowledgement",
     "Active Boss Rush Auto Replay blocks automatic exit and re-entry fallback",
     "Same-instance unsent native offers survive test reload without duplicate paid dispatch",
+    "Smart Achievements repeats the same unfinished Boss Rush goal internally, including its temporary repeatGems=false lease",
+    "Completed achievements return to the original queue for required difficulty changes",
     "Active runtime, licenses and other games preserved"
   ]
 }
