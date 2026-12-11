@@ -102,57 +102,77 @@ return Policy
 
 end)()
 local bootstrap = [====[
-local userId, resume, originGameId = ...
-if not game:IsLoaded() then game.Loaded:Wait() end
-local player = game:GetService("Players").LocalPlayer
-while not player do task.wait() player = game:GetService("Players").LocalPlayer end
-if player.UserId ~= userId then return nil end
-originGameId = tostring(originGameId or game.GameId)
-local env = getgenv()
+local userId,resume,originGameId=...
+if not game:IsLoaded()then game.Loaded:Wait()end
+local player=game:GetService("Players").LocalPlayer
+while not player do task.wait()player=game:GetService("Players").LocalPlayer end
+if player.UserId~=userId then return nil end
+originGameId=tostring(originGameId or game.GameId)
+local env=getgenv()
+local helperPath="VykronHub/Profiles/AutoExecute_"..originGameId..".luau"
+local loaderPath="VykronHub/Profiles/Loader_"..originGameId..".luau"
 local function enabled()
-    local path = originGameId == "7074860883" and ("VykronHub/" .. userId .. ".json")
-        or ("VykronHub/Profiles/" .. originGameId .. "_" .. userId .. ".json")
-    local ok, data = pcall(function() return game:GetService("HttpService"):JSONDecode(readfile(path)) end)
-    if not ok or type(data) ~= "table" or data.userId ~= userId then return false end
-    local h = data.houses
-    local guildReturn = originGameId == "7074860883" and type(data.guild) == "table" and type(data.guild.journey) == "table"
-        and data.guild.journey.phase == "return" and type(data.guild.journey.nextWorld) == "number"
-        and data.guild.journey.nextWorld >= 1 and data.guild.journey.nextWorld <= 3
-    return data.autoExecute == true or guildReturn or (originGameId == "7074860883" and type(h) == "table"
-        and h.enabled == true and type(h.route) == "table" and type(h.route.nextWorld) == "number"
-        and h.route.nextWorld >= 1 and h.route.nextWorld <= 3)
+    local path=originGameId=="7074860883"and("VykronHub/"..userId..".json")or("VykronHub/Profiles/"..originGameId.."_"..userId..".json")
+    local ok,data=pcall(function()return game:GetService("HttpService"):JSONDecode(readfile(path))end)
+    if not ok or type(data)~="table"or data.userId~=userId then return false end
+    local h=data.houses
+    local journey=type(data.guild)=="table"and data.guild.journey or nil
+    local guildReturn=originGameId=="7074860883"and type(journey)=="table"and journey.phase=="return"and type(journey.nextWorld)=="number"and journey.nextWorld>=1 and journey.nextWorld<=3
+    return data.autoExecute==true or guildReturn or(originGameId=="7074860883"and type(h)=="table"and h.enabled==true and type(h.route)=="table"and type(h.route.nextWorld)=="number"and h.route.nextWorld>=1 and h.route.nextWorld<=3)
 end
-if not enabled() then return nil end
-local old = env.__AriseAutoSession
-if old and old.version == "multi-1" and old.originGameId == originGameId then return old end
-if old and old.connection then old.connection:Disconnect() end
-local queue = queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport)
-if type(queue) ~= "function" then return nil end
-local session = {version = "multi-1", originGameId = originGameId, queued = false}
-env.__AriseAutoSession = session
-function session.arm()
-    if session.queued or not enabled() then return end
-    local auth = env.__VykronHubLicense
-    if auth and not auth:isValid() then return end
-    local source = string.format('assert(loadstring(readfile("VykronHub/AutoExecute.luau")))(%s, true, %q)', tostring(userId), originGameId)
-    local ok, problem = pcall(queue, source)
-    session.queued, session.problem = ok, not ok and tostring(problem) or nil
+if not enabled()then return nil end
+env.__VykronAutoSessions=env.__VykronAutoSessions or {}
+local key=originGameId..":"..userId
+local old=env.__VykronAutoSessions[key]
+local session
+if old and old.version=="multi-2"and old.player==player and old.jobId==game.JobId and old.connection and old.connection.Connected then
+    session=old
+else
+    if old and old.connection then old.connection:Disconnect()end
+    local legacy=env.__AriseAutoSession
+    if legacy and legacy.connection then legacy.connection:Disconnect()end
+    session={version="multi-2",originGameId=originGameId,player=player,jobId=game.JobId,queued=false,helperPath=helperPath,loaderPath=loaderPath}
+    env.__VykronAutoSessions[key]=session
+    function session.arm()
+        if session.queued then return true end
+        if not enabled()then return false end
+        local auth=env.__VykronHubLicense
+        if auth and not auth:isValid()then return false end
+        local queue=queue_on_teleport or queueonteleport or(syn and syn.queue_on_teleport)
+        if type(queue)~="function"then session.problem="Executor has no teleport queue"return false end
+        local code=string.format('assert(loadstring(readfile(%q)))(%s,true,%q)',helperPath,tostring(userId),originGameId)
+        local ok,problem=pcall(queue,code)
+        session.queued=ok session.problem=not ok and tostring(problem)or nil
+        return ok
+    end
+    session.connection=player.OnTeleport:Connect(function(status)
+        if status==Enum.TeleportState.Failed then session.queued=false session.arm()end
+        if status==Enum.TeleportState.Started then
+            if session.beforeTeleport then session.beforeTeleport()end
+            session.arm()
+        end
+    end)
+end
+env.__AriseAutoSession=session
+-- Resume identity survives controller replacement and duplicate queued callbacks.
+local previousResume=env.__VykronHubResumeContext
+if resume and previousResume and previousResume.player==player and previousResume.game==game and previousResume.jobId==game.JobId and previousResume.originGameId==originGameId and previousResume.claimed then session.resumed=true end
+if resume and not session.resumed then
+    local context={player=player,game=game,jobId=game.JobId,originGameId=originGameId,claimed=true}
+    env.__VykronHubResumeContext=context
+    session.resumed=true session.queued=false
+    env.__VykronHubResumeJob=game.JobId
+    local ok,problem=pcall(function()
+        local source=readfile(loaderPath)
+        assert(type(source)=="string"and #source>0,"Game loader cache is unavailable")
+        assert(loadstring(source))(true)
+    end)
+    if not ok then
+        context.claimed=false session.resumed=false session.resumeProblem=tostring(problem)
+        warn("[VykronHub] Auto Execute: "..session.resumeProblem)
+    end
 end
 session.arm()
-session.connection = player.OnTeleport:Connect(function(status)
-    if status == Enum.TeleportState.Failed then session.queued = false session.arm() return end
-    if status == Enum.TeleportState.Started then
-        if session.beforeTeleport then session.beforeTeleport() end
-        session.arm()
-    end
-end)
-if resume and env.__VykronHubResumeJob ~= game.JobId then
-    env.__VykronHubResumeJob = game.JobId
-    local ok, problem = pcall(function()
-        assert(loadstring(readfile("VykronHub/Loader.luau")))(true)
-    end)
-    if not ok then warn("[VykronHub] Nao foi possivel abrir o loader: " .. tostring(problem)) end
-end
 return session
 ]====]
 -- LOADER-NETWORK-TEST1: record only transport metadata, never payloads or replies.
@@ -632,7 +652,10 @@ function Controller:setAutoExecute(enabled)
     profile.userId, profile.autoExecute = player.UserId, enabled
     writefile(path, Http:JSONEncode(profile))
     if enabled then
-        return assert(loadstring(readfile("VykronHub/AutoExecute.luau")))(player.UserId, false, self.gameId)
+        local autoPath="VykronHub/Profiles/AutoExecute_"..self.gameId..".luau"
+        local session=assert(loadstring(readfile(autoPath)))(player.UserId,false,self.gameId)
+        assert(session and session.queued,session and session.problem or "Auto Execute could not be armed")
+        return session
     end
     local oldSession = env.__AriseAutoSession
     if oldSession and oldSession.connection then oldSession.connection:Disconnect() end
@@ -1117,7 +1140,8 @@ local function launch(key, automatic)
         assert(type(requestHttp) == "function", "Executor sem suporte a requisicoes POST.")
         assert(type(readfile) == "function" and type(writefile) == "function", "Executor sem arquivos locais.")
         if type(makefolder) == "function" then pcall(makefolder, "VykronHub") end
-        writefile("VykronHub/AutoExecute.luau", bootstrap)
+        if type(makefolder)=="function"then pcall(makefolder,"VykronHub/Profiles")end
+        writefile("VykronHub/Profiles/AutoExecute_"..tostring(game.GameId)..".luau",bootstrap)
         local oldAuto = env.__AriseAutoSession
         if oldAuto and oldAuto.connection then oldAuto.connection:Disconnect() end
         env.__AriseAutoSession = nil
@@ -1359,60 +1383,85 @@ elseif resume == true then
     status.Text = "Nao foi possivel ler uma key salva. Cole a key para continuar."
 end
 ]=====]
-writefile("VykronHub/Loader.luau",source)
-writefile("VykronHub/AutoExecute.luau",[====[
-local userId, resume, originGameId = ...
-if not game:IsLoaded() then game.Loaded:Wait() end
-local player = game:GetService("Players").LocalPlayer
-while not player do task.wait() player = game:GetService("Players").LocalPlayer end
-if player.UserId ~= userId then return nil end
-originGameId = tostring(originGameId or game.GameId)
-local env = getgenv()
+local gameCacheId=tostring(game.GameId)
+if type(makefolder)=="function"then pcall(makefolder,"VykronHub/Profiles")end
+local loaderCache="VykronHub/Profiles/Loader_"..gameCacheId..".luau"
+local autoCache="VykronHub/Profiles/AutoExecute_"..gameCacheId..".luau"
+writefile(loaderCache,source)
+writefile(autoCache,[====[
+local userId,resume,originGameId=...
+if not game:IsLoaded()then game.Loaded:Wait()end
+local player=game:GetService("Players").LocalPlayer
+while not player do task.wait()player=game:GetService("Players").LocalPlayer end
+if player.UserId~=userId then return nil end
+originGameId=tostring(originGameId or game.GameId)
+local env=getgenv()
+local helperPath="VykronHub/Profiles/AutoExecute_"..originGameId..".luau"
+local loaderPath="VykronHub/Profiles/Loader_"..originGameId..".luau"
 local function enabled()
-    local path = originGameId == "7074860883" and ("VykronHub/" .. userId .. ".json")
-        or ("VykronHub/Profiles/" .. originGameId .. "_" .. userId .. ".json")
-    local ok, data = pcall(function() return game:GetService("HttpService"):JSONDecode(readfile(path)) end)
-    if not ok or type(data) ~= "table" or data.userId ~= userId then return false end
-    local h = data.houses
-    local guildReturn = originGameId == "7074860883" and type(data.guild) == "table" and type(data.guild.journey) == "table"
-        and data.guild.journey.phase == "return" and type(data.guild.journey.nextWorld) == "number"
-        and data.guild.journey.nextWorld >= 1 and data.guild.journey.nextWorld <= 3
-    return data.autoExecute == true or guildReturn or (originGameId == "7074860883" and type(h) == "table"
-        and h.enabled == true and type(h.route) == "table" and type(h.route.nextWorld) == "number"
-        and h.route.nextWorld >= 1 and h.route.nextWorld <= 3)
+    local path=originGameId=="7074860883"and("VykronHub/"..userId..".json")or("VykronHub/Profiles/"..originGameId.."_"..userId..".json")
+    local ok,data=pcall(function()return game:GetService("HttpService"):JSONDecode(readfile(path))end)
+    if not ok or type(data)~="table"or data.userId~=userId then return false end
+    local h=data.houses
+    local journey=type(data.guild)=="table"and data.guild.journey or nil
+    local guildReturn=originGameId=="7074860883"and type(journey)=="table"and journey.phase=="return"and type(journey.nextWorld)=="number"and journey.nextWorld>=1 and journey.nextWorld<=3
+    return data.autoExecute==true or guildReturn or(originGameId=="7074860883"and type(h)=="table"and h.enabled==true and type(h.route)=="table"and type(h.route.nextWorld)=="number"and h.route.nextWorld>=1 and h.route.nextWorld<=3)
 end
-if not enabled() then return nil end
-local old = env.__AriseAutoSession
-if old and old.version == "multi-1" and old.originGameId == originGameId then return old end
-if old and old.connection then old.connection:Disconnect() end
-local queue = queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport)
-if type(queue) ~= "function" then return nil end
-local session = {version = "multi-1", originGameId = originGameId, queued = false}
-env.__AriseAutoSession = session
-function session.arm()
-    if session.queued or not enabled() then return end
-    local auth = env.__VykronHubLicense
-    if auth and not auth:isValid() then return end
-    local source = string.format('assert(loadstring(readfile("VykronHub/AutoExecute.luau")))(%s, true, %q)', tostring(userId), originGameId)
-    local ok, problem = pcall(queue, source)
-    session.queued, session.problem = ok, not ok and tostring(problem) or nil
+if not enabled()then return nil end
+env.__VykronAutoSessions=env.__VykronAutoSessions or {}
+local key=originGameId..":"..userId
+local old=env.__VykronAutoSessions[key]
+local session
+if old and old.version=="multi-2"and old.player==player and old.jobId==game.JobId and old.connection and old.connection.Connected then
+    session=old
+else
+    if old and old.connection then old.connection:Disconnect()end
+    local legacy=env.__AriseAutoSession
+    if legacy and legacy.connection then legacy.connection:Disconnect()end
+    session={version="multi-2",originGameId=originGameId,player=player,jobId=game.JobId,queued=false,helperPath=helperPath,loaderPath=loaderPath}
+    env.__VykronAutoSessions[key]=session
+    function session.arm()
+        if session.queued then return true end
+        if not enabled()then return false end
+        local auth=env.__VykronHubLicense
+        if auth and not auth:isValid()then return false end
+        local queue=queue_on_teleport or queueonteleport or(syn and syn.queue_on_teleport)
+        if type(queue)~="function"then session.problem="Executor has no teleport queue"return false end
+        local code=string.format('assert(loadstring(readfile(%q)))(%s,true,%q)',helperPath,tostring(userId),originGameId)
+        local ok,problem=pcall(queue,code)
+        session.queued=ok session.problem=not ok and tostring(problem)or nil
+        return ok
+    end
+    session.connection=player.OnTeleport:Connect(function(status)
+        if status==Enum.TeleportState.Failed then session.queued=false session.arm()end
+        if status==Enum.TeleportState.Started then
+            if session.beforeTeleport then session.beforeTeleport()end
+            session.arm()
+        end
+    end)
+end
+env.__AriseAutoSession=session
+-- Resume identity survives controller replacement and duplicate queued callbacks.
+local previousResume=env.__VykronHubResumeContext
+if resume and previousResume and previousResume.player==player and previousResume.game==game and previousResume.jobId==game.JobId and previousResume.originGameId==originGameId and previousResume.claimed then session.resumed=true end
+if resume and not session.resumed then
+    local context={player=player,game=game,jobId=game.JobId,originGameId=originGameId,claimed=true}
+    env.__VykronHubResumeContext=context
+    session.resumed=true session.queued=false
+    env.__VykronHubResumeJob=game.JobId
+    local ok,problem=pcall(function()
+        local source=readfile(loaderPath)
+        assert(type(source)=="string"and #source>0,"Game loader cache is unavailable")
+        assert(loadstring(source))(true)
+    end)
+    if not ok then
+        context.claimed=false session.resumed=false session.resumeProblem=tostring(problem)
+        warn("[VykronHub] Auto Execute: "..session.resumeProblem)
+    end
 end
 session.arm()
-session.connection = player.OnTeleport:Connect(function(status)
-    if status == Enum.TeleportState.Failed then session.queued = false session.arm() return end
-    if status == Enum.TeleportState.Started then
-        if session.beforeTeleport then session.beforeTeleport() end
-        session.arm()
-    end
-end)
-if resume and env.__VykronHubResumeJob ~= game.JobId then
-    env.__VykronHubResumeJob = game.JobId
-    local ok, problem = pcall(function()
-        assert(loadstring(readfile("VykronHub/Loader.luau")))(true)
-    end)
-    if not ok then warn("[VykronHub] Nao foi possivel abrir o loader: " .. tostring(problem)) end
-end
 return session
 ]====])
-assert(readfile("VykronHub/Loader.luau")==source,"Falha ao salvar loader")
+
+assert(readfile(loaderCache)==source,"Falha ao salvar loader")
 assert(loadstring(source))(false)
