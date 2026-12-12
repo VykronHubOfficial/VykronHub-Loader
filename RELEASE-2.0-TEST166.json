@@ -1,19 +1,19 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
-  "revision": "winter-modes-compact-205",
+  "revision": "compact-mode-panels-blizzard-next-206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/giftrush-205",
-  "sourceCommit": "34b831174dd6f18bc4d3a2662b39948bd0379e07",
-  "sourceBase": "5582d717aca63fb00ffed58dae88e8e8797f7d06",
-  "sourceSHA256": "4adaeaec2b975121b580f132ad8c23cf36ef3fe9445efd9aa36c0707bddf5f73",
+  "sourceBranch": "test/mode-panels-206",
+  "sourceCommit": "7bcd8ed5cb551c066d527f7c64aa03e35ab1c948",
+  "sourceBase": "34b831174dd6f18bc4d3a2662b39948bd0379e07",
+  "sourceSHA256": "09e8dac2069988f857693604ff54a0bec5e7e553d3ad12c018e6a07573fdc327",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": true,
   "protectedComposition": false,
   "sourceLiteralEquivalent": true,
-  "bytes": 3288404,
-  "sha256": "749decdc4c397d0a3cc9dfd5a366ca834c30b7344ed7ce107757826ae913a5c3",
-  "checks": 3196,
+  "bytes": 3314114,
+  "sha256": "5f80573d431a602a079f27c6b5b271c7e813dca0f571e05a7a151dbaba52d565",
+  "checks": 3567,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -354,19 +354,19 @@
     {
       "test": "winter205",
       "protected": false,
-      "checks": 24,
+      "checks": 38,
       "exitCode": 0
     },
     {
       "test": "winter205_ui",
       "protected": false,
-      "checks": 13,
+      "checks": 24,
       "exitCode": 0
     },
     {
       "test": "winter205_ui",
       "protected": true,
-      "checks": 13,
+      "checks": 24,
       "exitCode": 0
     },
     {
@@ -386,39 +386,77 @@
       "protected": false,
       "checks": 30,
       "exitCode": 0
+    },
+    {
+      "test": "gauntlet",
+      "protected": false,
+      "checks": 155,
+      "exitCode": 0
+    },
+    {
+      "test": "island_rift",
+      "protected": false,
+      "checks": 98,
+      "exitCode": 0
+    },
+    {
+      "test": "priority_drag_rift",
+      "protected": false,
+      "checks": 26,
+      "exitCode": 0
+    },
+    {
+      "test": "rift_continuation",
+      "protected": false,
+      "checks": 13,
+      "exitCode": 0
+    },
+    {
+      "test": "winter_next206",
+      "protected": false,
+      "checks": 11,
+      "exitCode": 0
+    },
+    {
+      "test": "gear_tome206",
+      "protected": false,
+      "checks": 32,
+      "exitCode": 0
     }
   ],
   "literalChecks": 1,
   "bootstrapChecks": 19,
   "changes": [
-    "Gift Rush without Hub movement, teleport, anchoring or dodge; native nine-stud combat only",
-    "Blizzard Trial native starting levels and highest-unlocked option independent from Gauntlet",
-    "Native free same-instance repeats, party ownership and journaled AFK setting restoration",
-    "Gift objectives, confirmed result counters, Snowflakes and Titan pity display",
-    "Compact black winter panel: stat tiles, bordered level selector and Auto Max switch",
-    "Auto Delete artwork and direct review/activation path for accessories and relics",
-    "Existing Boss Rush201, floor/portal202 and Teams204 fixes preserved in full licensed build"
+    "Compact black Gauntlet and Rift panels with native artwork, stat tiles and bordered controls",
+    "Mode panels above automation in portrait and responsive layouts",
+    "Auto Max green ON/red OFF, preserving theme colors and existing preferences",
+    "Single-caption Blizzard buttons and clean Gauntlet cards button without legacy emoji overlap",
+    "Blizzard Auto Replay accepts armed native NEXT through the complete button event",
+    "One activation per valid result, respecting deadline, mode ownership, leadership and party readiness",
+    "Auto Gear Tomes holds new uses during Blizzard without changing saved enabled preference",
+    "Existing Gift no-TP, Boss Rush, floor rules and Teams behavior preserved"
   ],
   "liveQA": {
-    "licensedSourceStartup": true,
-    "protectedRuntimeStartup": true,
-    "modePanelsAndAssets": true,
-    "duplicateEnableDisablePersisted": true,
-    "realItemSalesIssued": false,
-    "trashAssetFetch": "Success",
-    "blizzardNativeObserved": {
-      "initialLevel": 6,
-      "promoted": 4,
-      "best": 10,
-      "afkLevel": 10,
-      "nextResultLevel": 10,
-      "sameInstance": true
-    }
+    "protectedUIRuntimeStartup": true,
+    "finalPublishedLoaderStartup": "pending",
+    "nativeFullButtonProgression": [
+      [
+        5,
+        6
+      ],
+      [
+        21,
+        26
+      ]
+    ],
+    "sameInstanceProgressionObserved": true,
+    "invalidNativeVoidResultsIgnored": true
   },
   "validationGaps": [
-    "Physical mobile input and four-player winter coordination not tested live",
-    "Prolonged winter sessions, a real new-drop duplicate sale and Gift combat with this build remain unverified",
-    "Winter side-file preferences are not included in settings-share export"
+    "Physical mobile input, prolonged sessions and four-player Blizzard coordination remain unverified",
+    "Manual potion/equipment changes or potion expiration can still invalidate a run natively",
+    "Native NEXT requires native button signal activation support",
+    "Winter side-file preferences remain outside settings-share export"
   ],
   "activeChanged": false,
   "productionLoaderChanged": false,
