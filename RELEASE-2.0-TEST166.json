@@ -1,18 +1,18 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
-  "revision": "inventory-index-exchange-unlock-S-207",
+  "revision": "inventory-index-two-state-toggles-207-r2",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/inventory-207",
-  "sourceCommit": "c49330e36a2e03bfc6763b14dfe4489c192475d2",
-  "sourceBase": "ecea8f83f8f7d5a6c1e00c628ef7dabae515f7e0",
-  "sourceSHA256": "3a14e309991288cfd9fe89cf5064b4eb9213c2e7825837b46b87ed90a4ba2875",
+  "sourceCommit": "09a022f4aef3bcdc7afcad06b3e225dca7cb17c7",
+  "sourceBase": "c49330e36a2e03bfc6763b14dfe4489c192475d2",
+  "sourceSHA256": "79ee418e6963e5e7f93f16800e85368f48609b562261dfc1104f65e2b6073aea",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": true,
   "sourceLiteralEquivalent": true,
-  "bytes": 3335117,
-  "sha256": "dda847ae6667e93e67c97f8f8c27623b0608120bf46d44bffa37c2b550a91cd2",
-  "checks": 3833,
+  "bytes": 3323299,
+  "sha256": "5048b2613fc22779544f52079ede5b87fb1113d84efd1140e8f3218b49d30596",
+  "checks": 3875,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -425,13 +425,13 @@
     {
       "test": "shadow_index_destroy",
       "protected": false,
-      "checks": 78,
+      "checks": 85,
       "exitCode": 0
     },
     {
       "test": "shadow_index_destroy_ui",
       "protected": false,
-      "checks": 25,
+      "checks": 60,
       "exitCode": 0
     },
     {
@@ -457,7 +457,7 @@
   "bootstrapChecks": 19,
   "changes": [
     "Inventory navigation with Shadows, Weapons, Relics and Accessories inside Sell",
-    "Native Index Destroy ON/OFF and Lock ON/OFF by category",
+    "Two native Index toggle buttons per category with confirmed ON/OFF, PARTIAL and APPLYING states",
     "Direct duplicate-cleanup switch and separate preview",
     "Optional duplicate unlock limited to native rank S or lower, confirmed before sale",
     "Best copies, equipped items, favorites, loadouts and crafting reservations remain protected",
