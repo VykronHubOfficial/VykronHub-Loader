@@ -1,30 +1,29 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
-  "revision": "compact-mode-panels-blizzard-next-206-r2",
+  "revision": "inventory-index-exchange-unlock-S-207",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/mode-panels-206",
-  "sourceCommit": "ecea8f83f8f7d5a6c1e00c628ef7dabae515f7e0",
-  "sourceBase": "7bcd8ed5cb551c066d527f7c64aa03e35ab1c948",
-  "sourceSHA256": "e215b40c45811cce27d6da1d83c0c8a0cd8e88e4caf229c1149fe81a0cd7c01e",
+  "sourceBranch": "test/inventory-207",
+  "sourceCommit": "c49330e36a2e03bfc6763b14dfe4489c192475d2",
+  "sourceBase": "ecea8f83f8f7d5a6c1e00c628ef7dabae515f7e0",
+  "sourceSHA256": "3a14e309991288cfd9fe89cf5064b4eb9213c2e7825837b46b87ed90a4ba2875",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": true,
-  "protectedComposition": false,
   "sourceLiteralEquivalent": true,
-  "bytes": 3307936,
-  "sha256": "20fe6f32653d46c48a624262fed35d2a3b80c27e88f5e79cdd8f1b74cbe984e1",
-  "checks": 3569,
+  "bytes": 3335117,
+  "sha256": "dda847ae6667e93e67c97f8f8c27623b0608120bf46d44bffa37c2b550a91cd2",
+  "checks": 3833,
   "regression": [
     {
       "test": "duplicate_cleanup",
       "protected": false,
-      "checks": 731,
+      "checks": 755,
       "exitCode": 0
     },
     {
       "test": "duplicate_cleanup_ui",
       "protected": false,
-      "checks": 25,
+      "checks": 29,
       "exitCode": 0
     },
     {
@@ -186,7 +185,7 @@
     {
       "test": "duplicate_cleanup_ui",
       "protected": true,
-      "checks": 25,
+      "checks": 29,
       "exitCode": 0
     },
     {
@@ -422,50 +421,53 @@
       "protected": false,
       "checks": 32,
       "exitCode": 0
+    },
+    {
+      "test": "shadow_index_destroy",
+      "protected": false,
+      "checks": 78,
+      "exitCode": 0
+    },
+    {
+      "test": "shadow_index_destroy_ui",
+      "protected": false,
+      "checks": 25,
+      "exitCode": 0
+    },
+    {
+      "test": "event_buy_diagnostics",
+      "protected": false,
+      "checks": 37,
+      "exitCode": 0
+    },
+    {
+      "test": "buy_virtualization",
+      "protected": false,
+      "checks": 40,
+      "exitCode": 0
+    },
+    {
+      "test": "exchange207",
+      "protected": false,
+      "checks": 52,
+      "exitCode": 0
     }
   ],
   "literalChecks": 1,
   "bootstrapChecks": 19,
   "changes": [
-    "Compact black Gauntlet and Rift panels with native artwork, stat tiles and bordered controls",
-    "Mode panels above automation in portrait and responsive layouts",
-    "Auto Max green ON/red OFF, preserving theme colors and existing preferences",
-    "Single-caption Blizzard buttons and clean Gauntlet cards button without legacy emoji overlap",
-    "Blizzard Auto Replay owns repetition exclusively, waits for result opening and accepts native NEXT through the complete button event",
-    "One activation per valid result, respecting deadline, mode ownership, leadership and party readiness",
-    "Auto Gear Tomes holds new uses during Blizzard without changing saved enabled preference",
-    "Existing Gift no-TP, Boss Rush, floor rules and Teams behavior preserved"
+    "Inventory navigation with Shadows, Weapons, Relics and Accessories inside Sell",
+    "Native Index Destroy ON/OFF and Lock ON/OFF by category",
+    "Direct duplicate-cleanup switch and separate preview",
+    "Optional duplicate unlock limited to native rank S or lower, confirmed before sale",
+    "Best copies, equipped items, favorites, loadouts and crafting reservations remain protected",
+    "24 native Exchange offers audited; Exchange shortcut and payment material balances"
   ],
-  "liveQA": {
-    "protectedUIRuntimeStartup": true,
-    "finalPublishedLoaderStartup": "pending",
-    "nativeFullButtonProgression": [
-      [
-        5,
-        6
-      ],
-      [
-        21,
-        26
-      ],
-      [
-        39,
-        40
-      ],
-      [
-        40,
-        45
-      ]
-    ],
-    "exclusiveBlizzardRepeat": true,
-    "sameInstanceProgressionObserved": true,
-    "invalidNativeVoidResultsIgnored": true
-  },
   "validationGaps": [
-    "Physical mobile input, prolonged sessions and four-player Blizzard coordination remain unverified",
-    "Manual potion/equipment changes or potion expiration can still invalidate a run natively",
-    "Native NEXT requires native button signal activation support",
-    "Winter side-file preferences remain outside settings-share export"
+    "Physical mobile input and prolonged sessions remain unverified",
+    "No real inventory unlocked/deleted solely for TEST207 validation",
+    "Auxiliary duplicate cleanup preferences remain outside settings-share export",
+    "Event Altar reorganization remains separate pending work"
   ],
   "activeChanged": false,
   "productionLoaderChanged": false,
