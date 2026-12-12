@@ -1,19 +1,19 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
-  "revision": "compact-mode-panels-blizzard-next-206",
+  "revision": "compact-mode-panels-blizzard-next-206-r2",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/mode-panels-206",
-  "sourceCommit": "7bcd8ed5cb551c066d527f7c64aa03e35ab1c948",
-  "sourceBase": "34b831174dd6f18bc4d3a2662b39948bd0379e07",
-  "sourceSHA256": "09e8dac2069988f857693604ff54a0bec5e7e553d3ad12c018e6a07573fdc327",
+  "sourceCommit": "ecea8f83f8f7d5a6c1e00c628ef7dabae515f7e0",
+  "sourceBase": "7bcd8ed5cb551c066d527f7c64aa03e35ab1c948",
+  "sourceSHA256": "e215b40c45811cce27d6da1d83c0c8a0cd8e88e4caf229c1149fe81a0cd7c01e",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": true,
   "protectedComposition": false,
   "sourceLiteralEquivalent": true,
-  "bytes": 3314114,
-  "sha256": "5f80573d431a602a079f27c6b5b271c7e813dca0f571e05a7a151dbaba52d565",
-  "checks": 3567,
+  "bytes": 3307936,
+  "sha256": "20fe6f32653d46c48a624262fed35d2a3b80c27e88f5e79cdd8f1b74cbe984e1",
+  "checks": 3569,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -354,7 +354,7 @@
     {
       "test": "winter205",
       "protected": false,
-      "checks": 38,
+      "checks": 39,
       "exitCode": 0
     },
     {
@@ -414,7 +414,7 @@
     {
       "test": "winter_next206",
       "protected": false,
-      "checks": 11,
+      "checks": 12,
       "exitCode": 0
     },
     {
@@ -431,7 +431,7 @@
     "Mode panels above automation in portrait and responsive layouts",
     "Auto Max green ON/red OFF, preserving theme colors and existing preferences",
     "Single-caption Blizzard buttons and clean Gauntlet cards button without legacy emoji overlap",
-    "Blizzard Auto Replay accepts armed native NEXT through the complete button event",
+    "Blizzard Auto Replay owns repetition exclusively, waits for result opening and accepts native NEXT through the complete button event",
     "One activation per valid result, respecting deadline, mode ownership, leadership and party readiness",
     "Auto Gear Tomes holds new uses during Blizzard without changing saved enabled preference",
     "Existing Gift no-TP, Boss Rush, floor rules and Teams behavior preserved"
@@ -447,8 +447,17 @@
       [
         21,
         26
+      ],
+      [
+        39,
+        40
+      ],
+      [
+        40,
+        45
       ]
     ],
+    "exclusiveBlizzardRepeat": true,
     "sameInstanceProgressionObserved": true,
     "invalidNativeVoidResultsIgnored": true
   },
