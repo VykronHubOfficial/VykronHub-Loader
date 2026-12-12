@@ -1,23 +1,23 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
-  "revision": "gear-tome-compact-spacing-209-r2",
+  "revision": "relic-duplicate-unlock-through-SS-210",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/gear-tome-209",
-  "sourceCommit": "ed95847174aba263a29e488a65618e3bc73e0791",
-  "sourceBase": "155950a0a3750d8a5eac86d13c1a184c1633ae55",
-  "sourceSHA256": "e8daae01fc78da20f7457111d9637bbb6cbf02703f4cec8bad11872bf9e5a392",
+  "sourceBranch": "test/relic-ss-210",
+  "sourceCommit": "9c6bf188cbd6311e7e697b15e4c2a3c4f3323b94",
+  "sourceBase": "ed95847174aba263a29e488a65618e3bc73e0791",
+  "sourceSHA256": "e889c1544b0f947eb1375161b8d607311126673aed572aa1a4a66ccbdab2e23f",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": true,
   "sourceLiteralEquivalent": true,
-  "bytes": 3239360,
-  "sha256": "85ed3e9a417868e53248b8f89e33489b8f640e2f312d78afd397574b5d16d1b6",
-  "checks": 4277,
+  "bytes": 3244032,
+  "sha256": "9c90f78d4d4ad7e55bba1ee0d80879e9dcd35735fdd5c4282942d9c77457be12",
+  "checks": 4283,
   "regression": [
     {
       "test": "duplicate_cleanup",
       "protected": false,
-      "checks": 755,
+      "checks": 761,
       "exitCode": 0
     },
     {
@@ -486,7 +486,7 @@
   "literalChecks": 1,
   "bootstrapChecks": 19,
   "changes": [
-    "Approved black Gear Tome card with native tome asset and equipped accessory images/levels",
+    "Relic duplicate optional unlock cap increased from S to SS; SS+ remain excluded",
     "Live stock and EXP-per-tome tiles",
     "Explicit green ON/red OFF and minus/plus quantity with 1/10/100 presets",
     "Inventory-driven equipment strip without stock-refresh image recreation",
