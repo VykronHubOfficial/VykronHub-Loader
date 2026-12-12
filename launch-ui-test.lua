@@ -7,7 +7,7 @@ local E=getgenv();local Players=game:GetService("Players");local P=Players.Local
 while not P do task.wait();P=Players.LocalPlayer end
 local Http=game:GetService("HttpService")
 local dir="VykronHub/UI-test/Launcher/"
-local build="VYKRON-ARISE-FORGE-UI-TEST005"
+local build="VYKRON-ARISE-FORGE-UI-TEST006"
 local function readJson(path)local ok,v=pcall(function()return Http:JSONDecode(readfile(path))end);return ok and type(v)=="table"and v or nil end
 if resume then
  local profile=readJson("VykronHub/UI-test/"..P.UserId..".json")

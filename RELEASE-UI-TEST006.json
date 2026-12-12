@@ -1,0 +1,604 @@
+{
+  "build": "VYKRON-ARISE-FORGE-UI-TEST006",
+  "revision": "forge-ui-006",
+  "sourceRepository": "VykronHubOfficial/UI-test",
+  "sourceBranch": "main",
+  "sourceCommit": "860845c90a19692a0aa2ffa2d517ddd2fe6030d7",
+  "engineBase": "9c6bf188cbd6311e7e697b15e4c2a3c4f3323b94",
+  "sha256": "08f918fd475b5cbfede25758e473a6f544e197e5a32775709b6bd16edcade660",
+  "bytes": 3385029,
+  "licensed": true,
+  "preset": "Weak",
+  "protectedFullBuild": true,
+  "sourceLiteralEquivalent": true,
+  "checks": 4864,
+  "regression": [
+    {
+      "test": "duplicate_cleanup",
+      "protected": false,
+      "checks": 761,
+      "exitCode": 0
+    },
+    {
+      "test": "duplicate_cleanup_ui",
+      "protected": false,
+      "checks": 31,
+      "exitCode": 0
+    },
+    {
+      "test": "grind_index_completion",
+      "protected": false,
+      "checks": 19,
+      "exitCode": 0
+    },
+    {
+      "test": "grind_checkpoint_handoff",
+      "protected": false,
+      "checks": 13,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_pumpkin_movement",
+      "protected": false,
+      "checks": 10,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_pumpkin",
+      "protected": false,
+      "checks": 34,
+      "exitCode": 0
+    },
+    {
+      "test": "goals_catalog",
+      "protected": false,
+      "checks": 57,
+      "exitCode": 0
+    },
+    {
+      "test": "smart_grind_runtime",
+      "protected": false,
+      "checks": 54,
+      "exitCode": 0
+    },
+    {
+      "test": "collection",
+      "protected": false,
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_order",
+      "protected": false,
+      "checks": 19,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_persistence",
+      "protected": false,
+      "checks": 10,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_owned_ingredients",
+      "protected": false,
+      "checks": 17,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_ui",
+      "protected": false,
+      "checks": 34,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_material_current",
+      "protected": false,
+      "checks": 22,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_eligible_keys",
+      "protected": false,
+      "checks": 27,
+      "exitCode": 0
+    },
+    {
+      "test": "goals_presentation",
+      "protected": false,
+      "checks": 127,
+      "exitCode": 0
+    },
+    {
+      "test": "recurring_quests",
+      "protected": false,
+      "checks": 222,
+      "exitCode": 0
+    },
+    {
+      "test": "bank",
+      "protected": false,
+      "checks": 44,
+      "exitCode": 0
+    },
+    {
+      "test": "bank_ui",
+      "protected": false,
+      "checks": 16,
+      "exitCode": 0
+    },
+    {
+      "test": "target_priority_off",
+      "protected": false,
+      "checks": 13,
+      "exitCode": 0
+    },
+    {
+      "test": "checkpoint_target_visibility",
+      "protected": false,
+      "checks": 39,
+      "exitCode": 0
+    },
+    {
+      "test": "checkpoint_replay_ui",
+      "protected": false,
+      "checks": 52,
+      "exitCode": 0
+    },
+    {
+      "test": "free_movement",
+      "protected": false,
+      "checks": 9,
+      "exitCode": 0
+    },
+    {
+      "test": "native_mode_afk",
+      "protected": false,
+      "checks": 202,
+      "exitCode": 0
+    },
+    {
+      "test": "dodge_engine",
+      "protected": false,
+      "checks": 104,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_spawn_combat",
+      "protected": false,
+      "checks": 6,
+      "exitCode": 0
+    },
+    {
+      "test": "castle_floor_repeat",
+      "protected": false,
+      "checks": 35,
+      "exitCode": 0
+    },
+    {
+      "test": "quest_afk",
+      "protected": false,
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "duplicate_cleanup_ui",
+      "protected": true,
+      "checks": 31,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_eligible_keys",
+      "protected": true,
+      "checks": 29,
+      "exitCode": 0
+    },
+    {
+      "test": "collection_material_current",
+      "protected": true,
+      "checks": 24,
+      "exitCode": 0
+    },
+    {
+      "test": "settings_share",
+      "protected": true,
+      "checks": 89,
+      "exitCode": 0
+    },
+    {
+      "test": "bank_ui",
+      "protected": true,
+      "checks": 16,
+      "exitCode": 0
+    },
+    {
+      "test": "checkpoint_target_visibility",
+      "protected": true,
+      "checks": 39,
+      "exitCode": 0
+    },
+    {
+      "test": "event_craft",
+      "protected": false,
+      "checks": 66,
+      "exitCode": 0
+    },
+    {
+      "test": "event_craft_ui",
+      "protected": false,
+      "checks": 23,
+      "exitCode": 0
+    },
+    {
+      "test": "event_craft_ui",
+      "protected": true,
+      "checks": 23,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_target",
+      "protected": false,
+      "checks": 15,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_forge",
+      "protected": false,
+      "checks": 30,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_groups",
+      "protected": false,
+      "checks": 18,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_persistence",
+      "protected": false,
+      "checks": 11,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_teleport",
+      "protected": false,
+      "checks": 8,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_forge_ui",
+      "protected": false,
+      "checks": 25,
+      "exitCode": 0
+    },
+    {
+      "test": "spectral_forge_ui",
+      "protected": true,
+      "checks": 25,
+      "exitCode": 0
+    },
+    {
+      "test": "boss_only_free",
+      "protected": false,
+      "checks": 28,
+      "exitCode": 0
+    },
+    {
+      "test": "bossrush200",
+      "protected": false,
+      "checks": 40,
+      "exitCode": 0
+    },
+    {
+      "test": "bossrush200",
+      "protected": true,
+      "checks": 40,
+      "exitCode": 0
+    },
+    {
+      "test": "bossrush200_ui",
+      "protected": false,
+      "checks": 41,
+      "exitCode": 0
+    },
+    {
+      "test": "bossrush200_ui",
+      "protected": true,
+      "checks": 41,
+      "exitCode": 0
+    },
+    {
+      "test": "bossrush200_integration",
+      "protected": false,
+      "checks": 33,
+      "exitCode": 0
+    },
+    {
+      "test": "smart_achievements",
+      "protected": false,
+      "checks": 61,
+      "exitCode": 0
+    },
+    {
+      "test": "achievement_identity",
+      "protected": false,
+      "checks": 20,
+      "exitCode": 0
+    },
+    {
+      "test": "floor_rules202",
+      "protected": false,
+      "checks": 36,
+      "exitCode": 0
+    },
+    {
+      "test": "floor_rules202",
+      "protected": true,
+      "checks": 36,
+      "exitCode": 0
+    },
+    {
+      "test": "floor_rules202_ui",
+      "protected": false,
+      "checks": 50,
+      "exitCode": 0
+    },
+    {
+      "test": "floor_rules202_ui",
+      "protected": true,
+      "checks": 50,
+      "exitCode": 0
+    },
+    {
+      "test": "winter205",
+      "protected": false,
+      "checks": 39,
+      "exitCode": 0
+    },
+    {
+      "test": "winter205_ui",
+      "protected": false,
+      "checks": 24,
+      "exitCode": 0
+    },
+    {
+      "test": "winter205_ui",
+      "protected": true,
+      "checks": 24,
+      "exitCode": 0
+    },
+    {
+      "test": "dungeon_mode_grid",
+      "protected": false,
+      "checks": 114,
+      "exitCode": 0
+    },
+    {
+      "test": "party_play",
+      "protected": false,
+      "checks": 55,
+      "exitCode": 0
+    },
+    {
+      "test": "dungeon_party_cleanup",
+      "protected": false,
+      "checks": 30,
+      "exitCode": 0
+    },
+    {
+      "test": "gauntlet",
+      "protected": false,
+      "checks": 155,
+      "exitCode": 0
+    },
+    {
+      "test": "island_rift",
+      "protected": false,
+      "checks": 98,
+      "exitCode": 0
+    },
+    {
+      "test": "priority_drag_rift",
+      "protected": false,
+      "checks": 26,
+      "exitCode": 0
+    },
+    {
+      "test": "rift_continuation",
+      "protected": false,
+      "checks": 13,
+      "exitCode": 0
+    },
+    {
+      "test": "winter_next206",
+      "protected": false,
+      "checks": 12,
+      "exitCode": 0
+    },
+    {
+      "test": "gear_tome206",
+      "protected": false,
+      "checks": 32,
+      "exitCode": 0
+    },
+    {
+      "test": "shadow_index_destroy",
+      "protected": false,
+      "checks": 85,
+      "exitCode": 0
+    },
+    {
+      "test": "shadow_index_destroy_ui",
+      "protected": false,
+      "checks": 60,
+      "exitCode": 0
+    },
+    {
+      "test": "event_buy_diagnostics",
+      "protected": false,
+      "checks": 37,
+      "exitCode": 0
+    },
+    {
+      "test": "buy_virtualization",
+      "protected": false,
+      "checks": 40,
+      "exitCode": 0
+    },
+    {
+      "test": "exchange207",
+      "protected": false,
+      "checks": 52,
+      "exitCode": 0
+    },
+    {
+      "test": "events208",
+      "protected": false,
+      "checks": 34,
+      "exitCode": 0
+    },
+    {
+      "test": "events208",
+      "protected": true,
+      "checks": 24,
+      "exitCode": 0
+    },
+    {
+      "test": "shops208",
+      "protected": false,
+      "checks": 297,
+      "exitCode": 0
+    },
+    {
+      "test": "gear_tome209",
+      "protected": false,
+      "checks": 27,
+      "exitCode": 0
+    },
+    {
+      "test": "gear_tome209",
+      "protected": true,
+      "checks": 20,
+      "exitCode": 0
+    },
+    {
+      "test": "forge001",
+      "protected": false,
+      "checks": 24,
+      "exitCode": 0
+    },
+    {
+      "test": "forge001",
+      "protected": true,
+      "checks": 21,
+      "exitCode": 0
+    },
+    {
+      "test": "forge_namespace001",
+      "protected": false,
+      "checks": 7,
+      "exitCode": 0
+    },
+    {
+      "test": "forge002",
+      "protected": false,
+      "checks": 53,
+      "exitCode": 0
+    },
+    {
+      "test": "forge002",
+      "protected": true,
+      "checks": 50,
+      "exitCode": 0
+    },
+    {
+      "test": "rune_presets002",
+      "protected": false,
+      "checks": 25,
+      "exitCode": 0
+    },
+    {
+      "test": "rune_compatibility002_integration",
+      "protected": false,
+      "checks": 34,
+      "exitCode": 0
+    },
+    {
+      "test": "dungeon_runes_recovery",
+      "protected": false,
+      "checks": 29,
+      "exitCode": 0
+    },
+    {
+      "test": "hospital_runes",
+      "protected": false,
+      "checks": 8,
+      "exitCode": 0
+    },
+    {
+      "test": "forge_buttons003",
+      "protected": false,
+      "checks": 42,
+      "exitCode": 0
+    },
+    {
+      "test": "forge_buttons003",
+      "protected": true,
+      "checks": 39,
+      "exitCode": 0
+    },
+    {
+      "test": "forge_layout004",
+      "protected": false,
+      "checks": 43,
+      "exitCode": 0
+    },
+    {
+      "test": "forge_layout004",
+      "protected": true,
+      "checks": 40,
+      "exitCode": 0
+    },
+    {
+      "test": "forge_presentation005",
+      "protected": false,
+      "checks": 47,
+      "exitCode": 0
+    },
+    {
+      "test": "forge_presentation005",
+      "protected": true,
+      "checks": 44,
+      "exitCode": 0
+    },
+    {
+      "test": "forge_input006",
+      "protected": false,
+      "checks": 37,
+      "exitCode": 0
+    },
+    {
+      "test": "forge_input006",
+      "protected": true,
+      "checks": 34,
+      "exitCode": 0
+    }
+  ],
+  "profileNamespace": "VykronHub/UI-test/",
+  "activeChanged": false,
+  "regularTestChanged": false,
+  "productionLoaderChanged": false,
+  "changes": [
+    "Duplicate cleanup semantic ON/OFF green-red state; full-card navigation hit targets above decorative layers",
+    "Context-specific side menus and focused panels",
+    "All Hub themes and saved background opacity",
+    "Compact shop navigation and filters",
+    "Three rune presets replace Copy Last",
+    "Incompatible Rank Up runes are skipped without blocking other slots"
+  ],
+  "validationGaps": [
+    "Live licensed UI startup recorded after test publication",
+    "Screenshot fidelity, physical touch and extended play remain unverified",
+    "No purchases, deletes, unlocks or Bank transfers solely for UI validation"
+  ]
+}
