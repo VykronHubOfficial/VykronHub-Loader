@@ -1,18 +1,18 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
-  "revision": "winter-event-shops-spinview-archive-208",
+  "revision": "gear-tome-equipped-accessories-panel-209",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/events-208",
-  "sourceCommit": "c8a8301ed095997b4fea9e48444182955bbcc2a9",
-  "sourceBase": "09a022f4aef3bcdc7afcad06b3e225dca7cb17c7",
-  "sourceSHA256": "2d3d0c250fe9123152d6e17af69b40cda60ed353b95212142f6dec28bd32bfb3",
+  "sourceBranch": "test/gear-tome-209",
+  "sourceCommit": "155950a0a3750d8a5eac86d13c1a184c1633ae55",
+  "sourceBase": "c8a8301ed095997b4fea9e48444182955bbcc2a9",
+  "sourceSHA256": "b543d472df4a18104f719deefd7ac6ad128f416cae08742e817832cbc0ea16cf",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": true,
   "sourceLiteralEquivalent": true,
-  "bytes": 3223628,
-  "sha256": "06c4764928551fd091ec6a06a39d7842f1f0c8a4f106842db0ba18dc3eeb3eb5",
-  "checks": 4230,
+  "bytes": 3278542,
+  "sha256": "56fa6665592e5aed4711b67c3cb1dbb569f4692f180a7412e70d95b3ec178b3e",
+  "checks": 4271,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -469,23 +469,34 @@
       "protected": false,
       "checks": 297,
       "exitCode": 0
+    },
+    {
+      "test": "gear_tome209",
+      "protected": false,
+      "checks": 24,
+      "exitCode": 0
+    },
+    {
+      "test": "gear_tome209",
+      "protected": true,
+      "checks": 17,
+      "exitCode": 0
     }
   ],
   "literalChecks": 1,
   "bootstrapChecks": 19,
   "changes": [
-    "Archive legacy Pumpkin, Pumpkin King, Haunted Houses, Kamish and Kamish Summon controllers while retaining source",
-    "Frost Road and Yule Tree names and artwork from native season metadata",
-    "Explicit native background season for tree claims",
-    "Fresh native SpinView on every spin with receipt and animation guards",
-    "88 native Yule, Out of Season and Candy Shop offers audited",
-    "Event shop priority, Snowflake balances, shadow/skin categories and native skin ownership"
+    "Approved black Gear Tome card with native tome asset and equipped accessory images/levels",
+    "Live stock and EXP-per-tome tiles",
+    "Explicit green ON/red OFF and minus/plus quantity with 1/10/100 presets",
+    "Inventory-driven equipment strip without stock-refresh image recreation",
+    "Existing pending review, use engine, Blizzard hold and saved preferences preserved"
   ],
   "validationGaps": [
     "Physical mobile input and prolonged sessions remain unverified",
-    "New ready seasonal claim not observed yet",
-    "Final published loader and spin validation recorded after publication",
-    "Old unconfirmed archived summon receipts remain reserved for review"
+    "Screenshot capture unavailable in this session",
+    "Final licensed startup and real inventory snapshot recorded after publication",
+    "No Tome consumed solely for appearance validation"
   ],
   "activeChanged": false,
   "productionLoaderChanged": false,
