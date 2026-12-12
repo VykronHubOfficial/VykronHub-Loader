@@ -1,0 +1,9 @@
+# Arise — Vykron Hub Forge UI007
+
+Every page removes the sidebar and uses full width. Farm, Auto Claim and Misc show their actual category sections together rather than filtering one category per sidebar selection. Auto Claim rewards span the top, with other groups arranged below in two columns on wide windows. Farm panels pack into two columns. Catalogs retain their real details and in-content return links. Craft/Spectral Forge and Goals catalogs have in-content navigation. Sell/native category selectors, Bank inventory and shop filters remain intact. Orange Forge UI test subtitle is hidden. White panel outlines and rounded borders are stronger across visible surfaces; license and actual key timer remain unchanged.
+
+Private source UI-test/main. Public test VykronHub-Loader/test/ui-forge-001. Build python tools/build.py --compile <luau-compile.exe>; protect python tools/protect-winter205.py <luau-compile.exe>; verify python tools/verify-forge007.py; publish python tools/publish-forge007.py. Generated dist/script.lua, dist/script-ofuscado.lua; only the licensed Weak runtime is distributed as Arise.lua. Source src/ remains distinct from historical script.lua distribution.
+
+Delivery outputs/Arise-Forge-UI-007 contains artifact, manifest, tests, loader and this manual. Real license, test profile namespace, pending transaction protections and SS unlock limit preserved. Publisher verifies remote bytes and production refs. User separately authorized promotion to official after verification; official release has its own metadata and profile behavior. Physical mobile, extended gameplay and transaction flows remain unverified.
+
+Rollback test: UI006 immutable loader at https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/3cc9166b43330d5d244bb1550c80747ddb1989c0/loader-ui-test.lua . Close current Hub and preserve pending receipts.
