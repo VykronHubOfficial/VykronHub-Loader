@@ -1,18 +1,18 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/bank-191",
-  "sourceCommit": "95d6087bf08b8da29bf7f91b80684e6606280b65",
-  "sourceBase": "d293983734506de30bad6b4e3831b83baa664b9d",
-  "sourceSHA256": "f0a9ffed2cf719d19ab43fb7ee987b21efb336feb28146e9ae8ec458893ce694",
-  "revision": "boss-rush-readable-controls-internal-replay-201",
+  "sourceBranch": "test/dungeon-202",
+  "sourceCommit": "34523ac6799b143251d2851e96de1c2126a27866",
+  "sourceBase": "95d6087bf08b8da29bf7f91b80684e6606280b65",
+  "sourceSHA256": "9953dc6107cceb008b858e1616127224f05271b43a6ea750233bb2fa0d4696fa",
+  "revision": "floor-speed-columns-native-portal-next-room-202",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3384288,
-  "sha256": "a59db1872d5e420565f17a4137433710961e0b21b1af76b44ea19a9787936db9",
-  "checks": 2763,
+  "bytes": 3467217,
+  "sha256": "b34cb6a5cc157a7914b4ab51b57d8a0dfb510c65a26c796dbe207923459ba779",
+  "checks": 2899,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -95,13 +95,13 @@
     {
       "test": "collection_material_current",
       "protected": false,
-      "checks": 21,
+      "checks": 22,
       "exitCode": 0
     },
     {
       "test": "collection_eligible_keys",
       "protected": false,
-      "checks": 26,
+      "checks": 27,
       "exitCode": 0
     },
     {
@@ -191,13 +191,13 @@
     {
       "test": "collection_eligible_keys",
       "protected": true,
-      "checks": 28,
+      "checks": 29,
       "exitCode": 0
     },
     {
       "test": "collection_material_current",
       "protected": true,
-      "checks": 23,
+      "checks": 24,
       "exitCode": 0
     },
     {
@@ -325,6 +325,30 @@
       "protected": false,
       "checks": 20,
       "exitCode": 0
+    },
+    {
+      "test": "floor_rules202",
+      "protected": false,
+      "checks": 36,
+      "exitCode": 0
+    },
+    {
+      "test": "floor_rules202",
+      "protected": true,
+      "checks": 36,
+      "exitCode": 0
+    },
+    {
+      "test": "floor_rules202_ui",
+      "protected": false,
+      "checks": 30,
+      "exitCode": 0
+    },
+    {
+      "test": "floor_rules202_ui",
+      "protected": true,
+      "checks": 30,
+      "exitCode": 0
     }
   ],
   "sourceCompile": true,
@@ -334,26 +358,30 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "75cdfe1a0a58dbe22425828a9cfceae09efe67ce",
+  "previousTestEntry": "808fd11eb92c4c0a0c5f10d28d1148d5a3846136",
+  "baseSHA256": "a59db1872d5e420565f17a4137433710961e0b21b1af76b44ea19a9787936db9",
+  "addonSHA256": "6ff14ee0d7200de589de0934070d94770609f958bbc4bd7ca622beb0e0cdad30",
   "liveQA": {
-    "nativeControlsRead": true,
-    "protectedAddonLoaded": false,
-    "actualSpeedChangeValidated": false,
-    "paidReplayCycleValidated": false,
-    "scope": "Offline regression and source/protected UI checks before publication; live result recorded after immutable loader validation."
+    "localAddonInstalled": true,
+    "nativeNextRoomConfirmed": true,
+    "nativeAFKMasterConfirmed": true,
+    "nativeRoomAdvanceObserved": true,
+    "localCastleLayoutValidated": false,
+    "protectedLoaderValidated": false,
+    "scope": "GuihDadesz: actual native room changes and character movement; castle UI verified by source/protected offline UI tests."
   },
   "validationGaps": [
-    "Full live paid native restart and physical mobile validation pending at publication",
-    "Earlier Bank/craft/sale validation gaps remain"
+    "Physical mobile input and complete real castle speed/exit runs not validated",
+    "New floor-rule side file is not included in settings-share export",
+    "Prior unrelated Bank/craft/sale validation gaps remain"
   ],
   "changes": [
-    "Readable colored Auto Speed ON/OFF and four speed surfaces above angular skin",
-    "Difficulty indicator remains in its own title band",
-    "Untimed native reset offers remain valid until native acknowledgement",
-    "Active Boss Rush Auto Replay blocks automatic exit and re-entry fallback",
-    "Same-instance unsent native offers survive test reload without duplicate paid dispatch",
-    "Smart Achievements repeats the same unfinished Boss Rush goal internally, including its temporary repeatGems=false lease",
-    "Completed achievements return to the original queue for required difficulty changes",
-    "Active runtime, licenses and other games preserved"
+    "Per-native-speed start/speed/exit columns beneath Mode",
+    "Zero disables each floor field",
+    "Legacy mode automation hidden without duplicate controls",
+    "Account-scoped confirmed saves and legacy rule migration",
+    "Native Portal Dungeon Next Room and AFK master lease with restoration",
+    "Native Dungeon as well as legacy InDungeon context supported",
+    "Existing Boss Rush201 protected base and real license preserved"
   ]
 }
