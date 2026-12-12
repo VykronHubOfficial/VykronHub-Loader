@@ -1,18 +1,18 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
-  "revision": "inventory-index-two-state-toggles-207-r2",
+  "revision": "winter-event-shops-spinview-archive-208",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
-  "sourceBranch": "test/inventory-207",
-  "sourceCommit": "09a022f4aef3bcdc7afcad06b3e225dca7cb17c7",
-  "sourceBase": "c49330e36a2e03bfc6763b14dfe4489c192475d2",
-  "sourceSHA256": "79ee418e6963e5e7f93f16800e85368f48609b562261dfc1104f65e2b6073aea",
+  "sourceBranch": "test/events-208",
+  "sourceCommit": "c8a8301ed095997b4fea9e48444182955bbcc2a9",
+  "sourceBase": "09a022f4aef3bcdc7afcad06b3e225dca7cb17c7",
+  "sourceSHA256": "2d3d0c250fe9123152d6e17af69b40cda60ed353b95212142f6dec28bd32bfb3",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": true,
   "sourceLiteralEquivalent": true,
-  "bytes": 3323299,
-  "sha256": "5048b2613fc22779544f52079ede5b87fb1113d84efd1140e8f3218b49d30596",
-  "checks": 3875,
+  "bytes": 3223628,
+  "sha256": "06c4764928551fd091ec6a06a39d7842f1f0c8a4f106842db0ba18dc3eeb3eb5",
+  "checks": 4230,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -451,23 +451,41 @@
       "protected": false,
       "checks": 52,
       "exitCode": 0
+    },
+    {
+      "test": "events208",
+      "protected": false,
+      "checks": 34,
+      "exitCode": 0
+    },
+    {
+      "test": "events208",
+      "protected": true,
+      "checks": 24,
+      "exitCode": 0
+    },
+    {
+      "test": "shops208",
+      "protected": false,
+      "checks": 297,
+      "exitCode": 0
     }
   ],
   "literalChecks": 1,
   "bootstrapChecks": 19,
   "changes": [
-    "Inventory navigation with Shadows, Weapons, Relics and Accessories inside Sell",
-    "Two native Index toggle buttons per category with confirmed ON/OFF, PARTIAL and APPLYING states",
-    "Direct duplicate-cleanup switch and separate preview",
-    "Optional duplicate unlock limited to native rank S or lower, confirmed before sale",
-    "Best copies, equipped items, favorites, loadouts and crafting reservations remain protected",
-    "24 native Exchange offers audited; Exchange shortcut and payment material balances"
+    "Archive legacy Pumpkin, Pumpkin King, Haunted Houses, Kamish and Kamish Summon controllers while retaining source",
+    "Frost Road and Yule Tree names and artwork from native season metadata",
+    "Explicit native background season for tree claims",
+    "Fresh native SpinView on every spin with receipt and animation guards",
+    "88 native Yule, Out of Season and Candy Shop offers audited",
+    "Event shop priority, Snowflake balances, shadow/skin categories and native skin ownership"
   ],
   "validationGaps": [
     "Physical mobile input and prolonged sessions remain unverified",
-    "No real inventory unlocked/deleted solely for TEST207 validation",
-    "Auxiliary duplicate cleanup preferences remain outside settings-share export",
-    "Event Altar reorganization remains separate pending work"
+    "New ready seasonal claim not observed yet",
+    "Final published loader and spin validation recorded after publication",
+    "Old unconfirmed archived summon receipts remain reserved for review"
   ],
   "activeChanged": false,
   "productionLoaderChanged": false,
