@@ -9,9 +9,9 @@ local function case(kind,resume)
  local E={};local calls={auth=0,starter=0,normal=0};local texts={};local profile={autoExecute=kind~='disabled'};local marker={userId=42,armed=kind~='stopped',expires=1000};local meta={build=build,bytes=200,sha256=string.rep('a',64)}
  local clock=0;local player={UserId=42};local count=0;local keyGui={Enabled=false}
  local function good()return true end
- if kind=='force'then E.__VykronTest166Force=true end
+ if kind=='force'then E.__VykronForgeForce=true end
  if kind=='already'or kind=='force'then E.__VykronHubLicense={isValid=good};E.__VykronHub={state={build=build}}end
- if kind=='duplicate'then E.__VykronTest166Launching='JOB'end
+ if kind=='duplicate'then E.__VykronForgeLaunching='JOB'end
  local Players={LocalPlayer=kind=='early'and nil or player}
  local scope={getgenv=function()return E end,
  game={GameId=7074860883,JobId='JOB',IsLoaded=function()return true end,GetService=function(_,name)if name=='Players'then return Players elseif name=='HttpService'then return {JSONDecode=function(_,x)return texts[x]end}else return {SetCore=function()end}end end},
@@ -21,7 +21,7 @@ local function case(kind,resume)
   if path:find('Auth-',1,true)then return function()
    calls.auth+=1
    if kind=='denied'then E.__VykronHubLicense={active=false,isValid=function()return false end};keyGui.Enabled=true;return end
-   check(E.__VykronHubTestStartup.hubId=='arise','test scoped before authentication')
+   check(E.__VykronForgeStartup.hubId=='arise','test scoped before authentication')
    E.__VykronHubLicense={active=true,ready=true,isValid=good};E.__VykronHub={state={build=build}}
   end elseif path:find('Iniciar-',1,true)then return function()calls.starter+=1;check(E.__VykronHubLicense:isValid(),'starter requires a valid session')end
   elseif path:find('/Loader.luau',1,true)then return function()calls.normal+=1 end end
@@ -32,12 +32,12 @@ local function case(kind,resume)
  setmetatable(scope,{__index=getfenv()});local f=assert(loadstring(launcher));setfenv(f,scope);local ok=pcall(f,resume)
  return calls,E,ok,keyGui
 end
-for _,kind in ipairs({'first','early','force'})do local c,e,ok=case(kind,true);check(ok and c.auth==1 and c.starter==1 and c.normal==0,'direct authenticated resume never starts production Hub: '..kind);check(e.__VykronHubTestStartup==nil and e.__VykronTest166Launching==nil,'startup context cleaned after success')end
+for _,kind in ipairs({'first','early','force'})do local c,e,ok=case(kind,true);check(ok and c.auth==1 and c.starter==1 and c.normal==0,'direct authenticated resume never starts production Hub: '..kind);check(e.__VykronForgeStartup==nil and e.__VykronForgeLaunching==nil,'startup context cleaned after success')end
 local c,e,ok=case('already',false);check(ok and c.auth==0 and c.starter==1,'same current licensed build only rearms, without a second Hub')
 c,e,ok=case('disabled',true);check(ok and c.auth==0 and c.starter==0,'Auto Execute OFF respected')
 c,e,ok=case('stopped',true);check(ok and c.auth==0 and c.normal==1,'disarmed test returns to ordinary authenticated loader')
 c,e,ok=case('duplicate',true);check(ok and c.auth==0 and c.starter==0,'duplicate queued starts coalesce')
-c,e,ok,gui=case('denied',true);check(not ok and c.starter==0 and gui.Enabled,'license rejection never starts test and keeps error visible');check(e.__VykronHubTestStartup==nil and e.__VykronTest166Launching==nil,'failed start can be retried cleanly')
+c,e,ok,gui=case('denied',true);check(not ok and c.starter==0 and gui.Enabled,'license rejection never starts test and keeps error visible');check(e.__VykronForgeStartup==nil and e.__VykronForgeLaunching==nil,'failed start can be retried cleanly')
 print('PASS '..n..' direct-start, early-player, quiet-resume and license gating checks')
 """
 program='local launcher=[==============['+launcher+']==============]\n'+code

@@ -1158,7 +1158,7 @@ local function launch(key, automatic)
         c:stop(problem(reply, "Nao foi possivel validar. Verifique o servidor e tente novamente."))
         busy = false return
     end
-    local testRuntime,testProblem=Policy.testRuntime(env.__VykronHubTestStartup,player.UserId,game.GameId,c.hubId)
+    local testRuntime,testProblem=Policy.testRuntime(env.__VykronForgeStartup,player.UserId,game.GameId,c.hubId)
     if testProblem then c:stop(testProblem);busy=false;return end
     if not testRuntime then c:stop("Forge test startup context missing");busy=false;return end
     local function bindOriginal()

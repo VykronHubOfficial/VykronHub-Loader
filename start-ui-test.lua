@@ -7,7 +7,7 @@ local marker="VykronHub/UI-test/Launcher/QuestTest-TEST166-"..P.UserId..".json"
 assert(E.__VykronHubLicense and E.__VykronHubLicense:isValid(),"Valide a licença pelo loader de teste.")
 local h=assert(E.__VykronHub)
 assert(h.state.build==build,"A versão nova precisa iniciar diretamente pelo loader de teste.")
-if type(E.VykronCraftTestStop)=="function"then E.VykronCraftTestStop()end
+if type(E.VykronForgeTestStop)=="function"then E.VykronForgeTestStop()end
 for version=142,165 do
  local path="VykronHub/UI-test/Launcher/QuestTest-TEST"..version.."-"..P.UserId..".json"
  local ok,v=pcall(function()return Http:JSONDecode(readfile(path))end)
@@ -31,7 +31,7 @@ assert(loadstring(readfile("VykronHub/UI-test/Launcher/Launch-arise-166.lua")))(
 ]====]
 writefile("VykronHub/UI-test/AutoExecute.luau",auto)
 local conn=P.OnTeleport:Connect(function(phase)if phase==Enum.TeleportState.Started then pcall(checkpoint)end end)
-E.VykronCraftTestStop=function()
+E.VykronForgeTestStop=function()
  stopped=true;conn:Disconnect()
  pcall(writefile,marker,Http:JSONEncode({userId=P.UserId,armed=false,build=build}))
  pcall(function()
@@ -40,7 +40,7 @@ E.VykronCraftTestStop=function()
  end)
 end
 local queue=queue_on_teleport or queueonteleport or(syn and syn.queue_on_teleport)
-if type(queue)=="function"and E.__VykronCraftTestQueued~=build then
- local ok=pcall(queue,auto);if ok then E.__VykronCraftTestQueued=build end
+if type(queue)=="function"and E.__VykronForgeQueued~=build then
+ local ok=pcall(queue,auto);if ok then E.__VykronForgeQueued=build end
 end
 print("[VykronHub TEST166] New Hub started directly; licensed quiet teleport continuation armed.")
