@@ -1,18 +1,18 @@
 {
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
-  "revision": "gear-tome-equipped-accessories-panel-209",
+  "revision": "gear-tome-compact-spacing-209-r2",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/gear-tome-209",
-  "sourceCommit": "155950a0a3750d8a5eac86d13c1a184c1633ae55",
-  "sourceBase": "c8a8301ed095997b4fea9e48444182955bbcc2a9",
-  "sourceSHA256": "b543d472df4a18104f719deefd7ac6ad128f416cae08742e817832cbc0ea16cf",
+  "sourceCommit": "ed95847174aba263a29e488a65618e3bc73e0791",
+  "sourceBase": "155950a0a3750d8a5eac86d13c1a184c1633ae55",
+  "sourceSHA256": "e8daae01fc78da20f7457111d9637bbb6cbf02703f4cec8bad11872bf9e5a392",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": true,
   "sourceLiteralEquivalent": true,
-  "bytes": 3278542,
-  "sha256": "56fa6665592e5aed4711b67c3cb1dbb569f4692f180a7412e70d95b3ec178b3e",
-  "checks": 4271,
+  "bytes": 3239360,
+  "sha256": "85ed3e9a417868e53248b8f89e33489b8f640e2f312d78afd397574b5d16d1b6",
+  "checks": 4277,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -473,13 +473,13 @@
     {
       "test": "gear_tome209",
       "protected": false,
-      "checks": 24,
+      "checks": 27,
       "exitCode": 0
     },
     {
       "test": "gear_tome209",
       "protected": true,
-      "checks": 17,
+      "checks": 20,
       "exitCode": 0
     }
   ],
