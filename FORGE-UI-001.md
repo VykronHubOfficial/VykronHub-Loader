@@ -30,3 +30,7 @@ Meaningful checks cover actual native inventory grouping, equipment/lock metadat
 Use only the separate Forge test loadstring supplied in the release. Close the old Hub before changing versions. Test account settings are independent; importing active profiles is deliberately not automatic. To leave the experiment, close the Forge Hub and run the usual production loader. Keep pending test transaction receipts; stop relevant automation and let acknowledgements settle before switching. Runtime rollback uses the prior immutable UI-test entry through a new commit on the UI-test distribution branch; no force pushes and no production rollback are needed.
 
 Roblox UI references used: https://create.roblox.com/docs/ui/position-and-size and https://create.roblox.com/docs/ui/size-modifiers .
+
+## Protected-runtime namespace correction
+
+The namespace is constructed as the explicit environment inherited by the existing licensed original-source adapter, before nested Hub compilation. It is not applied by changing the obfuscator wrapper environment. The Weak runtime test asserts that the test profile exists and the production account profile is never created/overwritten. The engine build ID is VYKRON-ARISE-FORGE-UI-TEST001, so the launcher cannot confuse an active210 window with Forge. The Forge authentication copy requires a scoped test runtime and stores its continuation files separately; authorization and key storage remain normal.
