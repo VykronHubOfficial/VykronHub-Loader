@@ -1,0 +1,13 @@
+# Arise — Vykron Hub TEST204 / Active204
+
+Fixes visible flicker in Teams starting floor/current team/status. The licensed base's one-second UI dispatcher still ran the earlier geometry, while the later presentation refreshed separately every half second. Render-frame observation reproduced two different positions. Finishing each periodic, navigation, direct utility and language dispatcher synchronously with the current layout prevents the old geometry from reaching the next rendered frame. Styling also avoids temporarily recoloring status text as ordinary white labels. Pending numeric input, team selections and automation preferences remain unchanged.
+
+Source: `VykronHubOfficial/vykron-script-modular`, `test/dungeon-202` and approved `main`, current `src/` separate from historical `script.lua/archive`. Changed logic is in `src/ui/dungeon-look203.lua`; the existing name is retained for the shared look module. Regression tests reproduce the old failure and verify periodic/direct/navigation/language updates, pending input and compact layout in modes without a floor.
+
+Build: `python -X utf8 tools/build.py --compile <luau-compile.exe>`. Compose: `python -X utf8 tools/compose-dungeon202.py --base <verified TEST201 Arise.lua>`. The exact TEST201 licensed base and Weak obfuscation remain in use; generated `dist/script-ofuscado.lua` becomes test/active `Arise.lua`. Validate with `python -X utf8 tools/verify-dungeon202.py --previous-proof <TEST203 TESTS.json> --output <TEST204 TESTS.json>`, test bootstrap and immutable remote-byte/hash checks. Never publish an unlicensed local build.
+
+Distribution: test `VykronHubOfficial/VykronHub-Loader`, `test-arise-166`; active `VykronHubOfficial/script.lua`, `main`. Promote the exact verified test runtime, changing only Arise runtime/metadata/documentation and private source main. Preserve production loader, other game updates and the real license flow.
+
+Manual update: fetch source, build/compose/test, publish runtime plus manifest to test, verify immutable bytes, and pin `loader-arise-166.lua`. After active promotion, close/rejoin or run the normal production loader. Exact commits, hash, frame-sampling observations and completed checks are recorded in RELEASE204.json. Physical mobile input and earlier full castle speed/exit validation gaps remain; this change is UI-only.
+
+Rollback: use immutable TEST203 entry `6caf6f2a27ae74e6a15e1ce0618c77a2c40ac94b/loader-arise-166.lua` or restore the previous active Arise.lua through a new commit limited to Arise files. Keep saved rule/journal files; close the current Hub while connected so native settings can restore. Do not rewrite shared history or replace other game files.

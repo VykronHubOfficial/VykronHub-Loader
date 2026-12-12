@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/dungeon-202",
-  "sourceCommit": "2c95b302a403112ce7afc3e13335f899dfbc8119",
-  "sourceBase": "e5c35a363c2ef7b534bb6dda9a9a045c4bf9c7af",
-  "sourceSHA256": "a2ea465921ce7ae62bbf4538f006148a4aa97e465223c374ee9866ad79056d36",
-  "revision": "black-editor-and-single-teams-section-203",
+  "sourceCommit": "5582d717aca63fb00ffed58dae88e8e8797f7d06",
+  "sourceBase": "2c95b302a403112ce7afc3e13335f899dfbc8119",
+  "sourceSHA256": "16b5deb8170352892e1a1bfb99db244f2dd36f9cf74ca253b909ffdfbec8690a",
+  "revision": "stable-teams-refresh-no-flicker-204",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3489308,
-  "sha256": "ed8aebfe2107cc5d9a50b1bd634cc7c31d8d5b4f0d1541a57366cf2c35511d6a",
-  "checks": 2917,
+  "bytes": 3493266,
+  "sha256": "7c3db4f311a3597b5d644570e45b8467e830e133a89d166c01ef25966755ee2c",
+  "checks": 2939,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -341,13 +341,13 @@
     {
       "test": "floor_rules202_ui",
       "protected": false,
-      "checks": 39,
+      "checks": 50,
       "exitCode": 0
     },
     {
       "test": "floor_rules202_ui",
       "protected": true,
-      "checks": 39,
+      "checks": 50,
       "exitCode": 0
     }
   ],
@@ -358,17 +358,18 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "c9467ba9c2474d50b922715afbcfd77fdb6151ba",
+  "previousTestEntry": "6caf6f2a27ae74e6a15e1ce0618c77a2c40ac94b",
   "baseSHA256": "a59db1872d5e420565f17a4137433710961e0b21b1af76b44ea19a9787936db9",
-  "addonSHA256": "bf1a94ec1e2df16948daa88514b38050b71a1ae1b477ddf56a024f81c1f53d5e",
+  "addonSHA256": "96c373bc0c5d70a5fdb0ef278b84292cfe19a807278a170fa0c4605694e1aeb1",
   "liveQA": {
-    "localAddonInstalled": true,
-    "nativeNextRoomConfirmed": true,
-    "nativeAFKMasterConfirmed": true,
-    "nativeRoomAdvanceObserved": true,
-    "localCastleLayoutValidated": false,
+    "beforeFrameSample": {
+      "frames": 227,
+      "positions": 2
+    },
+    "sourceAddonInstalled": true,
     "protectedLoaderValidated": false,
-    "scope": "GuihDadesz: actual native room changes and character movement; castle UI verified by source/protected offline UI tests."
+    "protectedTeamsStable": false,
+    "scope": "Teams frame geometry and colors sampled before/after the UI-only fix."
   },
   "validationGaps": [
     "Physical mobile input and complete real castle speed/exit runs not validated",
@@ -376,6 +377,9 @@
     "Prior unrelated Bank/craft/sale validation gaps remain"
   ],
   "changes": [
+    "Synchronous layout finalization after periodic, direct, navigation and language refreshes",
+    "Regression reproduces formerly flashing Teams geometry",
+    "Pending numeric input and saved preferences retained",
     "Black protected editor surfaces, neutral inactive controls and cyan selected controls",
     "Sliders, gauge and Teams image assets",
     "One Teams section with aligned A/B key/time rows and separate starting floor",
