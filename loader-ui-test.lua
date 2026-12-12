@@ -3,11 +3,11 @@ assert(game.GameId==7074860883,"UI-test is for Arise")
 local E=getgenv();E.__VykronForgeTest=true
 E.__VykronForgeEntry="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/ui-forge-001/loader-ui-test.lua"
 local Http=game:GetService("HttpService")
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/4b01feb18d3e8df1b7ac09bb3fa192fc55ece35b/"
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/d6bbdb7afc83546265696cf7ad94e616064b2fee/"
 local dir="VykronHub/UI-test/Launcher/"
 for _,p in ipairs({"VykronHub","VykronHub/UI-test","VykronHub/UI-test/Launcher"})do pcall(makefolder,p)end
-local raw=game:HttpGet(base.."RELEASE-UI-TEST002.json");local meta=Http:JSONDecode(raw)
-assert(meta.revision=="forge-ui-002"and meta.licensed==true,"Invalid UI-test manifest")
+local raw=game:HttpGet(base.."RELEASE-UI-TEST003.json");local meta=Http:JSONDecode(raw)
+assert(meta.revision=="forge-ui-003"and meta.licensed==true,"Invalid UI-test manifest")
 local runtime=game:HttpGet(base.."Arise.lua")
 assert(#runtime==meta.bytes and runtime:find(meta.build,1,true)and runtime:find("-- STUDYHUB-LICENSED-1",1,true),"Incomplete UI-test runtime")
 writefile(dir.."Arise-2.0-test166.lua",runtime);writefile(dir.."Release-arise-166.json",raw)
