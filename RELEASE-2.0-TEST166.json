@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/dungeon-202",
-  "sourceCommit": "e5c35a363c2ef7b534bb6dda9a9a045c4bf9c7af",
-  "sourceBase": "34523ac6799b143251d2851e96de1c2126a27866",
-  "sourceSHA256": "09fe8749179d349a13fe76793d1aa81c75911c64821f311da8eeddd5693ef598",
+  "sourceCommit": "2c95b302a403112ce7afc3e13335f899dfbc8119",
+  "sourceBase": "e5c35a363c2ef7b534bb6dda9a9a045c4bf9c7af",
+  "sourceSHA256": "a2ea465921ce7ae62bbf4538f006148a4aa97e465223c374ee9866ad79056d36",
   "revision": "black-editor-and-single-teams-section-203",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3490770,
-  "sha256": "318e304fc3e7ebb14fb9fb9491c1e659d81844a2e3875cb609e18ee37ad81d21",
-  "checks": 2915,
+  "bytes": 3489308,
+  "sha256": "ed8aebfe2107cc5d9a50b1bd634cc7c31d8d5b4f0d1541a57366cf2c35511d6a",
+  "checks": 2917,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -341,13 +341,13 @@
     {
       "test": "floor_rules202_ui",
       "protected": false,
-      "checks": 38,
+      "checks": 39,
       "exitCode": 0
     },
     {
       "test": "floor_rules202_ui",
       "protected": true,
-      "checks": 38,
+      "checks": 39,
       "exitCode": 0
     }
   ],
@@ -358,9 +358,9 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "f4b9f70a47f158570104855b08c76a44f712d976",
+  "previousTestEntry": "c9467ba9c2474d50b922715afbcfd77fdb6151ba",
   "baseSHA256": "a59db1872d5e420565f17a4137433710961e0b21b1af76b44ea19a9787936db9",
-  "addonSHA256": "7866423f73b95b5287786f051041f15821dde7bb75a6c8c6b7a6e8c2f786381c",
+  "addonSHA256": "bf1a94ec1e2df16948daa88514b38050b71a1ae1b477ddf56a024f81c1f53d5e",
   "liveQA": {
     "localAddonInstalled": true,
     "nativeNextRoomConfirmed": true,
