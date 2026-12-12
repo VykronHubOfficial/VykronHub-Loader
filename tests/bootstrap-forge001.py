@@ -4,7 +4,7 @@ root=Path(__file__).resolve().parent.parent
 launcher=(root/'launch-ui-test.lua').read_text(encoding='utf-8')
 code=r"""
 local n=0;local function check(v,m)assert(v,m);n+=1 end
-local build='VYKRON-ARISE-FORGE-UI-TEST002'
+local build='VYKRON-ARISE-FORGE-UI-TEST003'
 local function case(kind,resume)
  local E={};local calls={auth=0,starter=0,normal=0};local texts={};local profile={autoExecute=kind~='disabled'};local marker={userId=42,armed=kind~='stopped',expires=1000};local meta={build=build,bytes=200,sha256=string.rep('a',64)}
  local clock=0;local player={UserId=42};local count=0;local keyGui={Enabled=false}
