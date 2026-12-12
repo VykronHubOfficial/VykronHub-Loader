@@ -2,17 +2,17 @@
   "build": "VYKRON-STARTUP-GRIND-2.0-TEST166-20261206",
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/dungeon-202",
-  "sourceCommit": "34523ac6799b143251d2851e96de1c2126a27866",
-  "sourceBase": "95d6087bf08b8da29bf7f91b80684e6606280b65",
-  "sourceSHA256": "9953dc6107cceb008b858e1616127224f05271b43a6ea750233bb2fa0d4696fa",
-  "revision": "floor-speed-columns-native-portal-next-room-202",
+  "sourceCommit": "e5c35a363c2ef7b534bb6dda9a9a045c4bf9c7af",
+  "sourceBase": "34523ac6799b143251d2851e96de1c2126a27866",
+  "sourceSHA256": "09fe8749179d349a13fe76793d1aa81c75911c64821f311da8eeddd5693ef598",
+  "revision": "black-editor-and-single-teams-section-203",
   "preset": "Weak",
   "licensed": true,
   "protectedFullBuild": false,
   "protectedComposition": true,
-  "bytes": 3467217,
-  "sha256": "b34cb6a5cc157a7914b4ab51b57d8a0dfb510c65a26c796dbe207923459ba779",
-  "checks": 2899,
+  "bytes": 3490770,
+  "sha256": "318e304fc3e7ebb14fb9fb9491c1e659d81844a2e3875cb609e18ee37ad81d21",
+  "checks": 2915,
   "regression": [
     {
       "test": "duplicate_cleanup",
@@ -341,13 +341,13 @@
     {
       "test": "floor_rules202_ui",
       "protected": false,
-      "checks": 30,
+      "checks": 38,
       "exitCode": 0
     },
     {
       "test": "floor_rules202_ui",
       "protected": true,
-      "checks": 30,
+      "checks": 38,
       "exitCode": 0
     }
   ],
@@ -358,9 +358,9 @@
   "loaderRevision": "FAST174",
   "loaderSourceBranch": "test/loader-fast-174",
   "loaderSourceCommit": "16ca1d17b7f35239404e66c3c1b0a19878c66237",
-  "previousTestEntry": "808fd11eb92c4c0a0c5f10d28d1148d5a3846136",
+  "previousTestEntry": "f4b9f70a47f158570104855b08c76a44f712d976",
   "baseSHA256": "a59db1872d5e420565f17a4137433710961e0b21b1af76b44ea19a9787936db9",
-  "addonSHA256": "6ff14ee0d7200de589de0934070d94770609f958bbc4bd7ca622beb0e0cdad30",
+  "addonSHA256": "7866423f73b95b5287786f051041f15821dde7bb75a6c8c6b7a6e8c2f786381c",
   "liveQA": {
     "localAddonInstalled": true,
     "nativeNextRoomConfirmed": true,
@@ -376,6 +376,9 @@
     "Prior unrelated Bank/craft/sale validation gaps remain"
   ],
   "changes": [
+    "Black protected editor surfaces, neutral inactive controls and cyan selected controls",
+    "Sliders, gauge and Teams image assets",
+    "One Teams section with aligned A/B key/time rows and separate starting floor",
     "Per-native-speed start/speed/exit columns beneath Mode",
     "Zero disables each floor field",
     "Legacy mode automation hidden without duplicate controls",

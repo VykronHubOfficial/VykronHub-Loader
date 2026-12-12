@@ -1,0 +1,15 @@
+# Arise — Vykron Hub TEST203 / Active203
+
+The floor editor now uses an explicit black background, dark fields, white text, neutral inactive controls and subtle cyan selected controls. A Lucide sliders image replaces the text glyph; a gauge image marks the editor heading. Colors are protected from palette remapping, including the former gray-surface/dark-text failure. Existing native speeds, saved rules, zero behavior and Portal Next Room remain unchanged.
+
+Utilities is presented as one Teams section. The duplicate nested header is hidden. A/B, key bindings and active time are aligned in taller rows; the starting floor and status have separate space. The original team-switch handlers, enabled state, key selection, times and saved starting floor are retained. This is a presentation change and does not enable or disable automations.
+
+Source: `VykronHubOfficial/vykron-script-modular`, `test/dungeon-202`; active promotion is explicitly authorized. Current modular `src/` is separate from historical `script.lua/archive`. Build `python -X utf8 tools/build.py --compile <luau-compile.exe>`; compose `python -X utf8 tools/compose-dungeon202.py --base <verified TEST201 Arise.lua>`. The exact licensed TEST201 base and Weak obfuscation remain in use. Generated `dist/script-ofuscado.lua` becomes test/active `Arise.lua`; no unlicensed local build is published.
+
+Validation: `python -X utf8 tools/verify-dungeon202.py --previous-proof <TEST202 TESTS.json> --output <TEST203 TESTS.json>`, then test bootstrap. UI regression explicitly checks black surfaces, readable fields, neutral inactive speed controls, image asset, one Teams heading, removal of the nested heading and preservation across palette changes. Previously validated floor/native-Portal behavior is retained. Physical mobile input and complete real castle speed/exit runs remain unverified.
+
+Test distribution: `VykronHubOfficial/VykronHub-Loader`, `test-arise-166`. Active runtime: `VykronHubOfficial/script.lua`, `main`. Publish only Arise.lua and its release documentation/metadata; preserve other game changes and the production loader. Verify immutable test bytes/hash before promotion; promote the exact same tested artifact. Existing license validation is preserved.
+
+Manual update: fetch the private source branch, build/compose/test, publish runtime and manifest to test, verify immutable remote bytes and pin `loader-arise-166.lua`. After approved promotion, rejoin or close the previous Hub and run the normal production loader. Release metadata records exact source, bundle and active commits/hashes. See the previous DUNGEON-202 guide for account rule/journal files and native-setting restoration.
+
+Rollback: use immutable TEST202 entry `f4b9f70a47f158570104855b08c76a44f712d976/loader-arise-166.lua` or restore the previous active Arise.lua through a new commit. Keep other games intact and do not rewrite shared history. Close the current Hub while connected to allow native-setting restoration. The new look changes no saved speed/floor/team selections.
