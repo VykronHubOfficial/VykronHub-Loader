@@ -1,0 +1,12 @@
+{
+  "release": "LOADER-READY-VISIBILITY-1",
+  "file": "loader.lua",
+  "sha256": "55fe6c75c1936f083521e123404b28a5f40bf7960d6a0e1447375b5bedcf23de",
+  "tests": {
+    "readiness": 9,
+    "autoexecute": 23,
+    "downloadUI": 17,
+    "chunkIntegrity": 25
+  },
+  "previous": "bb96ea1d76d8fcb49c37382a74ec815de371cd0b"
+}

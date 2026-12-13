@@ -579,9 +579,10 @@ function Controller:attach(callback)
     assert(type(callback) == "function", "Runtime sem encerramento valido")
     self.destroyHub = callback
     -- Attach the newly registered runtime, not the retired monolithic handle.
-    local registeredHub = env.__VykronHub
+    local runtimeSlot = self.hubId and self.hubId ~= "arise" and "__VykronHubRuntime" or "__VykronHub"
+    local registeredHub = env[runtimeSlot]
     if type(registeredHub) == "table" and type(registeredHub.destroy) == "function" then
-        self.boundHub, self.hubSlot = registeredHub, "__VykronHub"
+        self.boundHub, self.hubSlot = registeredHub, runtimeSlot
     end
     -- A runtime may keep running after registering its UI and cleanup handle.
     -- Readiness is independent from the return of the downloaded main function.
@@ -598,6 +599,13 @@ function Controller:attach(callback)
     end
     self.ready = true
     gui.Enabled = false
+    -- Late progress/retry callbacks must not reopen access after a valid Hub is ready.
+    if not self.readyVisibility then
+        self.readyVisibility = gui:GetPropertyChangedSignal("Enabled"):Connect(function()
+            if gui.Enabled and self.ready and self:isValid() and self.boundHub
+                and env[self.hubSlot] == self.boundHub then gui.Enabled = false end
+        end)
+    end
 end
 function Controller:hubClosed()
     self:stop(nil, true)
@@ -607,6 +615,7 @@ function Controller:stop(message, silent)
     self.active = false
     busy = false
     if self.watch then self.watch:Disconnect() end
+    if self.readyVisibility then self.readyVisibility:Disconnect();self.readyVisibility = nil end
     local session = env.__AriseAutoSession
     if session and session.connection then session.connection:Disconnect() end
     env.__AriseAutoSession = nil
