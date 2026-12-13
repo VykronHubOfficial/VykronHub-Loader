@@ -1320,7 +1320,7 @@ local function launch(key, automatic)
     if not saved then c:stop("Nao foi possivel salvar a key para continuidade por teleporte.") busy = false return end
     -- Only needed by the hub's existing capability check. Never store the downloaded runtime locally.
     writefile("VykronHub/UI-test/Hub.luau", '-- Runtime servido exclusivamente pelo loader.\nerror("Use VykronHub_Loader.luau")')
-    env.__VykronForgeTest=true;env.__VykronForgeEntry="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/ui-forge-001/loader-ui-test.lua"
+    env.__VykronForgeTest=true;env.__VykronForgeEntry="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/mobile-horizontal-217/loader-ui-test.lua"
     c.launchThread = task.spawn(function()
         -- VYKRON-RUNTIME-DIAGNOSTIC-1: do not discard the startup error.
         local ok, runtimeProblem = xpcall(fn, function(value)

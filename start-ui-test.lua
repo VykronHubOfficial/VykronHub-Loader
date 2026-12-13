@@ -2,7 +2,7 @@
 local E=getgenv()
 local P=game:GetService("Players").LocalPlayer
 local Http=game:GetService("HttpService")
-local build="VYKRON-ARISE-FORGE-UI-TEST007"
+local build="VYKRON-ARISE-FORGE-TEST217"
 local marker="VykronHub/UI-test/Launcher/QuestTest-TEST166-"..P.UserId..".json"
 assert(E.__VykronHubLicense and E.__VykronHubLicense:isValid(),"Valide a licença pelo loader de teste.")
 local h=assert(E.__VykronHub)
