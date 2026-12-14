@@ -5,33 +5,7 @@ s=(src/'loader.lua').read_text(encoding='utf-8');policy=s[s.index('-- RUNTIME DO
 ui=s[s.index('local UX='):s.index('-- END LOADER UX 141')]
 program='local policy=[=============['+policy+']=============]\nlocal ui=[=============['+ui+']=============]\n'+r'''
 local checks=0;local function check(v,m)assert(v,m);checks+=1 end
-local function policyCase(kind,preset)
- local prefs={language="PT",hideKey=true,downloadModes=preset and {["7074860883"]="parts"}or nil}
- local normal,parts,saved,warning=0,0,nil,nil;local options;local present=true;local allowed=true
- local scope={preferences=prefs,game={GameId=7074860883},Policy={classify=function(code,reply)if code==403 then return "stop"elseif code==401 then return "reauth"elseif code==200 then return "success"else return "retry"end end},
- loaderPresent=function()return present end,loaderView=function()end,compatibilityNotice=function(v)warning=v end,networkNote=function()end,
- Http={JSONEncode=function(_,v)saved=v;return "ENCODED"end},writefile=function()end,
- identifyPost=function(_,_,_,opts)normal+=1;options=opts;if kind=="normal"then return 200,nil,"-- STUDYHUB-LICENSED-1\nOK",0 end
- if kind=="denied"then return 403,{erro="KEY_REVOGADA"}elseif kind=="session"then return 401,{erro="SESSAO_INVALIDA"}elseif kind=="rate"then return 429,{erro="MUITAS_TENTATIVAS"}elseif kind=="invalid"then return 200,nil,"HTML",0 end
- if kind=="cancel"then allowed=false end;return 0,{erro="REDE_TIMEOUT"},nil,0 end,
- downloadParts=function()parts+=1;if kind=="partsfailed"then return 0,{erro="REDE_TIMEOUT"}end;return 200,nil,"-- STUDYHUB-LICENSED-1\nOK",0 end}
- setmetatable(scope,{__index=getfenv()});local fn=assert(loadstring(policy.."\nreturn runtimeDownload"));setfenv(fn,scope)
- local code,reply=fn()({},function()return allowed end)
- return code,reply,normal,parts,saved,warning,options,prefs
-end
-local code,reply,n,p,saved,warn,opts=policyCase("normal")
-check(code==200 and n==1 and p==0 and not saved,"normal path stays fast and does not force parts")
-check(opts.total==8 and opts.primaryOnly,"normal attempt bounded to one client and eight seconds")
-code,reply,n,p,saved,warn=policyCase("timeout")
-check(code==200 and p==1 and warn==false,"timeout switches with visible compatibility notice")
-check(saved.language=="PT"and saved.hideKey and saved.downloadModes["7074860883"]=="parts","only successful fallback saves mode and preserves preferences")
-code,reply,n,p,saved,warn=policyCase("timeout",true)
-check(code==200 and n==0 and p==1 and warn==true,"known-working mode skips normal wait on this device")
-code,reply,n,p,saved=policyCase("partsfailed")
-check(code==0 and not saved,"failed compatibility mode is never persisted")
-for _,kind in ipairs({"denied","session","rate","cancel"})do code,reply,n,p=policyCase(kind);check(p==0,"no fallback around auth, rate limit or cancellation: "..kind)end
-code,reply,n,p=policyCase("invalid");check(code==200 and p==1,"malformed successful body uses licensed parts")
--- Execute the actual UI implementation against observable GUI nodes.
+-- Transport/cache cases moved to tests/cache142.py; UI checks remain here.
 local nodes={};local captured;local files={};local clipboard;local heartbeat
 local function node(props)props=props or{};props.Activated={Connect=function(_,f)props.click=f end};return props end
 local scope={status=node({Text=""}),button=node(),panel={},gui={Parent=true,Enabled=true,Destroying={Connect=function()end}},muted="MUTED",cyan="CYAN",
