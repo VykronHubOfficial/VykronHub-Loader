@@ -125,11 +125,11 @@ local function enabled()
 end
 if not enabled() then return nil end
 local old = env.__AriseAutoSession
-if old and old.version == "multi-1" and old.originGameId == originGameId then return old end
+if old and old.version == "multi-test-2" and old.originGameId == originGameId then return old end
 if old and old.connection then old.connection:Disconnect() end
 local queue = queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport)
 if type(queue) ~= "function" then return nil end
-local session = {version = "multi-1", originGameId = originGameId, queued = false}
+local session = {version = "multi-test-2", originGameId = originGameId, queued = false}
 env.__AriseAutoSession = session
 function session.arm()
     if session.queued or not enabled() then return end
@@ -147,8 +147,8 @@ session.connection = player.OnTeleport:Connect(function(status)
         session.arm()
     end
 end)
-if resume and env.__VykronHubResumeJob ~= game.JobId then
-    env.__VykronHubResumeJob = game.JobId
+if resume and env.__VykronHubTestResumeJob ~= game.JobId then
+    env.__VykronHubTestResumeJob = game.JobId
     local ok, problem = pcall(function()
         assert(loadstring(readfile("VykronHub/Tests/LibraryLoader.luau")))(true)
     end)
@@ -1049,11 +1049,11 @@ local function enabled()
 end
 if not enabled() then return nil end
 local old = env.__AriseAutoSession
-if old and old.version == "multi-1" and old.originGameId == originGameId then return old end
+if old and old.version == "multi-test-2" and old.originGameId == originGameId then return old end
 if old and old.connection then old.connection:Disconnect() end
 local queue = queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport)
 if type(queue) ~= "function" then return nil end
-local session = {version = "multi-1", originGameId = originGameId, queued = false}
+local session = {version = "multi-test-2", originGameId = originGameId, queued = false}
 env.__AriseAutoSession = session
 function session.arm()
     if session.queued or not enabled() then return end
@@ -1071,8 +1071,8 @@ session.connection = player.OnTeleport:Connect(function(status)
         session.arm()
     end
 end)
-if resume and env.__VykronHubResumeJob ~= game.JobId then
-    env.__VykronHubResumeJob = game.JobId
+if resume and env.__VykronHubTestResumeJob ~= game.JobId then
+    env.__VykronHubTestResumeJob = game.JobId
     local ok, problem = pcall(function()
         assert(loadstring(readfile("VykronHub/Tests/LibraryLoader.luau")))(true)
     end)
