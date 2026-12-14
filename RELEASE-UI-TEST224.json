@@ -1,0 +1,30 @@
+{
+  "build": "VYKRON-ARISE-FORGE-TEST224",
+  "revision": "forge-ui-224",
+  "bytes": 3492170,
+  "sha256": "d91851901153e9faa8323c21d7b8d2e34b8c5f0a5255431282c60a1ee2716aac",
+  "licensed": true,
+  "preset": "Weak",
+  "protectedFullBuild": true,
+  "sourceLiteralEquivalent": true,
+  "profileNamespace": "VykronHub/UI-test/",
+  "sourceRepository": "VykronHubOfficial/UI-test",
+  "sourceBranch": "main",
+  "sourceCommit": "6b8d87f2cd83f1f42c498f6750b5ea93c9060bc1",
+  "implementationBase": "39479fa16671460b8a0dbae71b89016e1344529d",
+  "runtimeRepository": "VykronHubOfficial/VykronHub-Loader",
+  "runtimeBranch": "test/ui-forge-001",
+  "checks": 7226,
+  "before": {
+    "active": "05838e377e2edab2dd9d13bc443c67e849ad29ea",
+    "source": "39479fa16671460b8a0dbae71b89016e1344529d",
+    "loader": "940ec971d733f69b0553b86b931a8fdbaf4ad58b",
+    "regularTest": "bd82083365f138858fd62d6fc29dea94538ad3b8",
+    "uiBranch": "0fb7443bb4513ceadbcbb98ed76cd848dca77d9d"
+  },
+  "validationGaps": [
+    "Physical Android/iOS touch and prolonged gameplay unverified",
+    "Hospital entry during its open window unverified",
+    "Official test loader QA follows publication"
+  ]
+}
