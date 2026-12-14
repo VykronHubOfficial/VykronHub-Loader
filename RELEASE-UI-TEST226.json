@@ -1,0 +1,27 @@
+{
+  "build": "VYKRON-ARISE-FORGE-TEST226",
+  "revision": "startup-ui-226",
+  "licensed": true,
+  "bytes": 3455346,
+  "sha256": "84d122d6387f3c899d3831b392a872412da12fa85b2c443061ed4dbe73d0ba5b",
+  "preset": "Weak",
+  "sourceRepository": "VykronHubOfficial/UI-test",
+  "sourceCommit": "97ba2948fa5f2fdc328d5d56588344504b5389f2",
+  "sourceBranch": "main",
+  "runtimeRepository": "VykronHubOfficial/VykronHub-Loader",
+  "runtimeBranch": "test/ui-forge-001",
+  "profileNamespace": "VykronHub/UI-test/",
+  "checks": 7395,
+  "before": {
+    "active": "d9d59c92238e8d44867f910f17c0d0054d4b035c",
+    "source": "bff216b848901776a5178c2cc8dbaabcfe20f0e6",
+    "loader": "940ec971d733f69b0553b86b931a8fdbaf4ad58b",
+    "regularTest": "bd82083365f138858fd62d6fc29dea94538ad3b8",
+    "uiTest": "c8ee5a4d8ac0aa81306468577b531722be342f6d"
+  },
+  "validationGaps": [
+    "Physical Android/iOS",
+    "Prolonged gameplay",
+    "Live test loader verification follows publication"
+  ]
+}
