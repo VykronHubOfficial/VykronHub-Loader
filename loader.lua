@@ -187,7 +187,7 @@ addTransport("syn.request",syn and syn.request);addTransport("http.request",http
 local requestHttp=transports[1] and transports[1].fn
 local networkHistory={}
 local function networkNote(route,result,transport,started,status,part)
-    local safeRoute=type(route)=="string" and route:match("^/v1/[%w/_-]+$") and route or "other"
+    local safeRoute=type(route)=="string" and(route:match("^/v1/[%w/_-]+$")or route=="/startup/cache")and route or "other"
     networkHistory[#networkHistory+1]={stage=safeRoute,result=result,transport=transport or "none",
         elapsed=math.floor((os.clock()-started)*1000),status=tonumber(status) or 0,
         part=part or (env.__VykronHubLoaderStatus or {}).part,parts=(env.__VykronHubLoaderStatus or {}).parts}
@@ -988,12 +988,14 @@ local function runtimeDownload(body,canContinue)
     end
     local result=accepted(code,reply,source,at)
     if result then return table.unpack(result,1,4)end
+    if not allowed()then return canceled()end
     if code==401 or code==403 or code==429 or Policy.classify(code,reply)~="retry"and code~=200 then return code,reply,source,at end
     -- A different HTTP client is tried before chunk reconstruction, within a bounded budget.
     code,reply,source,at=identifyPost("/v1/script",body,allowed,{total=8,perClient=8,skipPrimary=true})
     if not allowed()then return canceled()end
     result=accepted(code,reply,source,at)
     if result then return table.unpack(result,1,4)end
+    if not allowed()then return canceled()end
     if code==401 or code==403 or code==429 or Policy.classify(code,reply)~="retry"and code~=200 then return code,reply,source,at end
     compatibilityNotice(false)
     local m

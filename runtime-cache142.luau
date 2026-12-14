@@ -83,12 +83,14 @@ local function runtimeDownload(body,canContinue)
     end
     local result=accepted(code,reply,source,at)
     if result then return table.unpack(result,1,4)end
+    if not allowed()then return canceled()end
     if code==401 or code==403 or code==429 or Policy.classify(code,reply)~="retry"and code~=200 then return code,reply,source,at end
     -- A different HTTP client is tried before chunk reconstruction, within a bounded budget.
     code,reply,source,at=identifyPost("/v1/script",body,allowed,{total=8,perClient=8,skipPrimary=true})
     if not allowed()then return canceled()end
     result=accepted(code,reply,source,at)
     if result then return table.unpack(result,1,4)end
+    if not allowed()then return canceled()end
     if code==401 or code==403 or code==429 or Policy.classify(code,reply)~="retry"and code~=200 then return code,reply,source,at end
     compatibilityNotice(false)
     local m
