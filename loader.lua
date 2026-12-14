@@ -201,6 +201,61 @@ local function readJson(path)
     local ok, value = pcall(function() return Http:JSONDecode(readfile(path)) end)
     return ok and type(value) == "table" and value or nil
 end
+-- KEY STORAGE 144
+-- Verified key persistence, separate from runtime downloads and transport preferences.
+local function newKeyStore144(io)
+    local paths={"VykronHub/license.json","VykronHub/license-backup.json","AriseStudyHub/license.json"}
+    local api={}
+    local function revision(cache)
+        local n=type(cache)=="table"and cache.storageRevision144
+        return type(n)=="number"and n==n and n>=0 and n<1000000000000 and math.floor(n)or 0
+    end
+    function api.read()
+        local best,fallback,bestRevision=nil,nil,-1
+        for _,path in ipairs(paths)do
+            local ok,cache=pcall(function()return io.decode(io.read(path))end)
+            if ok and type(cache)=="table"then
+                fallback=fallback or cache
+                if io.key(cache)and revision(cache)>bestRevision then best=cache;bestRevision=revision(cache)end
+            end
+        end
+        return best or fallback or{}
+    end
+    function api.update(change)
+        local cache=api.read();change(cache)
+        cache.storageRevision144=revision(cache)+1
+        local ok,text=pcall(io.encode,cache)
+        if not ok or type(text)~="string"then return false end
+        if io.mkdir then pcall(io.mkdir,"VykronHub")end
+        local saved=false
+        -- Commit a verified backup before replacing the primary; either can recover.
+        for _,path in ipairs({paths[2],paths[1]})do
+            local written=pcall(function()
+                io.write(path,text)
+                assert(io.read(path)==text,"Key storage verification failed")
+            end)
+            if written then saved=true end
+        end
+        return saved
+    end
+    function api.remember(gameId,key,hubId,epoch)
+        if io.key({lastKey=key})~=key then return false end
+        return api.update(function(cache)
+            cache.byGame=type(cache.byGame)=="table"and cache.byGame or{}
+            cache.byGame[tostring(gameId)]=key;cache.lastKey=key
+            if hubId=="arise"then cache.key=key end
+            if epoch then
+                cache.bindingsByGame=type(cache.bindingsByGame)=="table"and cache.bindingsByGame or{}
+                cache.bindingsByGame[tostring(gameId)]={key=key,epoch=epoch}
+            end
+        end)
+    end
+    return api
+end
+local keyStore144=newKeyStore144({read=readfile,write=writefile,mkdir=makefolder,
+    decode=function(text)return Http:JSONDecode(text)end,encode=function(value)return Http:JSONEncode(value)end,
+    key=function(cache)return Policy.savedKey(cache,game.GameId)end})
+-- END KEY STORAGE 144
 local function validDevice(s)
     return type(s) == "string" and #s >= 32 and #s <= 128 and not s:find("[^%w_-]")
 end
@@ -590,11 +645,11 @@ function Controller:attach(callback)
         -- Only a runtime that actually registered may enable quiet future starts.
         -- This local preference never grants a license; every start still calls the server.
         pcall(function()
-            local cache = readJson("VykronHub/license.json")
-            if type(cache) ~= "table" or Policy.savedKey(cache, game.GameId) ~= self.key then return end
-            cache.confirmedByGame = type(cache.confirmedByGame) == "table" and cache.confirmedByGame or {}
-            cache.confirmedByGame[tostring(game.GameId)] = self.key
-            writefile("VykronHub/license.json", Http:JSONEncode(cache))
+            keyStore144.update(function(cache)
+                if Policy.savedKey(cache,game.GameId)~=self.key then return end
+                cache.confirmedByGame=type(cache.confirmedByGame)=="table"and cache.confirmedByGame or{}
+                cache.confirmedByGame[tostring(game.GameId)]=self.key
+            end)
         end)
     end
     self.ready = true
@@ -1245,7 +1300,7 @@ local function launch(key, automatic)
     if not setupOK then busy = false show(tostring(setup)) return end
     local device = setup
     if not waitForGameReady() then busy = false show("O jogo ainda nao terminou de carregar. Tente validar novamente.") return end
-    local bindingEpoch = Policy.bindingEpoch(readJson("VykronHub/license.json"), game.GameId, key)
+    local bindingEpoch = Policy.bindingEpoch(keyStore144.read(), game.GameId, key)
     local resolveCode, resolved = startupPost("/v1/jogo", {gameId = tostring(game.GameId)})
     if resolveCode ~= 200 or type(resolved) ~= "table" or resolved.protocolo ~= 2 or type(resolved.hub) ~= "table" then
         busy = false
@@ -1262,6 +1317,11 @@ local function launch(key, automatic)
         or reply.hub.id ~= c.hubId or not c:accept(reply, startedAt) then
         c:stop(problem(reply, "Nao foi possivel validar. Verifique o servidor e tente novamente."))
         busy = false return
+    end
+    -- Persist only after server authorization, before any runtime download can fail.
+    if not keyStore144.remember(game.GameId,key,c.hubId,c.bindingEpoch)then
+        c:stop("Nao foi possivel gravar a key. Confira o acesso a arquivos do executor.")
+        busy=false;return
     end
     local function bindOriginal()
         local slot = c.hubId == "arise" and "__VykronHub" or "__VykronHubRuntime"
@@ -1386,19 +1446,6 @@ local function launch(key, automatic)
             delfile("VykronHub/loader-error.json")
         end
     end)
-    local saved = pcall(function()
-        local cache = readJson("VykronHub/license.json") or {}
-        cache.byGame = type(cache.byGame) == "table" and cache.byGame or {}
-        cache.byGame[tostring(game.GameId)] = key
-        cache.lastKey = key
-        if c.bindingEpoch then
-            cache.bindingsByGame = type(cache.bindingsByGame) == "table" and cache.bindingsByGame or {}
-            cache.bindingsByGame[tostring(game.GameId)] = {key = key, epoch = c.bindingEpoch}
-        end
-        if c.hubId == "arise" then cache.key = key end
-        writefile("VykronHub/license.json", Http:JSONEncode(cache))
-    end)
-    if not saved then c:stop("Nao foi possivel salvar a key para continuidade por teleporte.") busy = false return end
     -- Only needed by the hub's existing capability check. Never store the downloaded runtime locally.
     writefile("VykronHub/Hub.luau", '-- Runtime servido exclusivamente pelo loader.\nerror("Use VykronHub_Loader.luau")')
     c.launchThread = task.spawn(function()
@@ -1468,8 +1515,9 @@ gui.Destroying:Connect(function()
     local c = env.__VykronHubLicense
     if c then c:stop(nil, true) end
 end)
-local cachedKey = Policy.savedKey(readJson("VykronHub/license.json"), game.GameId)
-gui.Enabled = not Policy.silentStartup(readJson("VykronHub/license.json"), game.GameId)
+local savedLicense144=keyStore144.read()
+local cachedKey=Policy.savedKey(savedLicense144,game.GameId)
+gui.Enabled=not Policy.silentStartup(savedLicense144,game.GameId)
 if cachedKey then
     input.Text = cachedKey
     status.Text = "Key salva encontrada. Validando automaticamente..."
