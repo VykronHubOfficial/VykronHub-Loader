@@ -1,0 +1,29 @@
+# Arise / Vykron Hub — Prioridades TEST228
+
+## Comportamento
+Nova aba Prioridades no UP Bar vertical e na navegação horizontal. Cards por atividade, três barrinhas à esquerda para arrastar com mouse/toque, setas alternativas, filtros e restauração da ordem. A ordem e os controles são os mesmos nos dois layouts. As atividades incluem os modos registrados da hub, castelos, World Boss, Storm, quatro raids e Farm normal.
+
+A fila começa desligada. Ao ligar, a primeira atividade ligada e disponível assume. Modos fechados, raids sem spawn, requisitos/chaves ausentes e capacidade de Tickets desconhecida não bloqueiam atividades disponíveis abaixo. Coleção, Smart Grind, Achievements, Auto Quest/Limit Breaker, Party, Guild, Gate Sigil e Arena Summon mantêm suas próprias exclusividades; a fila informa a espera e retoma quando o dono libera. Não alterar prioridades de uma transação paga em andamento.
+
+Política de troca: concluir a partida atual (padrão) ou interromper para participar. Farm normal pode ceder imediatamente; partidas em andamento aguardam confirmação do fim no modo padrão. Replays ficam suspensos durante uma troca. O controle nativo continua responsável por entrada, combate, portais e repetição; há intervalo de 8 segundos entre pedidos de saída.
+
+Auto Refill Tickets: Trial ou Dungeon Portal, limiar para começar, quantidade desejada ou MAX. MAX consulta a capacidade real via ExtraFunctions.GetMaxCapacity; não há limite inventado. Ao atingir a meta, libera o Refill e retoma a fila. Gastos pequenos não reiniciam o farm antes de cair abaixo do mínimo. O Refill pode funcionar pela fila sem ligar o Limit Breaker. O Refill legado do Limit Breaker também respeita a escolha de modo e meta, mantendo seus presets de time. O Portal aceita o replay nativo enquanto houver meta pendente.
+
+## Fonte, build e publicação
+Fonte: VykronHubOfficial/vykron-script-modular, branch test/priorities228, baseado na ACTIVE227 (fcfbf5a6d0c078872834838041079e1cdc24f186). A árvore src/ é independente do histórico de distribuição script.lua. Não promover a UI sob demanda TEST226 junto desta alteração.
+
+Fontes principais: src/politicas/priorities228.lua, src/farm/priorities228.lua, src/ui/priorities228.lua. build/ordem.txt inclui os módulos. Integrações de persistência e replay permanecem nos controladores existentes. A ligação dos campos de texto dos dois layouts também devolve o valor confirmado imediatamente, evitando depender da fila de espelhamento.
+
+Gerar: python tools/build.py --compile <luau-compile.exe>. Proteger: python tools/protect-winter205.py <luau-compile.exe>. Preset Weak integral com licença e verificação de equivalência do literal. Destinos gerados: dist/script.lua e dist/script-ofuscado.lua. Publicar o protegido como Arise.lua em VykronHubOfficial/VykronHub-Loader, branch test/priorities228.
+
+Checks: python tools/verify-forge007.py. Testes novos incluem ordem/disponibilidade, trocas, MAX/quantidade, retorno do controle, campos compartilhados, arraste por toque, arquivo por jogador, instância atual e isolamento do pacote protegido. TESTS.json registra o resultado consolidado.
+
+## Uso e atualização manual
+Loader: https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/refs/heads/test/priorities228/loader-ui-test.lua
+
+Necessita licença Arise válida. Perfis e recibos do teste ficam em VykronHub/Priorities228-test/. A fila fica no arquivo Priorities-<UserId>.json desse diretório. O teste não altera os perfis do ativo. O launcher e a continuação por teleporte usam o mesmo namespace e branch. O runtime ativo e o loader oficial permanecem em main.
+
+Rollback: parar o teste com VykronForgeTestStop(), quando disponível, e executar o loader oficial refs/heads/main/loader.lua?v=key144. Não apagar licenças, dispositivo nem perfis. O teste está em branch própria; não reverter arquivos de outros jogos.
+
+## Validação pendente
+Android/iOS físicos, gameplay prolongado, repetição real até MAX, transições entre todos os eventos/modos e continuação por teleporte ainda precisam de validação ao vivo. Verificação do loader será registrada após a publicação, conforme disponibilidade do cliente conectado. Sem esta observação, não afirmar que o teste foi executado no jogo.

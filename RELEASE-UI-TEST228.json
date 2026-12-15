@@ -1,0 +1,27 @@
+{
+  "build": "VYKRON-ARISE-FORGE-TEST228",
+  "revision": "priorities-ui-228",
+  "licensed": true,
+  "preset": "Weak",
+  "bytes": 3529650,
+  "sha256": "93755351503917d7a9a7d25a9f1ed75e6841e8560afdebe5c6e114dd05d0783f",
+  "checks": 7648,
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "test/priorities228",
+  "sourceCommit": "0e5519fd132897d6a77652276bfbb34599ea68ba",
+  "runtimeRepository": "VykronHubOfficial/VykronHub-Loader",
+  "runtimeBranch": "test/priorities228",
+  "profileNamespace": "VykronHub/Priorities228-test/",
+  "before": {
+    "sourceMain": "fcfbf5a6d0c078872834838041079e1cdc24f186",
+    "activeRuntime": "cfb9eeba430e4f95d3e27dec4267dd8cc4e474eb",
+    "loaderMain": "a7a773daef04e0d373382494dbb4e618537ee8a8",
+    "ui226": "bb37246ee23b81482cb3f24361c64878e39455c2",
+    "regularTest": "bd82083365f138858fd62d6fc29dea94538ad3b8"
+  },
+  "validationGaps": [
+    "Physical Android/iOS touch",
+    "Prolonged event/mode transitions and MAX farming",
+    "Live licensed loader QA follows publication"
+  ]
+}
