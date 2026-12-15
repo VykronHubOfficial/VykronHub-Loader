@@ -51,3 +51,5 @@ Correção de ordem: LayoutOrder agora é propagado à árvore horizontal, moven
 Winter Raid agora usa ItemsInfo.Snowflakes.Image (94898345914455). Storm usa o primeiro quadro da textura nativa __Assets.__Effects.__Enchants.LootAspect.1.Lightning (13780092154), conferida no cliente como 1024x1024 e Grid4x4; recorte 256x256, com tom azul-claro. Nenhuma mudança na composição da fila de Prioridades nesta revisão; a proposta de substituir Refill por Limit Breaker ainda não foi implementada.
 
 Correção de Teams: Starting floor OFF bloqueia a troca por andar; ON exige alcançar o valor e Switch Teams ligado. OFF preserva o número. O campo e o botão possuem áreas separadas também na horizontal. Switch Teams preserva verde/vermelho independentemente do tema.
+
+O proprietário visual dungeon-look203 também foi atualizado: ele repintava Teams em cinza e restabelecia o campo Starting floor com largura antiga. As duas apresentações agora mantêm verde/vermelho e reservam espaço para o ON/OFF.
