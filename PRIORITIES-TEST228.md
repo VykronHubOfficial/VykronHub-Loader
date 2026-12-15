@@ -32,3 +32,8 @@ Android/iOS físicos, gameplay prolongado, repetição real até MAX, transiçõ
 Barras de arraste com cor do texto do tema e contraste persistente; dificuldade da Trial permanece somente no Limit Breaker; seletores renomeados Build de dano e Build de farm; restauração da última página; conteúdo dos cartões do Limit Breaker limitado ao próprio painel. O AFK nativo não é desligado por este controlador sem uma atividade gerenciada ou snapshot próprio.
 
 A saída indevida observada no castelo, configurações perdidas, expansão da vertical e desaparecimento da janela continuam sob investigação. Esta revisão não declara esses problemas resolvidos. A confirmação visual do Limit Breaker nos dois layouts permanece pendente.
+
+## Objetivo dos castelos
+Selecionar Clear entire floor desliga Repeat do checkpoint e sincroniza imediatamente o controlador e o AFK nativo. Bosses only com Repeat mantém o controle do andar escolhido; andares anteriores ainda podem avançar nativamente (incluindo entrada 999 para objetivo 1000). Target não foi alterado. Validação real de subida e repetição ainda pendente.
+
+Teams: campo Starting floor usa o encaminhamento de entrada dos dois layouts e não é sobrescrito enquanto editado. Botão ON/OFF preserva o número e permite ignorar o limite quando desligado. Prioridades usa a arte nativa de cada modo, Ticket no refill e retrato nativo do boss de raid quando disponível; demais atividades usam símbolos próprios, sem repetir a imagem de Dungeon.
