@@ -47,3 +47,5 @@ Removida a linha duplicada de Auto Refill Tickets da apresentação do Limit Bre
 Ícones próprios de Prioridades: cabeça de formiga laranja para Dedu, coroa dourada para World Boss e raio azul-claro para Storm. Desenhados pela interface sem downloads externos, com cores preservadas nos temas.
 
 Correção de ordem: LayoutOrder agora é propagado à árvore horizontal, movendo os cards além de atualizar a numeração. Acrescentadas 29 verificações de ordem dos cards espelhados. Os ícones desenhados foram substituídos por assets nativos: Beru/Ziru (Ant King) da Dedu, retrato de World Boss (da ilha atual quando identificada, Primal Giant como padrão) e Hurricane Token, uma recompensa nativa de Storm.
+
+Winter Raid agora usa ItemsInfo.Snowflakes.Image (94898345914455). Storm usa o primeiro quadro da textura nativa __Assets.__Effects.__Enchants.LootAspect.1.Lightning (13780092154), conferida no cliente como 1024x1024 e Grid4x4; recorte 256x256, com tom azul-claro. Nenhuma mudança na composição da fila de Prioridades nesta revisão; a proposta de substituir Refill por Limit Breaker ainda não foi implementada.
