@@ -1,5 +1,10 @@
 # Arise / Vykron Hub — Prioridades TEST228
 
+## Revisão atual: confirmação de build ao reativar
+Desligar/ligar qualquer atividade invalida imediatamente a confirmação de equipamento, mesmo entre dois ciclos da fila. A próxima ativação confere a build nativa antes de liberar a atividade. Fora de uma fase delegada de dano/farm do Limit Breaker, a confirmação também verifica o equipamento atual, impedindo reutilização de um resultado antigo após troca manual. O Limit Breaker desligado não recebe autorização de execução enquanto a fila ainda processa a mudança.
+
+tests/priority_builds229_test.py contém 80 verificações, incluindo OFF -> troca manual -> ON sem ciclo intermediário, o mesmo cenário no castelo, alteração de equipamento durante o modo e preservação da fase interna de dano do Limit Breaker. Esses cenários foram simulados com o controlador completo e respostas nativas de equipamento; a repetição prolongada com os modos reais permanece pendente. A revisão é somente de teste; main não foi promovida.
+
 ## Comportamento
 Nova aba Prioridades no UP Bar vertical e na navegação horizontal. Cards por atividade, três barrinhas à esquerda para arrastar com mouse/toque, setas alternativas, filtros e restauração da ordem. A ordem e os controles são os mesmos nos dois layouts. As atividades incluem os modos registrados da hub, castelos, World Boss, Storm, quatro raids e Farm normal.
 

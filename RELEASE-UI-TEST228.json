@@ -1,14 +1,14 @@
 {
   "build": "VYKRON-ARISE-FORGE-TEST228",
-  "revision": "priorities-ui-228-builds229",
+  "revision": "priorities-ui-228-reactivation230",
   "licensed": true,
   "preset": "Weak",
-  "bytes": 3534274,
-  "sha256": "df124b22a57ba1da04980b700a40c7be6e66430eff0644fb73c02276294f15c2",
-  "checks": 7771,
+  "bytes": 3533932,
+  "sha256": "d57ca9e6309019afccce2f88ccf2f653a88ba12a2528f6f4d2b45215bf6698e7",
+  "checks": 7783,
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/priorities228",
-  "sourceCommit": "84bf518df9e8dacd8028cf28c65f878d162972f8",
+  "sourceCommit": "cc23ab186cd2078ef3be3147363b50ea122b432f",
   "runtimeRepository": "VykronHubOfficial/VykronHub-Loader",
   "runtimeBranch": "test/priorities228",
   "profileNamespace": "VykronHub/Priorities228-test/",
@@ -22,7 +22,7 @@
   "validationGaps": [
     "Castle unexpected exit still under investigation",
     "Missing preferences, expanded vertical and hidden window still under investigation",
-    "Visual Limit Breaker validation and physical mobile pending",
+    "Physical mobile and prolonged live build transitions pending",
     "Full MAX refill and prolonged transitions pending"
   ]
 }
