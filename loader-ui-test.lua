@@ -7,7 +7,7 @@ local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader
 local dir="VykronHub/Priorities228-test/Launcher/"
 for _,p in ipairs({"VykronHub","VykronHub/Priorities228-test","VykronHub/Priorities228-test/Launcher"})do pcall(makefolder,p)end
 local raw=game:HttpGet(base.."RELEASE-UI-TEST228.json");local meta=Http:JSONDecode(raw)
-assert(meta.revision=="priorities-ui-228"and meta.licensed==true,"Invalid UI-test manifest")
+assert(meta.revision=="priorities-ui-228-review1"and meta.licensed==true,"Invalid UI-test manifest")
 local runtime=game:HttpGet(base.."Arise.lua")
 assert(#runtime==meta.bytes and runtime:find(meta.build,1,true)and runtime:find("-- STUDYHUB-LICENSED-1",1,true),"Incomplete UI-test runtime")
 writefile(dir.."Arise-2.0-test166.lua",runtime);writefile(dir.."Release-arise-166.json",raw)
