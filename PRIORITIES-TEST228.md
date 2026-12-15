@@ -1,5 +1,20 @@
 # Arise / Vykron Hub — Prioridades TEST228
 
+## Revisão atual 231: fila independente, Auto Quest e códigos por aba
+ON/OFF de cada card agora salva somente sua participação na fila. Não altera o botão original do Limit Breaker, Auto Quest, World Boss, raids, Storm ou Farm. A função deve estar ligada em sua aba original para ficar disponível. A primeira participante disponível assume; as demais ficam pausadas, com as escolhas originais preservadas. Master OFF devolve o controle aos sistemas originais.
+
+Auto Quest é um card separado, com build por atividade. Auto Quest e Limit Breaker obedecem a mesma ordem: a tarefa de missão pausada é guardada por proprietário e restaurada ao retomar. A troca aguarda confirmação real do equipamento. Fases internas de dano/farm do Limit Breaker também conferem a build esperada; um recibo antigo não serve como confirmação de equipamento.
+
+Reset: a disponibilidade do Limit Breaker usa os estados do controlador nativo de reset, incluindo quadro não vazio classificado como indisponível, resgates e reset por intervalo. Antes, a fila somente reconhecia quadro vazio e podia impedir o próprio reset. Na leitura ao vivo anterior à correção, Daily e Weekly tinham quatro registros cada e estado indisponível, com Auto Reset ligado. A compra e os recibos não foram modificados; não se repetem cobranças sem a confirmação existente.
+
+Compartilhar: Gerar código no canto superior direito gera e copia seis caracteres maiúsculos (exemplo de formato: ED34T7), usando o serviço já existente e a validade de 30 dias. Em Misc / Share Hub, o código identifica automaticamente a aba; o primeiro clique mostra uma prévia e o segundo aplica. Os códigos antigos continuam aceitos. Farm, Dungeon, Inventory, Auto Claim, Goals, Craft, Upgrades, Priorities e Misc usam escopos próprios para os campos portáveis e validados; recibos, itens privados e credenciais não são exportados. Priorities exporta ordem, participação, política e nomes de builds; o destinatário mapeia nomes únicos para seus IDs locais. Nomes ausentes ou ambíguos preservam a seleção local e aparecem na prévia como não encontrados.
+
+Verificações específicas: tests/priority_builds229_test.py, tests/priorities228_test.py, tests/settings_share_test.py e tests/quest_reset_test.py. Incluem controles originais preservados, Auto Quest -> Limit Breaker com tarefa restaurada, confirmação de build, reset de quadro não vazio, importação entre contas, nomes duplicados, cópia automática e prévia sem mutação. A suíte consolidada e os hashes finais constam em TESTS.json e RELEASE228.json após publicar.
+
+Publicação desta revisão: somente test/priorities228. Não promover main. Carregamento licenciado, preset Weak integral e isolamento dos arquivos de teste permanecem. Validação longa de gameplay, aparelhos físicos e reset pago até a confirmação real continuam pendentes.
+
+## Histórico das revisões anteriores
+
 ## Revisão atual: confirmação de build ao reativar
 Desligar/ligar qualquer atividade invalida imediatamente a confirmação de equipamento, mesmo entre dois ciclos da fila. A próxima ativação confere a build nativa antes de liberar a atividade. Fora de uma fase delegada de dano/farm do Limit Breaker, a confirmação também verifica o equipamento atual, impedindo reutilização de um resultado antigo após troca manual. O Limit Breaker desligado não recebe autorização de execução enquanto a fila ainda processa a mudança.
 
