@@ -64,3 +64,5 @@ Limit Breaker substitui Auto Refill Tickets na lista, preservando a posição an
 Build de dano e Build de farm permanecem nos mesmos campos salvos autoQuest.refillConfig.farmTeam/returnTeam, agora editados no painel de Prioridades. O seletor do card Limit Breaker usa a build de farm. Os seletores antigos ficam ocultos no Limit Breaker. A reposição continua como suporte desse sistema, acessível pelo botão Reposição de Tickets, preservando Trial/Portal, mínimo, Quantidade/MAX e escolhas salvas.
 
 Testes novos: tests/priority_builds229_test.py cobre builds nativas confirmadas, Limit Breaker -> castelo -> Limit Breaker, espera de conclusão, pausa dos trabalhadores e preservação das preferências. A validação completa ao vivo dessas transições e o toque em aparelho físico ainda precisam de observação.
+
+Navegação: Goals horizontal usa o mesmo troféu da vertical. Prioridades agora integra a barra inferior vertical como quinta aba, com o mesmo asset da horizontal; as outras quatro opções ficam no UP Bar. O código compartilhável de Prioridades ainda é uma proposta, não foi implementado nesta revisão.
