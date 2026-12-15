@@ -3,7 +3,7 @@ assert(game.GameId==7074860883,"UI-test is for Arise")
 local E=getgenv();E.__VykronForgeTest=true;E.__VykronForgeIsolated223=true
 E.__VykronForgeEntry="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/priorities228/loader-ui-test.lua"
 local Http=game:GetService("HttpService")
-local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/9ccfe1dbf3f8126945a8b6c7363e28e1a4e4cf08/"
+local base="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/bae463941941330c42f1dc36abd51e87b0f27c74/"
 local dir="VykronHub/Priorities228-test/Launcher/"
 for _,p in ipairs({"VykronHub","VykronHub/Priorities228-test","VykronHub/Priorities228-test/Launcher"})do pcall(makefolder,p)end
 local raw=game:HttpGet(base.."RELEASE-UI-TEST228.json");local meta=Http:JSONDecode(raw)
