@@ -37,3 +37,5 @@ A saída indevida observada no castelo, configurações perdidas, expansão da v
 Selecionar Clear entire floor desliga Repeat do checkpoint e sincroniza imediatamente o controlador e o AFK nativo. Bosses only com Repeat mantém o controle do andar escolhido; andares anteriores ainda podem avançar nativamente (incluindo entrada 999 para objetivo 1000). Target não foi alterado. Validação real de subida e repetição ainda pendente.
 
 Teams: campo Starting floor usa o encaminhamento de entrada dos dois layouts e não é sobrescrito enquanto editado. Botão ON/OFF preserva o número e permite ignorar o limite quando desligado. Prioridades usa a arte nativa de cada modo, Ticket no refill e retrato nativo do boss de raid quando disponível; demais atividades usam símbolos próprios, sem repetir a imagem de Dungeon.
+
+Política de troca: o botão agora abre uma lista de duas opções, marca a seleção atual e só altera a política após escolher Concluir a partida atual ou Interromper para participar. Abrir a lista não altera a configuração.
