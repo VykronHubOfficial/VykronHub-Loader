@@ -45,3 +45,5 @@ Arraste: Prioridades usa o mesmo encaminhamento de mouse/toque de Trial Cards. A
 Removida a linha duplicada de Auto Refill Tickets da apresentação do Limit Breaker; Prioridades concentra o controle visível da reposição. As builds e configurações existentes foram preservadas.
 
 Ícones próprios de Prioridades: cabeça de formiga laranja para Dedu, coroa dourada para World Boss e raio azul-claro para Storm. Desenhados pela interface sem downloads externos, com cores preservadas nos temas.
+
+Correção de ordem: LayoutOrder agora é propagado à árvore horizontal, movendo os cards além de atualizar a numeração. Acrescentadas 29 verificações de ordem dos cards espelhados. Os ícones desenhados foram substituídos por assets nativos: Beru/Ziru (Ant King) da Dedu, retrato de World Boss (da ilha atual quando identificada, Primal Giant como padrão) e Hurricane Token, uma recompensa nativa de Storm.
