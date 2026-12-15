@@ -43,3 +43,5 @@ Política de troca: o botão agora abre uma lista de duas opções, marca a sele
 Arraste: Prioridades usa o mesmo encaminhamento de mouse/toque de Trial Cards. Ambos exibem uma prévia do card acompanhando o cursor, sem animação atrasada; rolagem de borda aumentada de 220 para 320 por segundo. A prévia é removida ao soltar/cancelar e não altera a ordem antes da confirmação.
 
 Removida a linha duplicada de Auto Refill Tickets da apresentação do Limit Breaker; Prioridades concentra o controle visível da reposição. As builds e configurações existentes foram preservadas.
+
+Ícones próprios de Prioridades: cabeça de formiga laranja para Dedu, coroa dourada para World Boss e raio azul-claro para Storm. Desenhados pela interface sem downloads externos, com cores preservadas nos temas.
