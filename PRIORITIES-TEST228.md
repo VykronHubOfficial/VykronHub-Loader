@@ -39,3 +39,7 @@ Selecionar Clear entire floor desliga Repeat do checkpoint e sincroniza imediata
 Teams: campo Starting floor usa o encaminhamento de entrada dos dois layouts e não é sobrescrito enquanto editado. Botão ON/OFF preserva o número e permite ignorar o limite quando desligado. Prioridades usa a arte nativa de cada modo, Ticket no refill e retrato nativo do boss de raid quando disponível; demais atividades usam símbolos próprios, sem repetir a imagem de Dungeon.
 
 Política de troca: o botão agora abre uma lista de duas opções, marca a seleção atual e só altera a política após escolher Concluir a partida atual ou Interromper para participar. Abrir a lista não altera a configuração.
+
+Arraste: Prioridades usa o mesmo encaminhamento de mouse/toque de Trial Cards. Ambos exibem uma prévia do card acompanhando o cursor, sem animação atrasada; rolagem de borda aumentada de 220 para 320 por segundo. A prévia é removida ao soltar/cancelar e não altera a ordem antes da confirmação.
+
+Removida a linha duplicada de Auto Refill Tickets da apresentação do Limit Breaker; Prioridades concentra o controle visível da reposição. As builds e configurações existentes foram preservadas.
