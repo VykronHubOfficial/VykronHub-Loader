@@ -53,3 +53,5 @@ Winter Raid agora usa ItemsInfo.Snowflakes.Image (94898345914455). Storm usa o p
 Correção de Teams: Starting floor OFF bloqueia a troca por andar; ON exige alcançar o valor e Switch Teams ligado. OFF preserva o número. O campo e o botão possuem áreas separadas também na horizontal. Switch Teams preserva verde/vermelho independentemente do tema.
 
 O proprietário visual dungeon-look203 também foi atualizado: ele repintava Teams em cinza e restabelecia o campo Starting floor com largura antiga. As duas apresentações agora mantêm verde/vermelho e reservam espaço para o ON/OFF.
+
+Limit Breaker: painéis agora se posicionam a partir da borda inferior real do painel anterior, incluindo os 48px do botão Compartilhar. Corrigida também a linha de Ilha fixa, que herdava a invisibilidade do antigo Refill. Verificações de separação executadas nos dois layouts.
