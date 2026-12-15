@@ -55,3 +55,12 @@ Correção de Teams: Starting floor OFF bloqueia a troca por andar; ON exige alc
 O proprietário visual dungeon-look203 também foi atualizado: ele repintava Teams em cinza e restabelecia o campo Starting floor com largura antiga. As duas apresentações agora mantêm verde/vermelho e reservam espaço para o ON/OFF.
 
 Limit Breaker: painéis agora se posicionam a partir da borda inferior real do painel anterior, incluindo os 48px do botão Compartilhar. Corrigida também a linha de Ilha fixa, que herdava a invisibilidade do antigo Refill. Verificações de separação executadas nos dois layouts.
+
+## Builds por prioridade e Limit Breaker
+Cada card possui um seletor de time nativo na mesma linha, antes das setas. Manter atual não envia troca. A fila confirma o equipamento antes de liberar a entrada; pedidos nativos são limitados a 3 tentativas, com intervalo de 4 segundos. Times excluídos tornam a atividade indisponível até escolher outro. Teams por tempo fica pausado enquanto a fila controla a execução.
+
+Limit Breaker substitui Auto Refill Tickets na lista, preservando a posição anteriormente atribuída ao Refill. Ele usa os controladores de missões existentes e cede para modos/eventos superiores; retoma depois. Sem missões selecionadas executáveis, resgates ou reset pendente, libera as atividades inferiores. Progressão, Collection, Smart Grind e conquistas não foram adicionadas à fila.
+
+Build de dano e Build de farm permanecem nos mesmos campos salvos autoQuest.refillConfig.farmTeam/returnTeam, agora editados no painel de Prioridades. O seletor do card Limit Breaker usa a build de farm. Os seletores antigos ficam ocultos no Limit Breaker. A reposição continua como suporte desse sistema, acessível pelo botão Reposição de Tickets, preservando Trial/Portal, mínimo, Quantidade/MAX e escolhas salvas.
+
+Testes novos: tests/priority_builds229_test.py cobre builds nativas confirmadas, Limit Breaker -> castelo -> Limit Breaker, espera de conclusão, pausa dos trabalhadores e preservação das preferências. A validação completa ao vivo dessas transições e o toque em aparelho físico ainda precisam de observação.
