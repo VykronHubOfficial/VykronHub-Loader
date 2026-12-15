@@ -1,14 +1,14 @@
 {
   "build": "VYKRON-ARISE-FORGE-TEST228",
-  "revision": "priorities-ui-228",
+  "revision": "priorities-ui-228-review1",
   "licensed": true,
   "preset": "Weak",
-  "bytes": 3529650,
-  "sha256": "93755351503917d7a9a7d25a9f1ed75e6841e8560afdebe5c6e114dd05d0783f",
+  "bytes": 3542368,
+  "sha256": "308b5e9798ef953f558e62ab56f89f5846b474098f364b45d012abf31f89326e",
   "checks": 7648,
   "sourceRepository": "VykronHubOfficial/vykron-script-modular",
   "sourceBranch": "test/priorities228",
-  "sourceCommit": "0e5519fd132897d6a77652276bfbb34599ea68ba",
+  "sourceCommit": "a05ce99535aa57b8dc0edf1b6b698632c6cf4689",
   "runtimeRepository": "VykronHubOfficial/VykronHub-Loader",
   "runtimeBranch": "test/priorities228",
   "profileNamespace": "VykronHub/Priorities228-test/",
@@ -20,8 +20,9 @@
     "regularTest": "bd82083365f138858fd62d6fc29dea94538ad3b8"
   },
   "validationGaps": [
-    "Physical Android/iOS touch",
-    "Prolonged event/mode transitions and MAX farming",
-    "Live licensed loader QA follows publication"
+    "Castle unexpected exit still under investigation",
+    "Missing preferences, expanded vertical and hidden window still under investigation",
+    "Visual Limit Breaker validation and physical mobile pending",
+    "Full MAX refill and prolonged transitions pending"
   ]
 }

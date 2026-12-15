@@ -27,3 +27,8 @@ Rollback: parar o teste com VykronForgeTestStop(), quando disponível, e executa
 
 ## Validação pendente
 Android/iOS físicos, gameplay prolongado, repetição real até MAX, transições entre todos os eventos/modos e continuação por teleporte ainda precisam de validação ao vivo. Verificação do loader será registrada após a publicação, conforme disponibilidade do cliente conectado. Sem esta observação, não afirmar que o teste foi executado no jogo.
+
+## Revisão de apresentação e navegação
+Barras de arraste com cor do texto do tema e contraste persistente; dificuldade da Trial permanece somente no Limit Breaker; seletores renomeados Build de dano e Build de farm; restauração da última página; conteúdo dos cartões do Limit Breaker limitado ao próprio painel. O AFK nativo não é desligado por este controlador sem uma atividade gerenciada ou snapshot próprio.
+
+A saída indevida observada no castelo, configurações perdidas, expansão da vertical e desaparecimento da janela continuam sob investigação. Esta revisão não declara esses problemas resolvidos. A confirmação visual do Limit Breaker nos dois layouts permanece pendente.
