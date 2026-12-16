@@ -13,6 +13,8 @@ Verificações específicas: tests/priority_builds229_test.py, tests/priorities2
 
 Publicação desta revisão: somente test/priorities228. Não promover main. Carregamento licenciado, preset Weak integral e isolamento dos arquivos de teste permanecem. Validação longa de gameplay, aparelhos físicos e reset pago até a confirmação real continuam pendentes.
 
+Compatibilidade do compartilhamento: o teste real encontrou INVALID_PAYLOAD na lista de grupos aceitos pelo serviço. Os grupos adicionais agora usam uma extensão de dados dentro do envelope já aceito; clientes novos validam e descompactam esses grupos, e clientes anteriores os ignoram. Não houve alteração no servidor, nas sessões nem no armazenamento dos códigos. O teste de contrato confere o checksum e a lista de grupos do serviço implantado.
+
 ## Histórico das revisões anteriores
 
 ## Revisão atual: confirmação de build ao reativar
