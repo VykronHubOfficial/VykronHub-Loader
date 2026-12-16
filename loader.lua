@@ -1,4 +1,10 @@
 -- VykronHub MultiJogos: carregamento autorizado pelo servidor.
+-- The official entry uses production profiles even after an isolated UI test.
+do
+    local E=getgenv()
+    E.__VykronForgeIsolated223=nil;E.__VykronForgeTest=nil
+    E.__VykronForgeEntry=nil;E.__VykronForgeForce=nil
+end
 assert(type(readfile)=="function" and type(writefile)=="function", "Executor sem arquivos locais")
 if type(makefolder)=="function" then pcall(makefolder,"VykronHub") end
 -- Migra a pasta antiga (AriseStudyHub -> VykronHub) uma unica vez, para ninguem perder
