@@ -1,0 +1,25 @@
+{
+  "build": "VYKRON-ARISE-FORGE-TEST240",
+  "revision": "teams-floor240",
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "test/teams240",
+  "sourceCommit": "b50b0db509cd1449946a3efeed88a3b6fda74850",
+  "runtimeRepository": "VykronHubOfficial/VykronHub-Loader",
+  "runtimeBranch": "test/teams240",
+  "licensed": true,
+  "preset": "Weak",
+  "bytes": 3622642,
+  "sha256": "e2118f7641dfe248e2b262c7de7ae585dcea2a5a97f50c7ff04d32c729fb6fa3",
+  "checks": 8192,
+  "profileNamespace": "VykronHub/Teams240-test/",
+  "before": {
+    "sourceMain": "1123dfc128e40e3586da64aa48b7dbd95ccd1499",
+    "runtimeMain": "47aac9a66570a78280b8de86f3f5a8fa264ada3d",
+    "loaderMain": "f41e0d0cfea8fdf3ea299967b9f5c38421f44b0a",
+    "previousTest": "b59193e9143f5650a84d1964178bea3223c80403"
+  },
+  "validationGaps": [
+    "Physical Android/iOS",
+    "Extended live castle replay with build thresholds"
+  ]
+}

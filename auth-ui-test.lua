@@ -142,7 +142,7 @@ function session.arm()
     if session.queued or not enabled() then return end
     local auth = env.__VykronHubLicense
     if auth and not auth:isValid() then return end
-    local source = string.format('assert(loadstring(readfile("VykronHub/Party237-test/AutoExecute.luau")))(%s, true, %q)', tostring(userId), originGameId)
+    local source = string.format('assert(loadstring(readfile("VykronHub/Teams240-test/AutoExecute.luau")))(%s, true, %q)', tostring(userId), originGameId)
     local ok, problem = pcall(queue, source)
     session.queued, session.problem = ok, not ok and tostring(problem) or nil
 end
@@ -157,7 +157,7 @@ end)
 if resume and env.__VykronHubResumeJob ~= game.JobId then
     env.__VykronHubResumeJob = game.JobId
     local ok, problem = pcall(function()
-        assert(loadstring(readfile("VykronHub/Party237-test/Loader.luau")))(true)
+        assert(loadstring(readfile("VykronHub/Teams240-test/Loader.luau")))(true)
     end)
     if not ok then warn("[VykronHub] Nao foi possivel abrir o loader: " .. tostring(problem)) end
 end
@@ -452,7 +452,7 @@ local function installLoaderLocale(root, preferences, persist)
         ["A inicializacao demorou demais. Tente novamente com o jogo carregado."]="Initialization timed out. Try again once the game has loaded.",
         ["Nao foi possivel salvar a key para continuidade por teleporte."]="Could not save the key for teleport continuity.",
         ["Falha ao baixar novamente a hub. Confira a conexao."]="Could not download the hub again. Check your connection.",
-        ["A hub recebida continua com erro de compilacao apos 3 tentativas. Detalhes: VykronHub/Party237-test/loader-error.json."]="The hub still fails to compile after 3 attempts. Details: VykronHub/Party237-test/loader-error.json.",
+        ["A hub recebida continua com erro de compilacao apos 3 tentativas. Detalhes: VykronHub/Teams240-test/loader-error.json."]="The hub still fails to compile after 3 attempts. Details: VykronHub/Teams240-test/loader-error.json.",
         ["Falha na validacao da sessao. Valide sua key novamente."]="Session validation failed. Validate your key again.",
         ["Nao foi possivel recuperar a sessao. Valide manualmente."]="Could not recover the session. Validate manually.",
         ["Nao foi possivel recuperar a sessao por falha de conexao. Tente novamente."]="Could not recover the session due to a connection failure. Try again.",
@@ -641,7 +641,7 @@ function Controller:setAutoExecute(enabled)
     profile.userId, profile.autoExecute = player.UserId, enabled
     writefile(path, Http:JSONEncode(profile))
     if enabled then
-        return assert(loadstring(readfile("VykronHub/Party237-test/AutoExecute.luau")))(player.UserId, false, self.gameId)
+        return assert(loadstring(readfile("VykronHub/Teams240-test/AutoExecute.luau")))(player.UserId, false, self.gameId)
     end
     local oldSession = env.__AriseAutoSession
     if oldSession and oldSession.connection then oldSession.connection:Disconnect() end
@@ -1131,7 +1131,7 @@ local function launch(key, automatic)
         assert(type(requestHttp) == "function", "Executor sem suporte a requisicoes POST.")
         assert(type(readfile) == "function" and type(writefile) == "function", "Executor sem arquivos locais.")
         if type(makefolder) == "function" then pcall(makefolder, "VykronHub") end
-        writefile("VykronHub/Party237-test/AutoExecute.luau", bootstrap)
+        writefile("VykronHub/Teams240-test/AutoExecute.luau", bootstrap)
         local oldAuto = env.__AriseAutoSession
         if oldAuto and oldAuto.connection then oldAuto.connection:Disconnect() end
         env.__AriseAutoSession = nil
@@ -1273,7 +1273,7 @@ local function launch(key, automatic)
         compileProblem = table.concat(notes, " | "):sub(1, 1200)
         warn("[VykronHub] Runtime compile attempt " .. compileAttempt .. ": " .. compileProblem)
         pcall(function()
-            writefile("VykronHub/Party237-test/loader-error.json", Http:JSONEncode({stage = "compile", attempt = compileAttempt,
+            writefile("VykronHub/Teams240-test/loader-error.json", Http:JSONEncode({stage = "compile", attempt = compileAttempt,
                 placeId = game.PlaceId, gameId = game.GameId, utc = os.date("!%Y-%m-%dT%H:%M:%SZ"),
                 executor = executorName(), bytes = #source, message = compileProblem}))
         end)
@@ -1290,19 +1290,19 @@ local function launch(key, automatic)
         end
     end
     if not fn then
-        c:stop("A hub recebida continua com erro de compilacao apos 3 tentativas. Detalhes: VykronHub/Party237-test/loader-error.json.")
+        c:stop("A hub recebida continua com erro de compilacao apos 3 tentativas. Detalhes: VykronHub/Teams240-test/loader-error.json.")
         busy = false return
     end
     -- A stale error file from an earlier failed attempt would look like a current failure: remove it,
     -- or keep a clearly labelled note when the hub only compiled through a fallback.
     pcall(function()
         if compileTries > 1 or compileForm ~= "loadstring+name" then
-            writefile("VykronHub/Party237-test/loader-error.json", Http:JSONEncode({stage = "compile-recovered", form = compileForm,
+            writefile("VykronHub/Teams240-test/loader-error.json", Http:JSONEncode({stage = "compile-recovered", form = compileForm,
                 attempt = compileTries, executor = executorName(), utc = os.date("!%Y-%m-%dT%H:%M:%SZ"),
                 bytes = #source, message = table.concat(compileNotes, " | "):sub(1, 600),
                 earlier = compileProblem and compileProblem:sub(1, 600) or nil}))
-        elseif type(isfile) == "function" and type(delfile) == "function" and isfile("VykronHub/Party237-test/loader-error.json") then
-            delfile("VykronHub/Party237-test/loader-error.json")
+        elseif type(isfile) == "function" and type(delfile) == "function" and isfile("VykronHub/Teams240-test/loader-error.json") then
+            delfile("VykronHub/Teams240-test/loader-error.json")
         end
     end)
     local saved = pcall(function()
@@ -1319,8 +1319,8 @@ local function launch(key, automatic)
     end)
     if not saved then c:stop("Nao foi possivel salvar a key para continuidade por teleporte.") busy = false return end
     -- Only needed by the hub's existing capability check. Never store the downloaded runtime locally.
-    writefile("VykronHub/Party237-test/Hub.luau", '-- Runtime servido exclusivamente pelo loader.\nerror("Use VykronHub_Loader.luau")')
-    env.__VykronForgeTest=true;env.__VykronForgeEntry="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/party237/loader-ui-test.lua"
+    writefile("VykronHub/Teams240-test/Hub.luau", '-- Runtime servido exclusivamente pelo loader.\nerror("Use VykronHub_Loader.luau")')
+    env.__VykronForgeTest=true;env.__VykronForgeEntry="https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/teams240/loader-ui-test.lua"
     c.launchThread = task.spawn(function()
         -- VYKRON-RUNTIME-DIAGNOSTIC-1: do not discard the startup error.
         local ok, runtimeProblem = xpcall(fn, function(value)
@@ -1343,7 +1343,7 @@ local function launch(key, automatic)
             diagnostic = diagnostic:gsub("%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x", "[KEY REDACTED]"):sub(1, 4000)
             warn("[Vykron] Runtime initialization failed: " .. diagnostic)
             pcall(function()
-                writefile("VykronHub/Party237-test/loader-error.json", Http:JSONEncode({
+                writefile("VykronHub/Teams240-test/loader-error.json", Http:JSONEncode({
                     stage = "runtime", version = "VYKRON-RUNTIME-DIAGNOSTIC-1",
                     placeId = game.PlaceId, gameId = game.GameId,
                     releaseId = c.moduleRelease, bytes = #source,
@@ -1355,7 +1355,7 @@ local function launch(key, automatic)
         if c:isValid() then bindOriginal() end
         if not ok then
             local firstLine = diagnostic:match("^[^\r\n]+") or "Unknown runtime error"
-            c:stop("Erro ao iniciar: " .. firstLine:sub(1, 180) .. " | Detalhes: VykronHub/Party237-test/loader-error.json")
+            c:stop("Erro ao iniciar: " .. firstLine:sub(1, 180) .. " | Detalhes: VykronHub/Teams240-test/loader-error.json")
         elseif c.ready and c:isValid() then gui.Enabled = false end
         if c.ready or not c.active then busy = false end
     end)
@@ -1376,7 +1376,7 @@ local function submit(automatic)
         end
         local first=text:match("^[^\r\n]+")or "Unknown error"
         local message="Falha ao carregar: "..first:sub(1,160)
-        pcall(function()writefile("VykronHub/Party237-test/loader-error.json",Http:JSONEncode({version="LOADER-TEST166",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
+        pcall(function()writefile("VykronHub/Teams240-test/loader-error.json",Http:JSONEncode({version="LOADER-TEST166",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
         busy = false
         local c = env.__VykronHubLicense
         if c then c:stop(message)else show(message)end
@@ -1398,8 +1398,8 @@ elseif resume == true then
     status.Text = "Nao foi possivel ler uma key salva. Cole a key para continuar."
 end
 ]=====]
-writefile("VykronHub/Party237-test/Loader.luau",source)
-writefile("VykronHub/Party237-test/AutoExecute.luau",[====[
+writefile("VykronHub/Teams240-test/Loader.luau",source)
+writefile("VykronHub/Teams240-test/AutoExecute.luau",[====[
 local userId, resume, originGameId = ...
 if not game:IsLoaded() then game.Loaded:Wait() end
 local player = game:GetService("Players").LocalPlayer
@@ -1432,7 +1432,7 @@ function session.arm()
     if session.queued or not enabled() then return end
     local auth = env.__VykronHubLicense
     if auth and not auth:isValid() then return end
-    local source = string.format('assert(loadstring(readfile("VykronHub/Party237-test/AutoExecute.luau")))(%s, true, %q)', tostring(userId), originGameId)
+    local source = string.format('assert(loadstring(readfile("VykronHub/Teams240-test/AutoExecute.luau")))(%s, true, %q)', tostring(userId), originGameId)
     local ok, problem = pcall(queue, source)
     session.queued, session.problem = ok, not ok and tostring(problem) or nil
 end
@@ -1447,11 +1447,11 @@ end)
 if resume and env.__VykronHubResumeJob ~= game.JobId then
     env.__VykronHubResumeJob = game.JobId
     local ok, problem = pcall(function()
-        assert(loadstring(readfile("VykronHub/Party237-test/Loader.luau")))(true)
+        assert(loadstring(readfile("VykronHub/Teams240-test/Loader.luau")))(true)
     end)
     if not ok then warn("[VykronHub] Nao foi possivel abrir o loader: " .. tostring(problem)) end
 end
 return session
 ]====])
-assert(readfile("VykronHub/Party237-test/Loader.luau")==source,"Falha ao salvar loader")
+assert(readfile("VykronHub/Teams240-test/Loader.luau")==source,"Falha ao salvar loader")
 assert(loadstring(source))(...==true)
