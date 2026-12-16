@@ -1,0 +1,25 @@
+{
+  "build": "VYKRON-ARISE-FORGE-TEST244",
+  "revision": "party-menu244",
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "test/party-menu244",
+  "sourceCommit": "5351dc986e3fd397364964ac975cb81c507458bb",
+  "runtimeRepository": "VykronHubOfficial/VykronHub-Loader",
+  "runtimeBranch": "test/party-menu244",
+  "licensed": true,
+  "preset": "Weak",
+  "bytes": 3673387,
+  "sha256": "037149bee1e91f9fc21fc82c68a10043869c2afb0fcec1b884a0ec5aae16fb00",
+  "checks": 246,
+  "profileNamespace": "VykronHub/PartyMenu244-test/",
+  "before": {
+    "sourceMain": "632963f0016dba71abd6e00108778795801d351a",
+    "runtimeMain": "1d6fa66fff8b6b399a8a737702e6f2fe2ac2e0dd",
+    "loaderMain": "f41e0d0cfea8fdf3ea299967b9f5c38421f44b0a",
+    "previousTest": "b59193e9143f5650a84d1964178bea3223c80403"
+  },
+  "validationGaps": [
+    "Physical Android/iOS touch",
+    "Visual review of all themes"
+  ]
+}
