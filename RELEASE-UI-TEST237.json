@@ -1,0 +1,27 @@
+{
+  "build": "VYKRON-ARISE-FORGE-TEST237",
+  "revision": "party-auto237",
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "test/party237",
+  "sourceCommit": "c8a94fc5b894f3cbe48e3baac22ae0aadafd49fe",
+  "runtimeRepository": "VykronHubOfficial/VykronHub-Loader",
+  "runtimeBranch": "test/party237",
+  "licensed": true,
+  "preset": "Weak",
+  "bytes": 3600928,
+  "sha256": "47dcd053b8bf6f359275c69ad9a1da9ec9ec439988f46e1872fdb325cc7f835c",
+  "checks": 8038,
+  "profileNamespace": "VykronHub/Party237-test/",
+  "before": {
+    "sourceMain": "41a18b0a18806e7a30318df1f20d4d4b63d323fb",
+    "runtimeMain": "e09c5867777e603854341c962f2a5607ee690e56",
+    "loaderMain": "f41e0d0cfea8fdf3ea299967b9f5c38421f44b0a",
+    "previousTest": "b59193e9143f5650a84d1964178bea3223c80403"
+  },
+  "validationGaps": [
+    "Two licensed clients entering and replaying together",
+    "Heavenly server with HeavenPartyEnabled=true",
+    "Physical Android/iOS",
+    "Coordinated Rift island changes are not implemented; solo exit is blocked"
+  ]
+}
