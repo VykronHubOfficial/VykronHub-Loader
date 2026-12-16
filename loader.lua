@@ -74,7 +74,7 @@ end
 function Policy.classify(status, reply)
     local code = type(reply) == "table" and reply.erro or nil
     if code == "SESSAO_INVALIDA" then return "reauth" end
-    if code == "KEY_INVALIDA" or code == "KEY_EXPIRADA" or code == "KEY_REVOGADA"
+    if code == "ACESSO_BLOQUEADO" or code == "ATUALIZE_LOADER" or code == "KEY_INVALIDA" or code == "KEY_EXPIRADA" or code == "KEY_REVOGADA"
         or code == "DISPOSITIVO_INVALIDO" then return "stop" end
     if status == 200 then return "success" end
     if status == 0 or status == 429 or status >= 500 then return "retry" end
@@ -276,6 +276,19 @@ local function getDevice()
     writefile(path, valueNew)
     assert(readfile(path) == valueNew, "Nao foi possivel salvar o dispositivo")
     return valueNew
+end
+-- Device evidence is sent only to the license API; never stored or printed locally.
+local function licenseIdentity()
+    local result = {}
+    local function capture(kind, fn)
+        if type(fn) ~= "function" then return end
+        local ok, value = pcall(fn)
+        if ok and type(value) == "string" and #value >= 8 and #value <= 512
+            and not value:find("[%z\1-\31]") then result[kind] = value end
+    end
+    capture("hwid", env.gethwid or env.get_hwid or gethwid or get_hwid)
+    capture("clientId", function() return game:GetService("RbxAnalyticsService"):GetClientId() end)
+    return result
 end
 local old = env.__VykronHubLicense
 if old and type(old.stop) == "function" then old:stop(nil, true) end
@@ -1123,6 +1136,8 @@ local messages = {
     SCRIPT_CHANGED="A hub foi atualizada durante o download. Tente novamente.",
     SCRIPT_TRANSFER_INVALID="Uma parte do download da hub veio invalida. Tente novamente.",
     SCRIPT_INTEGRITY="O download da hub veio incompleto ou alterado. Tente novamente.",
+    ACESSO_BLOQUEADO = "Acesso bloqueado permanentemente. Entre em contato com o suporte.",
+    ATUALIZE_LOADER = "Atualize o loader oficial para validar este dispositivo.",
     KEY_INVALIDA = "Key invalida.", KEY_REVOGADA = "Key revogada.", KEY_EXPIRADA = "Sua key expirou.",
     DISPOSITIVO_INVALIDO = "Dispositivo ou vinculo alterado. Valide manualmente; para trocar de aparelho, use /resethwid no Discord.",
     SESSAO_INVALIDA = "Sessao invalidada ou servidor reiniciado. Valide a key novamente.",
@@ -1242,7 +1257,7 @@ do
         assert(self:isValid(),"Sessao encerrada")
         if code~=200 or type(reply)~="table" or reply.ok~=true or reply.protocolo~=2 then
             if Policy.classify(code,reply)=="stop" and type(reply)=="table"
-                and (reply.erro=="KEY_EXPIRADA" or reply.erro=="KEY_REVOGADA" or reply.erro=="DISPOSITIVO_INVALIDO") then
+                and (reply.erro=="ACESSO_BLOQUEADO" or reply.erro=="ATUALIZE_LOADER" or reply.erro=="KEY_EXPIRADA" or reply.erro=="KEY_REVOGADA" or reply.erro=="DISPOSITIVO_INVALIDO") then
                 self:stop(problem(reply,"Acesso encerrado"))
             end
             error(type(reply)=="table" and tostring(reply.erro or "MODULE_REQUEST_FAILED") or "MODULE_REQUEST_FAILED",0)
@@ -1313,7 +1328,7 @@ local function launch(key, automatic)
         show(problem(resolved, "Atualize o servidor para a versao MultiJogos ou tente novamente."))
         return
     end
-    local code, reply, _, startedAt = startupPost("/v1/ativar", {key = key, userId = tostring(player.UserId), dispositivo = device, gameId = tostring(game.GameId), automatico = automatic == true, vinculoEsperado = bindingEpoch})
+    local code, reply, _, startedAt = startupPost("/v1/ativar", {key = key, userId = tostring(player.UserId), dispositivo = device, gameId = tostring(game.GameId), automatico = automatic == true, vinculoEsperado = bindingEpoch, identidade = licenseIdentity()})
     if not gui.Parent then busy = false return end
     local c = setmetatable({active = true, deadline = 0, renewAt = 0, device = device,
         gameId = tostring(game.GameId), hubId = resolved.hub.id}, Controller)
