@@ -1,5 +1,10 @@
 # Arise / Vykron Hub — Prioridades TEST228
 
+## Revisão atual 232: cartas no padrão de Prioridades
+Cartas da Trial agora usam uma lista de uma coluna nos dois layouts, com linhas de 88px, arte nativa, nome, efeito, raridade, número e três barras de arraste. As setas e a seleção ON/OFF ficam alinhadas à direita. ON/OFF altera somente a seleção de cartas prioritárias, sem ativar o modo ou alterar Auto Cards. O arraste mantém a prévia que acompanha o ponteiro e as mesmas rotinas salvas. As barras usam cor de texto do tema e a marca de contraste persistente.
+
+Auto Quest: o cliente observado ainda executava um catálogo anterior com 29 atividades e sem a chave quest; portanto o card não existia naquela instância. Nesta revisão o catálogo atualizado contém Auto Quest. Ao migrar uma ordem antiga sem esse card, ele é inserido após Limit Breaker; uma posição já escolhida pelo usuário permanece. O teste confirma a presença nas duas árvores de renderização. Não promover esta revisão ao ativo.
+
 ## Revisão atual 231: fila independente, Auto Quest e códigos por aba
 ON/OFF de cada card agora salva somente sua participação na fila. Não altera o botão original do Limit Breaker, Auto Quest, World Boss, raids, Storm ou Farm. A função deve estar ligada em sua aba original para ficar disponível. A primeira participante disponível assume; as demais ficam pausadas, com as escolhas originais preservadas. Master OFF devolve o controle aos sistemas originais.
 
