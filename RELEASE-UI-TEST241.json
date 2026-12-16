@@ -1,0 +1,26 @@
+{
+  "build": "VYKRON-ARISE-FORGE-TEST241",
+  "revision": "refill-current241",
+  "sourceRepository": "VykronHubOfficial/vykron-script-modular",
+  "sourceBranch": "test/refill241",
+  "sourceCommit": "c4ce6766eb7abacaa56c87e95a34f7b3941a713f",
+  "runtimeRepository": "VykronHubOfficial/VykronHub-Loader",
+  "runtimeBranch": "test/refill241",
+  "licensed": true,
+  "preset": "Weak",
+  "bytes": 3636085,
+  "sha256": "02cf4b972323660da1fd8239933ba0a69c3b2e32edbe744d0fe89213597eb5af",
+  "checks": 8206,
+  "profileNamespace": "VykronHub/Refill241-test/",
+  "before": {
+    "sourceMain": "1123dfc128e40e3586da64aa48b7dbd95ccd1499",
+    "runtimeMain": "47aac9a66570a78280b8de86f3f5a8fa264ada3d",
+    "loaderMain": "f41e0d0cfea8fdf3ea299967b9f5c38421f44b0a",
+    "previousTest": "b59193e9143f5650a84d1964178bea3223c80403"
+  },
+  "validationGaps": [
+    "Physical Android/iOS",
+    "Live entry after clearing old event return on chefrodolpho",
+    "Extended live replay with build thresholds"
+  ]
+}

@@ -2,14 +2,14 @@
 local E=getgenv()
 local P=game:GetService("Players").LocalPlayer
 local Http=game:GetService("HttpService")
-local build="VYKRON-ARISE-FORGE-TEST240"
-local marker="VykronHub/Teams240-test/Launcher/QuestTest-TEST166-"..P.UserId..".json"
+local build="VYKRON-ARISE-FORGE-TEST241"
+local marker="VykronHub/Refill241-test/Launcher/QuestTest-TEST166-"..P.UserId..".json"
 assert(E.__VykronHubLicense and E.__VykronHubLicense:isValid(),"Valide a licença pelo loader de teste.")
 local h=assert(E.__VykronHub)
 assert(h.state.build==build,"A versão nova precisa iniciar diretamente pelo loader de teste.")
 if type(E.VykronForgeTestStop)=="function"then E.VykronForgeTestStop()end
 for version=142,165 do
- local path="VykronHub/Teams240-test/Launcher/QuestTest-TEST"..version.."-"..P.UserId..".json"
+ local path="VykronHub/Refill241-test/Launcher/QuestTest-TEST"..version.."-"..P.UserId..".json"
  local ok,v=pcall(function()return Http:JSONDecode(readfile(path))end)
  if ok and type(v)=="table"and v.userId==P.UserId and v.armed==true then v.armed=false;writefile(path,Http:JSONEncode(v))end
 end
@@ -24,19 +24,19 @@ local function checkpoint()
 end
 checkpoint()
 local normalAuto
-pcall(function()normalAuto=readfile("VykronHub/Teams240-test/AutoExecute.luau")end)
+pcall(function()normalAuto=readfile("VykronHub/Refill241-test/AutoExecute.luau")end)
 local auto=[====[
 -- VYKRON-AUTO-TEST166: the normal queued file now dispatches straight to the new authenticated Hub.
-assert(loadstring(readfile("VykronHub/Teams240-test/Launcher/Launch-arise-166.lua")))(true)
+assert(loadstring(readfile("VykronHub/Refill241-test/Launcher/Launch-arise-166.lua")))(true)
 ]====]
-writefile("VykronHub/Teams240-test/AutoExecute.luau",auto)
+writefile("VykronHub/Refill241-test/AutoExecute.luau",auto)
 local conn=P.OnTeleport:Connect(function(phase)if phase==Enum.TeleportState.Started then pcall(checkpoint)end end)
 E.VykronForgeTestStop=function()
  stopped=true;conn:Disconnect()
  pcall(writefile,marker,Http:JSONEncode({userId=P.UserId,armed=false,build=build}))
  pcall(function()
-  local current=readfile("VykronHub/Teams240-test/AutoExecute.luau")
-  if normalAuto and current:find("VYKRON%-AUTO%-TEST166")then writefile("VykronHub/Teams240-test/AutoExecute.luau",normalAuto)end
+  local current=readfile("VykronHub/Refill241-test/AutoExecute.luau")
+  if normalAuto and current:find("VYKRON%-AUTO%-TEST166")then writefile("VykronHub/Refill241-test/AutoExecute.luau",normalAuto)end
  end)
 end
 local queue=queue_on_teleport or queueonteleport or(syn and syn.queue_on_teleport)
