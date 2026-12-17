@@ -41,7 +41,7 @@ pcall(function()
         end
     end
 end)
-local source=[=====[-- LOADER-ACTIVE252 · split panel and production canonical cache
+local source=[=====[-- LOADER-ACTIVE255 · split panel and production canonical cache
 
 -- Vykron Hub licensed loader. No Discord/GitHub/admin secrets belong in this file.
 local resume = ...
@@ -110,6 +110,7 @@ return Policy
 
 end)()
 local bootstrap = [====[
+-- VYKRON-AUTOEXEC-255
 local userId,resume,originGameId=...
 if not game:IsLoaded()then game.Loaded:Wait()end
 local player=game:GetService("Players").LocalPlayer
@@ -126,20 +127,24 @@ local function enabled()
     local h=data.houses
     local journey=type(data.guild)=="table"and data.guild.journey or nil
     local guildReturn=originGameId=="7074860883"and type(journey)=="table"and journey.phase=="return"and type(journey.nextWorld)=="number"and journey.nextWorld>=1 and journey.nextWorld<=3
-    return data.autoExecute==true or guildReturn or(originGameId=="7074860883"and type(h)=="table"and h.enabled==true and type(h.route)=="table"and type(h.route.nextWorld)=="number"and h.route.nextWorld>=1 and h.route.nextWorld<=3)
+    local route=data.raidTravel
+    local raidReturn=originGameId=="7074860883"and type(route)=="table"and type(route.originWorld)=="number"
+        and route.originWorld>=1 and route.originWorld<=3 and(route.phase=="going"or route.phase=="returning")
+        and type(route.expiresAt)=="number"and route.expiresAt>workspace:GetServerTimeNow()
+    return data.autoExecute==true or raidReturn or guildReturn or(originGameId=="7074860883"and type(h)=="table"and h.enabled==true and type(h.route)=="table"and type(h.route.nextWorld)=="number"and h.route.nextWorld>=1 and h.route.nextWorld<=3)
 end
 if not enabled()then return nil end
 env.__VykronAutoSessions=env.__VykronAutoSessions or {}
 local key=originGameId..":"..userId
 local old=env.__VykronAutoSessions[key]
 local session
-if old and old.version=="multi-2"and old.player==player and old.jobId==game.JobId and old.connection and old.connection.Connected then
+if old and old.version=="multi-255"and old.player==player and old.jobId==game.JobId and old.connection and old.connection.Connected then
     session=old
 else
     if old and old.connection then old.connection:Disconnect()end
     local legacy=env.__AriseAutoSession
     if legacy and legacy.connection then legacy.connection:Disconnect()end
-    session={version="multi-2",originGameId=originGameId,player=player,jobId=game.JobId,queued=false,helperPath=helperPath,loaderPath=loaderPath}
+    session={version="multi-255",originGameId=originGameId,player=player,jobId=game.JobId,queued=false,helperPath=helperPath,loaderPath=loaderPath}
     env.__VykronAutoSessions[key]=session
     function session.arm()
         if session.queued then return true end
@@ -200,7 +205,7 @@ local function networkNote(route,result,transport,started,status,part)
         elapsed=math.floor((os.clock()-started)*1000),status=tonumber(status) or 0,
         part=part or (env.__VykronHubLoaderStatus or {}).part,parts=(env.__VykronHubLoaderStatus or {}).parts}
     if #networkHistory>20 then table.remove(networkHistory,1) end
-    local report={version="LOADER-ACTIVE252",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
+    local report={version="LOADER-ACTIVE255",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
     env.__VykronHubLoaderNetwork=report
     pcall(function() writefile("VykronHub/loader-network.json",Http:JSONEncode(report)) end)
 end
@@ -328,7 +333,7 @@ local function copyDiagnostics250(view)
         if type(r)=="table"then rows[#rows+1]={stage=word(r.stage),result=word(r.result),transport=word(r.transport),status=tonumber(r.status),elapsed=tonumber(r.elapsed),part=tonumber(r.part),parts=tonumber(r.parts)}end
     end
     local device=env.__VykronDeviceCapabilities or{}
-    local data=Http:JSONEncode({version="LOADER-ACTIVE252",loaderRevision="LOADER-ACTIVE252",deviceIdentity={hwid=device.hwid==true,clientId=device.clientId==true},gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
+    local data=Http:JSONEncode({version="LOADER-ACTIVE255",loaderRevision="LOADER-ACTIVE255",deviceIdentity={hwid=device.hwid==true,clientId=device.clientId==true},gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
     local saved=pcall(writefile,"VykronHub/loader-diagnostic.json",data)
     local copied=type(setclipboard)=="function"and pcall(setclipboard,data)
     view.notice.Text=copied and "Diagnostico copiado. Envie para o suporte."or saved and "Diagnostico salvo em VykronHub/loader-diagnostic.json."or"Nao foi possivel copiar ou salvar o diagnostico."
@@ -1753,7 +1758,7 @@ local function submit(automatic)
         end
         local first=text:match("^[^\r\n]+")or "Unknown error"
         local message="Falha ao carregar: "..first:sub(1,160)
-        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-ACTIVE252",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
+        pcall(function()writefile("VykronHub/loader-error.json",Http:JSONEncode({version="LOADER-ACTIVE255",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
         busy = false
         local c = env.__VykronHubLicense
         if c then c:stop(message)else show(message)end
@@ -1782,6 +1787,7 @@ local loaderCache="VykronHub/Profiles/Loader_"..gameCacheId..".luau"
 local autoCache="VykronHub/Profiles/AutoExecute_"..gameCacheId..".luau"
 writefile(loaderCache,source)
 writefile(autoCache,[====[
+-- VYKRON-AUTOEXEC-255
 local userId,resume,originGameId=...
 if not game:IsLoaded()then game.Loaded:Wait()end
 local player=game:GetService("Players").LocalPlayer
@@ -1798,20 +1804,24 @@ local function enabled()
     local h=data.houses
     local journey=type(data.guild)=="table"and data.guild.journey or nil
     local guildReturn=originGameId=="7074860883"and type(journey)=="table"and journey.phase=="return"and type(journey.nextWorld)=="number"and journey.nextWorld>=1 and journey.nextWorld<=3
-    return data.autoExecute==true or guildReturn or(originGameId=="7074860883"and type(h)=="table"and h.enabled==true and type(h.route)=="table"and type(h.route.nextWorld)=="number"and h.route.nextWorld>=1 and h.route.nextWorld<=3)
+    local route=data.raidTravel
+    local raidReturn=originGameId=="7074860883"and type(route)=="table"and type(route.originWorld)=="number"
+        and route.originWorld>=1 and route.originWorld<=3 and(route.phase=="going"or route.phase=="returning")
+        and type(route.expiresAt)=="number"and route.expiresAt>workspace:GetServerTimeNow()
+    return data.autoExecute==true or raidReturn or guildReturn or(originGameId=="7074860883"and type(h)=="table"and h.enabled==true and type(h.route)=="table"and type(h.route.nextWorld)=="number"and h.route.nextWorld>=1 and h.route.nextWorld<=3)
 end
 if not enabled()then return nil end
 env.__VykronAutoSessions=env.__VykronAutoSessions or {}
 local key=originGameId..":"..userId
 local old=env.__VykronAutoSessions[key]
 local session
-if old and old.version=="multi-2"and old.player==player and old.jobId==game.JobId and old.connection and old.connection.Connected then
+if old and old.version=="multi-255"and old.player==player and old.jobId==game.JobId and old.connection and old.connection.Connected then
     session=old
 else
     if old and old.connection then old.connection:Disconnect()end
     local legacy=env.__AriseAutoSession
     if legacy and legacy.connection then legacy.connection:Disconnect()end
-    session={version="multi-2",originGameId=originGameId,player=player,jobId=game.JobId,queued=false,helperPath=helperPath,loaderPath=loaderPath}
+    session={version="multi-255",originGameId=originGameId,player=player,jobId=game.JobId,queued=false,helperPath=helperPath,loaderPath=loaderPath}
     env.__VykronAutoSessions[key]=session
     function session.arm()
         if session.queued then return true end
@@ -1857,4 +1867,60 @@ return session
 ]====])
 
 assert(readfile(loaderCache)==source,"Falha ao salvar loader")
+assert(readfile(autoCache):find("VYKRON-AUTOEXEC-255",1,true),"Falha ao salvar Auto Execute")
+local retireLegacy255=(function()
+-- Retire only the two owned Arise legacy entry files; keep their contents locally.
+return function(D)
+    if tostring(D.gameId)~='7074860883'then return{skipped=true}end
+    local core='VykronHub/Profiles/Loader_7074860883.luau'
+    local helper='VykronHub/Profiles/AutoExecute_7074860883.luau'
+    local function revision(text,pattern)
+        return type(text)=='string'and tonumber(text:match(pattern))or 0
+    end
+    assert(revision(D.read(core),'LOADER%-ACTIVE(%d+)')>=255,'Reexecute o loader oficial atualizado.')
+    assert(revision(D.read(helper),'VYKRON%-AUTOEXEC%-(%d+)')>=255,'Auto Execute atual nao foi salvo.')
+    local aliases={
+        {name='Loader',path='VykronHub/Loader.luau',source=[==[
+-- VYKRON-LEGACY-REDIRECT255: compatibility path; never run an archived loader.
+local source=readfile('VykronHub/Profiles/Loader_7074860883.luau')
+local revision=type(source)=='string'and tonumber(source:match('LOADER%-ACTIVE(%d+)'))
+assert(revision and revision>=255,'Reexecute o loader oficial atualizado.')
+return assert(loadstring(source))(...)
+]==]},
+        {name='AutoExecute',path='VykronHub/AutoExecute.luau',source=[==[
+-- VYKRON-LEGACY-REDIRECT255: already queued legacy callbacks reach the current helper.
+local source=readfile('VykronHub/Profiles/AutoExecute_7074860883.luau')
+local revision=type(source)=='string'and tonumber(source:match('VYKRON%-AUTOEXEC%-(%d+)'))
+assert(revision and revision>=255,'Reexecute o loader oficial atualizado.')
+return assert(loadstring(source))(...)
+]==]},
+    }
+    if type(D.mkdir)=='function'then pcall(D.mkdir,'VykronHub/Archive')end
+    local archived,redirected=0,0
+    for _,entry in ipairs(aliases)do
+        local found,old=pcall(D.read,entry.path)
+        if found and old~=entry.source then
+            local preserved=false
+            for index=1,100 do
+                local backup='VykronHub/Archive/'..entry.name..'-before255-'..index..'.luau'
+                local exists,previous=pcall(D.read,backup)
+                if exists and previous==old then preserved=true;break end
+                if not exists then
+                    D.write(backup,old);assert(D.read(backup)==old,'Falha ao arquivar loader anterior.')
+                    archived+=1;preserved=true;break
+                end
+            end
+            assert(preserved,'Arquivo de loaders anteriores cheio; atualizacao interrompida.')
+        end
+        if not found or old~=entry.source then
+            D.write(entry.path,entry.source)
+            assert(D.read(entry.path)==entry.source,'Falha ao atualizar continuidade; reexecute o loader oficial.')
+            redirected+=1
+        end
+    end
+    return{revision=255,archived=archived,redirected=redirected}
+end
+
+end)()
+getgenv().__VykronContinuityMigration255=retireLegacy255({gameId=gameCacheId,read=readfile,write=writefile,mkdir=makefolder})
 assert(loadstring(source))(false)

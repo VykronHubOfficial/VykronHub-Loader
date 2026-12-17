@@ -3,6 +3,14 @@ from pathlib import Path
 import re
 r=Path(__file__).resolve().parents[1]
 base=(r/'build/loader-base252.lua').read_text(encoding='utf-8')
+# Upgrade both copies of the authenticated per-game teleport helper.
+base=base.replace('local userId,resume,originGameId=...', '-- VYKRON-AUTOEXEC-255\nlocal userId,resume,originGameId=...')
+base=base.replace('"multi-2"','"multi-255"')
+base=base.replace('    return data.autoExecute==true or guildReturn or', '''    local route=data.raidTravel
+    local raidReturn=originGameId=="7074860883"and type(route)=="table"and type(route.originWorld)=="number"
+        and route.originWorld>=1 and route.originWorld<=3 and(route.phase=="going"or route.phase=="returning")
+        and type(route.expiresAt)=="number"and route.expiresAt>workspace:GetServerTimeNow()
+    return data.autoExecute==true or raidReturn or guildReturn or''')
 match=re.search(r'local source=\[=====\[(.*?)\]=====\]',base,re.S);assert match
 s=match.group(1)
 panel=(r/'Panel250-Loader.lua').read_text(encoding='utf-8')
@@ -88,9 +96,14 @@ s=s.replace('if gui.Enabled and self.ready and self:isValid() and self.boundHub'
 s=s.replace('elseif c.ready and c:isValid() then gui.Enabled = false end','elseif c.ready and c.presentationComplete252 and c:isValid() then gui.Enabled = false end',1)
 s='-- LOADER-ACTIVE252 · split panel and production canonical cache\n'+s
 s=s.replace('version="LOADER-PANEL250"','version="LOADER-ACTIVE252"').replace('version="LOADER-UX-141"','version="LOADER-ACTIVE252"')
+s=s.replace('LOADER-ACTIVE252','LOADER-ACTIVE255')
 s=s.replace('VykronHub/Cache147-test/','VykronHub/')
 official=base[:match.start(1)]+s+base[match.end(1):]
 official=official.replace('    E.__VykronForgeEntry=nil;E.__VykronForgeForce=nil','    E.__VykronForgeEntry=nil;E.__VykronForgeForce=nil\n    E.__VykronUIStartupTest247=nil;E.__VykronPartyTest237=nil;E.__VykronPartyMenuTest244=nil;E.__VykronRefillTest241=nil;E.__VykronTeamsTest240=nil',1)
+retire=(r/'continuity255.luau').read_text(encoding='utf-8')
+needle='assert(readfile(loaderCache)==source,"Falha ao salvar loader")'
+assert official.count(needle)==1
+official=official.replace(needle, needle+'\nassert(readfile(autoCache):find("VYKRON-AUTOEXEC-255",1,true),"Falha ao salvar Auto Execute")\nlocal retireLegacy255=(function()\n'+retire+'\nend)()\ngetgenv().__VykronContinuityMigration255=retireLegacy255({gameId=gameCacheId,read=readfile,write=writefile,mkdir=makefolder})',1)
 for forbidden in ('127.0.0.1:43147','Cache147-test/','UIStartup247-test/'):
     assert forbidden not in s,forbidden
 (r/'loader.lua').write_text(official,encoding='utf-8')
