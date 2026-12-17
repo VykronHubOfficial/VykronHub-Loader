@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,sys,tempfile
 r=Path(__file__).resolve().parents[1]
-s=(r/'Cache147-Loader.lua').read_text(encoding='utf-8')
+s=(r/(sys.argv[2]if len(sys.argv)>2 else 'Cache147-Loader.lua')).read_text(encoding='utf-8')
 launch=s[s.index('local function launch(key, automatic)'):s.index('    local function bindOriginal()')]
 assert 'startupPost("/v1/jogo"' not in launch
 assert 'identidade = deviceIdentity147' in launch
