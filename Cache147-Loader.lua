@@ -640,15 +640,45 @@ function Controller:attach(callback)
             end)
         end)
     end
+    local observeReadiness249=(function()
+-- Preview-only timing observer. Never blocks Controller:attach or changes license state.
+return function(D)
+    local hub=D.hub()
+    D.spawn(function()
+        while D.clock()-D.started<90 do
+            if not D.current()or D.hub()~=hub then return end
+            local manager=hub and hub.state and hub.state.layoutManager216
+            if manager and manager.ready and manager.presented then
+                local stamp=manager.presentedAt248
+                if type(stamp)~="number"or stamp>=D.executionStarted then
+                    D.report(type(stamp)=="number"and stamp or D.clock(),type(stamp)=="number"and"presentation-stamp"or"poll-50ms")
+                    return
+                end
+            end
+            D.wait(0.05)
+        end
+    end)
+end
+
+end)()
     if not self.ready then
         local h=env.__VykronHub
-        local result={stage="full-open",elapsedMs=math.floor((os.clock()-(env.__VykronCache147Started or os.clock()))*1000),transfer=env.__VykronCache147LastOpen,build=h and h.state and h.state.build,licenseValid=self:isValid()}
-        local phases=env.__VykronCache147Timings
-        local transfer=result.transfer and result.transfer.elapsedMs or 0
-        result.preparation=phases
-        result.stages={authorizationMs=phases.authMs,transferMs=transfer,compileAndPrepareMs=(phases.preExecuteMs or 0)-(phases.authMs or 0)-transfer,initializeMs=result.elapsedMs-(phases.preExecuteMs or 0)}
-        env.__VykronCache147FullResult=result
-        print("CACHE147_READY_TIMING",Http:JSONEncode(result))
+        local started=env.__VykronCache147Started or os.clock()
+        local phases=table.clone(env.__VykronCache147Timings)
+        local transferData=env.__VykronCache147LastOpen and table.clone(env.__VykronCache147LastOpen)
+        local function report(stage,finishedAt,precision)
+            local result={stage=stage,elapsedMs=math.floor((finishedAt-started)*1000),transfer=transferData,build=h and h.state and h.state.build,licenseValid=self:isValid(),precision=precision}
+            local transfer=transferData and transferData.elapsedMs or 0
+            result.preparation=phases
+            result.stages={authorizationMs=phases.authMs,transferMs=transfer,compileAndPrepareMs=(phases.preExecuteMs or 0)-(phases.authMs or 0)-transfer,initializeMs=result.elapsedMs-(phases.preExecuteMs or 0)}
+            if stage=="full-open"then env.__VykronCache147FullResult=result;print("CACHE147_READY_TIMING",Http:JSONEncode(result))
+            else env.__VykronCache147ControllerResult=result;env.__VykronCache147FullResult=nil;print("CACHE147_CONTROLLER_TIMING",Http:JSONEncode(result))end
+        end
+        report("controller-attached",os.clock(),"controller-callback")
+        observeReadiness249({started=started,executionStarted=started+(phases.preExecuteMs or 0)/1000,
+            clock=os.clock,spawn=task.spawn,wait=task.wait,hub=function()return env.__VykronHub end,
+            current=function()return env.__VykronCache147Started==started end,
+            report=function(at,precision)report("full-open",at,precision)end})
     end
     self.ready = true
     gui.Enabled = false

@@ -32,7 +32,7 @@ luau-compile --null Cache147-Loader.lua Cache147-Benchmark.lua
 
 Generated files are the two preview Lua entries; `cache147-client.luau` is the shared client policy. The generator embeds the current licensed loader's session/controller logic. Benchmark SHA256 helpers are retained from the official loader, including known-vector verification for native crypto and the portable fallback. No game runtime or obfuscation preset is changed.
 
-The first local transfer/integrity benchmark on Guih measured 397 ms cold (3662423 bytes) and 103 ms warm (zero source bytes), with a fresh trace. These are loopback preview measurements, not a production or mobile speed guarantee. Full-opening timing is recorded inside the controller's readiness transition, rather than inferred from a later poll. Further results are recorded in the local release report.
+The first local transfer/integrity benchmark on Guih measured 397 ms cold (3662423 bytes) and 103 ms warm (zero source bytes), with a fresh trace. These are loopback preview measurements, not a production or mobile speed guarantee. Timing correction: Controller:attach is an early connection callback, not completed UI readiness. The preview now records controller-attached separately and waits for final presentation readiness. Further results are recorded in the local release report.
 
 Rollback: stop the temporary preview process and reexecute the official main loader. No key reset or profile migration is needed. Physical Android/iOS, remote preview routing, production fallback compatibility and prolonged gameplay remain unverified.
 
@@ -42,4 +42,12 @@ The generated Arise-only preview now activates directly instead of requesting ga
 
 New granular timing splits initial UI, device setup, native readiness, discovery, device identity, activation, transfer, compilation and runtime initialization. Tests: `python tests/auth148.py <luau.exe>` adds seven checks over the actual generated activation prefix.
 
-The detailed baseline measured 4,928 ms total, including discovery 219 ms and activation 1,798 ms. The direct-activation preview measured 4,650 ms, discovery zero and activation 1,753 ms; both used the production authorization service and a warm loopback payload cache. These single samples are not a controlled production/mobile speed guarantee. The staged backend persistence optimization remains fixture-tested and has not been deployed; its benefit is not included in those live numbers.
+The historical controller-attach baseline measured 4,928 ms, including discovery 219 ms and activation 1,798 ms. The direct-activation preview measured 4,650 ms to that early callback, discovery zero and activation 1,753 ms; both used the production authorization service and a warm loopback payload cache. These historical figures exclude remaining presentation work and are not full-opening times or a controlled speed guarantee. The staged backend persistence optimization remains fixture-tested and has not been deployed; its benefit is not included in those live numbers.
+
+## Final presentation readiness / cooperative UI refinement
+
+The test runtime now stamps presentedAt248 after both layouts are built, the requested layout is applied and the visible UI is refreshed. readiness249.luau is embedded by tools/build-cache147-preview.py; it observes that stamp without blocking attachment. Another launch, a replaced Hub or timeout cancels the measurement. Older builds without the stamp use explicit poll-50ms precision. Nine observer checks supplement the existing seven activation and nine cache checks. No authentication, key-storage or device-block checks were removed.
+
+UI247-Preview.lua is the public opt-in entry on this branch. It still requires the existing loopback preview on this PC and a valid real license. The runtime repository is private; its raw entry URL must not be given as a public loadstring. Source and runtime test branches remain test/ui-startup247. The corresponding source report is docs/UI-STARTUP247-TEST.md in VykronHubOfficial/vykron-script-modular.
+
+Final-stamp samples measured 7761 ms (5067 ms runtime), 9016 ms (5728 ms runtime) and 7382 ms (4769 ms runtime). A separate original TEST247 comparison using the corrected observer measured 7160 ms / 4691 ms runtime with poll-50ms precision. These sparse, variable samples do not establish total startup acceleration; the cooperative change targets shorter blocking intervals. Tests on a physical phone and longer sessions remain open. All main branches and production services remain unchanged.

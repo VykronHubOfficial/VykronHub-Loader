@@ -54,15 +54,25 @@ pattern=r'    local resolveCode, resolved = startupPost\("/v1/jogo".*?\n    end\
 inner,count=re.subn(pattern,'    local resolved={hub={id="arise"}}\n    env.__VykronCache147Timings.discoveryMs=0\n',inner,count=1,flags=re.S)
 assert count==1,"Arise discovery preflight shape changed"
 inner=inner.replace('loaderRevision="DEVICE-COMPAT-1"','loaderRevision="CACHE147-AUTH148"',1)
-inner=inner.replace('    self.ready = true',r'''    if not self.ready then
+readiness=(r/'readiness249.luau').read_text(encoding='utf-8')
+inner=inner.replace('    self.ready = true','    local observeReadiness249=(function()\n'+readiness+'\nend)()\n'+r'''    if not self.ready then
         local h=env.__VykronHub
-        local result={stage="full-open",elapsedMs=math.floor((os.clock()-(env.__VykronCache147Started or os.clock()))*1000),transfer=env.__VykronCache147LastOpen,build=h and h.state and h.state.build,licenseValid=self:isValid()}
-        local phases=env.__VykronCache147Timings
-        local transfer=result.transfer and result.transfer.elapsedMs or 0
-        result.preparation=phases
-        result.stages={authorizationMs=phases.authMs,transferMs=transfer,compileAndPrepareMs=(phases.preExecuteMs or 0)-(phases.authMs or 0)-transfer,initializeMs=result.elapsedMs-(phases.preExecuteMs or 0)}
-        env.__VykronCache147FullResult=result
-        print("CACHE147_READY_TIMING",Http:JSONEncode(result))
+        local started=env.__VykronCache147Started or os.clock()
+        local phases=table.clone(env.__VykronCache147Timings)
+        local transferData=env.__VykronCache147LastOpen and table.clone(env.__VykronCache147LastOpen)
+        local function report(stage,finishedAt,precision)
+            local result={stage=stage,elapsedMs=math.floor((finishedAt-started)*1000),transfer=transferData,build=h and h.state and h.state.build,licenseValid=self:isValid(),precision=precision}
+            local transfer=transferData and transferData.elapsedMs or 0
+            result.preparation=phases
+            result.stages={authorizationMs=phases.authMs,transferMs=transfer,compileAndPrepareMs=(phases.preExecuteMs or 0)-(phases.authMs or 0)-transfer,initializeMs=result.elapsedMs-(phases.preExecuteMs or 0)}
+            if stage=="full-open"then env.__VykronCache147FullResult=result;print("CACHE147_READY_TIMING",Http:JSONEncode(result))
+            else env.__VykronCache147ControllerResult=result;env.__VykronCache147FullResult=nil;print("CACHE147_CONTROLLER_TIMING",Http:JSONEncode(result))end
+        end
+        report("controller-attached",os.clock(),"controller-callback")
+        observeReadiness249({started=started,executionStarted=started+(phases.preExecuteMs or 0)/1000,
+            clock=os.clock,spawn=task.spawn,wait=task.wait,hub=function()return env.__VykronHub end,
+            current=function()return env.__VykronCache147Started==started end,
+            report=function(at,precision)report("full-open",at,precision)end})
     end
     self.ready = true''',1)
 header='-- CACHE147 Arise local preview. Requires the loopback preview server.\nassert(game.GameId==7074860883,"Preview exclusivo do Arise")\ngetgenv().__VykronCache147Started=os.clock()\ngetgenv().__VykronCache147Timings={}\n'
