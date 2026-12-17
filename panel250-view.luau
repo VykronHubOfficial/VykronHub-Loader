@@ -3,7 +3,7 @@ return function(D)
     local gui,RunService=D.gui,D.RunService
     local C={bg=Color3.fromRGB(7,13,18),side=Color3.fromRGB(4,15,21),card=Color3.fromRGB(11,20,27),
         edge=Color3.fromRGB(128,148,157),cyan=Color3.fromRGB(0,222,232),text=Color3.fromRGB(240,245,248),
-        muted=Color3.fromRGB(172,187,199),green=Color3.fromRGB(69,232,104),red=Color3.fromRGB(255,101,108)}
+        muted=Color3.fromRGB(172,187,199),green=Color3.fromRGB(69,232,104),red=Color3.fromRGB(255,101,108),warning=Color3.fromRGB(255,199,75)}
     local v={mode='idle',preferences=D.preferences or{},localePairs={}}
     local function word(pt,en)v.localePairs[pt]=en;return pt end
     local function make(class,parent,p)
@@ -38,7 +38,7 @@ return function(D)
     local mark=label(brand,'V','V',78,C.cyan,true);place(mark,0,-2,108,108);mark.TextXAlignment=Enum.TextXAlignment.Center
     local brandName=label(side,'BrandName','VYKRON HUB',27,C.text,true);place(brandName,18,174,244,37);brandName.TextXAlignment=Enum.TextXAlignment.Center
     line(side,70,223,140,2,0,C.cyan)
-    local gameName=label(side,'Game','ARISE CROSSOVER',15,C.muted,true);place(gameName,16,240,248,25);gameName.TextXAlignment=Enum.TextXAlignment.Center
+    local gameName=label(side,'Game',D.gameName or'ARISE CROSSOVER',15,C.muted,true);place(gameName,16,240,248,25);gameName.TextXAlignment=Enum.TextXAlignment.Center
     local art=box(side,'CyanGeometry',C.side,0);place(art,-35,280,350,215);art.ClipsDescendants=true
     for _,shape in ipairs({{-35,30,230,9,35},{80,90,330,11,-28},{-40,177,245,14,-32},{188,130,200,7,-48},{50,193,275,6,-28}})do
         local shard=line(art,shape[1],shape[2],shape[3],shape[4],shape[5],C.cyan)
@@ -48,7 +48,8 @@ return function(D)
     local secureText=label(secure,'Caption',word('Conexão protegida','Protected connection'),13,C.text,true);place(secureText,0,0,204,34);secureText.TextXAlignment=Enum.TextXAlignment.Center
     local header=box(panel,'Header',C.bg,0)
     local headerBrand=label(header,'Brand','VYKRON HUB',21,C.text,true)
-    local headerGame=label(header,'Game','ARISE CROSSOVER',12,C.muted,true)
+    local headerGame=label(header,'Game',D.gameName or'ARISE CROSSOVER',12,C.muted,true)
+    function v.setGame(name)gameName.Text=string.upper(tostring(name));headerGame.Text=gameName.Text end
     local localeButton=button(header,'Language','PT-BR');localeButton:SetAttribute('LoaderLanguageSelector',true);stroke(localeButton,C.edge,.25)
     local globe=box(localeButton,'Globe',C.card,12);globe.BackgroundTransparency=1;stroke(globe,C.text,.1);place(globe,10,12,18,18)
     line(globe,1,8,16,1,0,C.text);line(globe,8,1,1,16,0,C.text)
@@ -105,6 +106,7 @@ return function(D)
         steps[i]={frame=cell,dot=dot,digit=digit,ticks=ticks,title=title,description=description,state=state,connector=connector}
     end
     local notice=label(body,'Notice','',12,C.muted);notice.TextWrapped=true
+    function v.warning(message)notice.Text=message;notice.TextColor3=C.warning end
     local footer=box(panel,'Footer',C.bg,0);local footerRule=line(footer,20,0,100,1,0,C.edge);footerRule.BackgroundTransparency=.5
     local discord=button(footer,'Discord','Discord');discord.BackgroundTransparency=1;discord.TextColor3=C.cyan
     local getKey=button(footer,'GetKey',word('Obter chave','Get key'));getKey.BackgroundTransparency=1;getKey.TextColor3=C.cyan
@@ -172,7 +174,7 @@ return function(D)
     word('Arquivo conferido. Preparando sua interface.','File verified. Preparing your interface.')
     word('A conexão está demorando. Tentando outra forma de download...','The connection is taking longer. Trying another download method...')
     local titles={idle=word('Aguardando validação','Waiting for validation'),checking=word('Validando sua chave','Validating your key'),download=word('Baixando arquivos','Downloading files'),integrity=word('Conferindo arquivos','Verifying files'),opening=word('Montando interface','Building interface'),done=word('Tudo pronto','Ready to go'),error=word('Não foi possível continuar','Unable to continue')}
-    local descriptions={idle=word('Sua chave será conferida antes do download.','Your key will be checked before downloading.'),checking=word('Consultando o servidor de licenças.','Contacting the license server.'),download=word('Obtendo os arquivos necessários do ARISE CROSSOVER.','Getting the required ARISE CROSSOVER files.'),integrity=word('Verificando a integridade dos arquivos.','Checking file integrity.'),opening=word('Preparando os painéis e controles da hub.','Preparing the hub panels and controls.'),done=word('Interface carregada com sucesso.','Interface loaded successfully.'),error=word('Confira a mensagem acima e tente novamente.','Check the message above and try again.')}
+    local descriptions={idle=word('Sua chave será conferida antes do download.','Your key will be checked before downloading.'),checking=word('Consultando o servidor de licenças.','Contacting the license server.'),download=word('Obtendo os arquivos necessários da hub.','Getting the required hub files.'),integrity=word('Verificando a integridade dos arquivos.','Checking file integrity.'),opening=word('Preparando os painéis e controles da hub.','Preparing the hub panels and controls.'),done=word('Interface carregada com sucesso.','Interface loaded successfully.'),error=word('Confira a mensagem acima e tente novamente.','Check the message above and try again.')}
     local animationPosition=0
     function v.setState(mode,message,fraction)
         v.mode=mode;v.fraction=fraction

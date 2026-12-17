@@ -14,5 +14,6 @@ return function(D)
             end
             D.wait(0.05)
         end
+        if D.timeout and D.current()and D.hub()==hub then D.timeout()end
     end)
 end

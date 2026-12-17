@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess,sys,tempfile
 r=Path(__file__).resolve().parents[1]
 source=(r/'panel250-view.luau').read_text(encoding='utf-8')
-generated=(r/'Panel250-Loader.lua').read_text(encoding='utf-8')
+generated=(r/(sys.argv[3]if len(sys.argv)>3 else 'Panel250-Loader.lua')).read_text(encoding='utf-8')
 locale=generated[generated.index('local function installLoaderLocale('):generated.index('-- END LOADER LOCALE')if '-- END LOADER LOCALE'in generated else generated.index('local locale=installLoaderLocale(gui,preferences')]
 env=Path(sys.argv[2]).read_text(encoding='utf-8')
 # The shared Hub fixture emits only the properties needed by its original tests.
@@ -50,6 +50,8 @@ view.setState('error');check(view.button.Text=='Try again','late-added retry cop
 locale.set('PT');check(view.button.Text=='Tentar novamente','switching back restores Portuguese')
 check(view.input.Text=='SYNTHETIC-KEY','neither language ever translates the secret key')
 check(saved==2,'language changes persist preferences')
+view.warning('Aviso');check(view.notice.TextColor3==view.colors.warning,'recoverable warning uses yellow')
+view.setState('error');check(view.status.TextColor3==view.colors.red,'blocking failure uses red')
 print('PASS '..n..' panel250 presentation, progress, responsive and locale checks')
 '''
 program='local H=(function()\n'+env+'\nend)()\nlocal viewSource=[==============['+source+']==============]\nlocal localeSource=[==============['+locale+']==============]\n'+test
