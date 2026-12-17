@@ -39,13 +39,27 @@ end
 start=inner.index('-- RUNTIME DOWNLOAD POLICY 141');end=inner.index('-- END RUNTIME DOWNLOAD POLICY 141')
 inner=inner[:start]+policy+inner[end:]
 inner=inner.replace('VykronHub/loader-error.json','VykronHub/Cache147-test/loader-error.json').replace('VykronHub/loader-network.json','VykronHub/Cache147-test/loader-network.json')
+# Granular timing: values are durations only, never credentials or identifiers.
+inner=inner.replace('    busy = true\n    gui.Enabled=true;', '    env.__VykronCache147Timings.initialUiMs=math.floor((os.clock()-env.__VykronCache147Started)*1000)\n    local setupAt147=os.clock()\n    busy = true\n    gui.Enabled=true;',1)
+inner=inner.replace('    local device = setup\n    if not waitForGameReady()', '    local device = setup\n    env.__VykronCache147Timings.setupMs=math.floor((os.clock()-setupAt147)*1000)\n    local readyAt147=os.clock()\n    if not waitForGameReady()',1)
+inner=inner.replace('    local bindingEpoch = Policy.bindingEpoch', '    env.__VykronCache147Timings.gameReadyMs=math.floor((os.clock()-readyAt147)*1000)\n    local discoveryAt147=os.clock()\n    local bindingEpoch = Policy.bindingEpoch',1)
+inner=inner.replace('    if resolveCode ~= 200', '    env.__VykronCache147Timings.discoveryMs=math.floor((os.clock()-discoveryAt147)*1000)\n    if resolveCode ~= 200',1)
+inner=inner.replace('    local code, reply, _, startedAt = startupPost("/v1/ativar",', '    local identityAt147=os.clock()\n    local deviceIdentity147=licenseIdentity()\n    env.__VykronCache147Timings.identityMs=math.floor((os.clock()-identityAt147)*1000)\n    local activationAt147=os.clock()\n    local code, reply, _, startedAt = startupPost("/v1/ativar",',1)
+inner=inner.replace('identidade = licenseIdentity()', 'identidade = deviceIdentity147',1)
+inner=inner.replace('    if not gui.Parent then busy = false return end\n    local c =', '    env.__VykronCache147Timings.activationMs=math.floor((os.clock()-activationAt147)*1000)\n    if not gui.Parent then busy = false return end\n    local c =',1)
 inner=inner.replace('    local scriptCode, scriptReply, source = startupPost', '    env.__VykronCache147Timings.authMs=math.floor((os.clock()-env.__VykronCache147Started)*1000)\n    local scriptCode, scriptReply, source = startupPost',1)
 inner=inner.replace('    c.launchThread = task.spawn(function()', '    env.__VykronCache147Timings.preExecuteMs=math.floor((os.clock()-env.__VykronCache147Started)*1000)\n    c.launchThread = task.spawn(function()',1)
+# Arise-only preview: activation already resolves and authorizes the requested game.
+pattern=r'    local resolveCode, resolved = startupPost\("/v1/jogo".*?\n    end\n'
+inner,count=re.subn(pattern,'    local resolved={hub={id="arise"}}\n    env.__VykronCache147Timings.discoveryMs=0\n',inner,count=1,flags=re.S)
+assert count==1,"Arise discovery preflight shape changed"
+inner=inner.replace('loaderRevision="DEVICE-COMPAT-1"','loaderRevision="CACHE147-AUTH148"',1)
 inner=inner.replace('    self.ready = true',r'''    if not self.ready then
         local h=env.__VykronHub
         local result={stage="full-open",elapsedMs=math.floor((os.clock()-(env.__VykronCache147Started or os.clock()))*1000),transfer=env.__VykronCache147LastOpen,build=h and h.state and h.state.build,licenseValid=self:isValid()}
         local phases=env.__VykronCache147Timings
         local transfer=result.transfer and result.transfer.elapsedMs or 0
+        result.preparation=phases
         result.stages={authorizationMs=phases.authMs,transferMs=transfer,compileAndPrepareMs=(phases.preExecuteMs or 0)-(phases.authMs or 0)-transfer,initializeMs=result.elapsedMs-(phases.preExecuteMs or 0)}
         env.__VykronCache147FullResult=result
         print("CACHE147_READY_TIMING",Http:JSONEncode(result))

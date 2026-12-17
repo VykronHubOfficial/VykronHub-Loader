@@ -35,3 +35,11 @@ Generated files are the two preview Lua entries; `cache147-client.luau` is the s
 The first local transfer/integrity benchmark on Guih measured 397 ms cold (3662423 bytes) and 103 ms warm (zero source bytes), with a fresh trace. These are loopback preview measurements, not a production or mobile speed guarantee. Full-opening timing is recorded inside the controller's readiness transition, rather than inferred from a later poll. Further results are recorded in the local release report.
 
 Rollback: stop the temporary preview process and reexecute the official main loader. No key reset or profile migration is needed. Physical Android/iOS, remote preview routing, production fallback compatibility and prolonged gameplay remain unverified.
+
+## Auth148 follow-up
+
+The generated Arise-only preview now activates directly instead of requesting game discovery first. The requested universe is still sent to the licensing service, and only a valid protocol-2 Arise activation response can proceed. Rejection, wrong hub, missing hub, failed acceptance and failed saved-key persistence remain terminal. The official multi-game loader is unchanged.
+
+New granular timing splits initial UI, device setup, native readiness, discovery, device identity, activation, transfer, compilation and runtime initialization. Tests: `python tests/auth148.py <luau.exe>` adds seven checks over the actual generated activation prefix.
+
+The detailed baseline measured 4,928 ms total, including discovery 219 ms and activation 1,798 ms. The direct-activation preview measured 4,650 ms, discovery zero and activation 1,753 ms; both used the production authorization service and a warm loopback payload cache. These single samples are not a controlled production/mobile speed guarantee. The staged backend persistence optimization remains fixture-tested and has not been deployed; its benefit is not included in those live numbers.

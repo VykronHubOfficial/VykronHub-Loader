@@ -422,7 +422,7 @@ copyDiagnostic.Activated:Connect(function()
         if type(r)=="table"then rows[#rows+1]={stage=word(r.stage),result=word(r.result),transport=word(r.transport),status=tonumber(r.status),elapsed=tonumber(r.elapsed),part=tonumber(r.part),parts=tonumber(r.parts)}end
     end
     local device=env.__VykronDeviceCapabilities or{}
-    local data=Http:JSONEncode({version="LOADER-UX-141",loaderRevision="DEVICE-COMPAT-1",deviceIdentity={hwid=device.hwid==true,clientId=device.clientId==true},gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
+    local data=Http:JSONEncode({version="LOADER-UX-141",loaderRevision="CACHE147-AUTH148",deviceIdentity={hwid=device.hwid==true,clientId=device.clientId==true},gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
     local saved=pcall(writefile,"VykronHub/loader-diagnostic.json",data)
     local copied=type(setclipboard)=="function"and pcall(setclipboard,data)
     notice.Text=copied and "Diagnostico copiado. Envie para o suporte."or saved and "Diagnostico salvo em VykronHub/loader-diagnostic.json."or"Nao foi possivel copiar ou salvar o diagnostico."
@@ -645,6 +645,7 @@ function Controller:attach(callback)
         local result={stage="full-open",elapsedMs=math.floor((os.clock()-(env.__VykronCache147Started or os.clock()))*1000),transfer=env.__VykronCache147LastOpen,build=h and h.state and h.state.build,licenseValid=self:isValid()}
         local phases=env.__VykronCache147Timings
         local transfer=result.transfer and result.transfer.elapsedMs or 0
+        result.preparation=phases
         result.stages={authorizationMs=phases.authMs,transferMs=transfer,compileAndPrepareMs=(phases.preExecuteMs or 0)-(phases.authMs or 0)-transfer,initializeMs=result.elapsedMs-(phases.preExecuteMs or 0)}
         env.__VykronCache147FullResult=result
         print("CACHE147_READY_TIMING",Http:JSONEncode(result))
@@ -1259,6 +1260,8 @@ end
 
 local function launch(key, automatic)
     if busy then return end
+    env.__VykronCache147Timings.initialUiMs=math.floor((os.clock()-env.__VykronCache147Started)*1000)
+    local setupAt147=os.clock()
     busy = true
     gui.Enabled=true;notice.Text="";UX.errorCode=nil;loaderView("checking","Verificando sua key...")
     status.TextColor3=muted
@@ -1276,15 +1279,20 @@ local function launch(key, automatic)
     end)
     if not setupOK then busy = false show(tostring(setup)) return end
     local device = setup
+    env.__VykronCache147Timings.setupMs=math.floor((os.clock()-setupAt147)*1000)
+    local readyAt147=os.clock()
     if not waitForGameReady() then busy = false show("O jogo ainda nao terminou de carregar. Tente validar novamente.") return end
+    env.__VykronCache147Timings.gameReadyMs=math.floor((os.clock()-readyAt147)*1000)
+    local discoveryAt147=os.clock()
     local bindingEpoch = Policy.bindingEpoch(keyStore144.read(), game.GameId, key)
-    local resolveCode, resolved = startupPost("/v1/jogo", {gameId = tostring(game.GameId)})
-    if resolveCode ~= 200 or type(resolved) ~= "table" or resolved.protocolo ~= 2 or type(resolved.hub) ~= "table" then
-        busy = false
-        show(problem(resolved, "Atualize o servidor para a versao MultiJogos ou tente novamente."))
-        return
-    end
-    local code, reply, _, startedAt = startupPost("/v1/ativar", {key = key, userId = tostring(player.UserId), dispositivo = device, gameId = tostring(game.GameId), automatico = automatic == true, vinculoEsperado = bindingEpoch, identidade = licenseIdentity()})
+    local resolved={hub={id="arise"}}
+    env.__VykronCache147Timings.discoveryMs=0
+    local identityAt147=os.clock()
+    local deviceIdentity147=licenseIdentity()
+    env.__VykronCache147Timings.identityMs=math.floor((os.clock()-identityAt147)*1000)
+    local activationAt147=os.clock()
+    local code, reply, _, startedAt = startupPost("/v1/ativar", {key = key, userId = tostring(player.UserId), dispositivo = device, gameId = tostring(game.GameId), automatico = automatic == true, vinculoEsperado = bindingEpoch, identidade = deviceIdentity147})
+    env.__VykronCache147Timings.activationMs=math.floor((os.clock()-activationAt147)*1000)
     if not gui.Parent then busy = false return end
     local c = setmetatable({active = true, deadline = 0, renewAt = 0, device = device,
         gameId = tostring(game.GameId), hubId = resolved.hub.id}, Controller)
