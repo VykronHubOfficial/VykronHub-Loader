@@ -26,7 +26,19 @@ assert(licenseIdentity().hwid==nil)
 assert(Policy.classify(403,{erro="ACESSO_BLOQUEADO"})=="stop")
 assert(Policy.classify(426,{erro="ATUALIZE_LOADER"})=="stop")
 assert(Policy.classify(401,{erro="SESSAO_INVALIDA"})=="reauth")
-print("Device evidence and terminal access-block handling passed")
+env.gethwid=function() error("unsupported") end
+env.get_hwid=function() return "synthetic-secondary-hwid" end
+assert(licenseIdentity().hwid=="synthetic-secondary-hwid")
+env.gethwid="stub"
+assert(licenseIdentity().hwid=="synthetic-secondary-hwid")
+env.get_hwid=nil
+get_hwid=function()return "synthetic-global-hwid"end
+assert(licenseIdentity().hwid=="synthetic-global-hwid")
+get_hwid=nil
+game.GetService=function() error("restricted") end
+assert(next(licenseIdentity())==nil)
+assert(env.__VykronDeviceCapabilities.hwid==false and env.__VykronDeviceCapabilities.clientId==false)
+print("PASS 13 device identity, fallback providers and terminal access checks")
 '''
 with tempfile.TemporaryDirectory(prefix='vykron-device-test-') as directory:
     for name, text in [('entry.luau',entry),('runtime.luau',runtime),('fixture.luau',fixture)]:

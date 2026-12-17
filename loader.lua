@@ -281,13 +281,18 @@ end
 local function licenseIdentity()
     local result = {}
     local function capture(kind, fn)
-        if type(fn) ~= "function" then return end
+        if result[kind] ~= nil or type(fn) ~= "function" then return end
         local ok, value = pcall(fn)
         if ok and type(value) == "string" and #value >= 8 and #value <= 512
             and not value:find("[%z\1-\31]") then result[kind] = value end
     end
-    capture("hwid", env.gethwid or env.get_hwid or gethwid or get_hwid)
+    -- Try each supported provider independently: one throwing stub cannot hide another.
+    capture("hwid", env.gethwid)
+    capture("hwid", env.get_hwid)
+    capture("hwid", gethwid)
+    capture("hwid", get_hwid)
     capture("clientId", function() return game:GetService("RbxAnalyticsService"):GetClientId() end)
+    env.__VykronDeviceCapabilities = {hwid=result.hwid~=nil,clientId=result.clientId~=nil}
     return result
 end
 local old = env.__VykronHubLicense
@@ -454,7 +459,8 @@ copyDiagnostic.Activated:Connect(function()
     for _,r in ipairs(type(report.requests)=="table"and report.requests or{})do
         if type(r)=="table"then rows[#rows+1]={stage=word(r.stage),result=word(r.result),transport=word(r.transport),status=tonumber(r.status),elapsed=tonumber(r.elapsed),part=tonumber(r.part),parts=tonumber(r.parts)}end
     end
-    local data=Http:JSONEncode({version="LOADER-UX-141",gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
+    local device=env.__VykronDeviceCapabilities or{}
+    local data=Http:JSONEncode({version="LOADER-UX-141",loaderRevision="DEVICE-COMPAT-1",deviceIdentity={hwid=device.hwid==true,clientId=device.clientId==true},gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
     local saved=pcall(writefile,"VykronHub/loader-diagnostic.json",data)
     local copied=type(setclipboard)=="function"and pcall(setclipboard,data)
     notice.Text=copied and "Diagnostico copiado. Envie para o suporte."or saved and "Diagnostico salvo em VykronHub/loader-diagnostic.json."or"Nao foi possivel copiar ou salvar o diagnostico."
@@ -549,6 +555,7 @@ local function installLoaderLocale(root, preferences, persist)
         ["Falha ao gerar identificador"]="Could not generate a device identifier",
         ["Nao foi possivel salvar o dispositivo"]="Could not save the device identifier",
     }
+    english["O executor nao forneceu identificacao compativel. Atualize o executor e reexecute o loader oficial."]="The executor did not provide compatible device identification. Update the executor and run the official loader again."
     english["O GitHub demorou para entregar a hub. Tente novamente em instantes."]="GitHub took too long to deliver the hub. Try again shortly."
     english["Falha ao baixar a hub do GitHub. Tente novamente em instantes."]="Could not download the hub from GitHub. Try again shortly."
     english["O arquivo da hub esta temporariamente indisponivel."]="The hub file is temporarily unavailable."
@@ -1137,7 +1144,7 @@ local messages = {
     SCRIPT_TRANSFER_INVALID="Uma parte do download da hub veio invalida. Tente novamente.",
     SCRIPT_INTEGRITY="O download da hub veio incompleto ou alterado. Tente novamente.",
     ACESSO_BLOQUEADO = "Acesso bloqueado permanentemente. Entre em contato com o suporte.",
-    ATUALIZE_LOADER = "Atualize o loader oficial para validar este dispositivo.",
+    ATUALIZE_LOADER = "O executor nao forneceu identificacao compativel. Atualize o executor e reexecute o loader oficial.",
     KEY_INVALIDA = "Key invalida.", KEY_REVOGADA = "Key revogada.", KEY_EXPIRADA = "Sua key expirou.",
     DISPOSITIVO_INVALIDO = "Dispositivo ou vinculo alterado. Valide manualmente; para trocar de aparelho, use /resethwid no Discord.",
     SESSAO_INVALIDA = "Sessao invalidada ou servidor reiniciado. Valide a key novamente.",
