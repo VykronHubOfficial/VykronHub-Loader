@@ -1,8 +1,8 @@
 # Arise TEST260 — finish current run
 
-Private local test for priority finish behavior. Fixes premature Trial/wave exits caused by stale finite-dungeon completion, protects the shared exit path during a pending finish-policy handoff and keeps native castle advancement running until completion. Interrupted handoffs, normal finite completion and existing key protections remain separate.
+Private local test for priority finish behavior. Fixes premature Trial/wave exits caused by stale finite-dungeon completion, protects the shared exit path during a pending finish-policy handoff and keeps native castle advancement running until completion. Castle checkpoint replay also yields at its confirmed objective instead of starting or purchasing another round. Interrupted handoffs, normal finite completion and existing key protections remain separate.
 
-The protected licensed package stays private: 5,375,824 bytes, SHA-256 `163e64230c19ab4b651837c59fdefe1c29d1aee16c956cdebc2aa7549f40e090`. Privately provision executor path `VykronHub/Finish260-test/Arise.lua`; Guih's local Potassium workspace is provisioned. The entry runs official authorization/session/device checks and isolates test runtime preferences. Another machine requires private provisioning.
+The protected licensed package stays private: 5,375,175 bytes, SHA-256 `a63b0f34cf6c7f4575758e92abd0e10b940960eef77cc5fe2647a9265dc4aea0`. Privately provision executor path `VykronHub/Finish260-test/Arise.lua`; Guih's local Potassium workspace is provisioned. The entry runs official authorization/session/device checks and isolates test runtime preferences. Another machine requires private provisioning.
 
 ```lua
 -- Luau · Arise TEST260 · genuine official license and local package required
