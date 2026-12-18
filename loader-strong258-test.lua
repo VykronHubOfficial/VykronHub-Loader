@@ -5,7 +5,7 @@ assert(license and type(license.isValid)=='function'and license:isValid(),
     'Abra o loader oficial com sua chave antes deste teste / Open the official loader with your key first')
 local available,source=pcall(readfile,'VykronHub/Strong258-test/Arise.lua')
 assert(available and type(source)=='string','Teste privado: pacote local ausente / Private test: local package is missing')
-assert(#source==12151392 and source:find('VYKRON-ARISE-FORGE-TEST258',1,true)
+assert(#source==12113920 and source:find('VYKRON-ARISE-FORGE-TEST258',1,true)
     and source:find('-- STUDYHUB-LICENSED-1',1,true),'Incomplete TEST258 download')
 assert(license:isValid(),'Autorizacao expirada / Authorization expired')
 
