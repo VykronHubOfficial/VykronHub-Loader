@@ -1,13 +1,10 @@
--- Luau · owner-approved protection test · Arise TEST258 · real license required
+-- Luau · private local TEST258 · official authorization/session owner preserved
 assert(game.GameId==7074860883,'This test is for Arise')
-local E=getgenv();local license=E.__VykronHubLicense
-assert(license and type(license.isValid)=='function'and license:isValid(),
-    'Abra o loader oficial com sua chave antes deste teste / Open the official loader with your key first')
+local E=getgenv()
 local available,source=pcall(readfile,'VykronHub/Strong258-test/Arise.lua')
 assert(available and type(source)=='string','Teste privado: pacote local ausente / Private test: local package is missing')
-assert(#source==12113920 and source:find('VYKRON-ARISE-FORGE-TEST258',1,true)
+assert(#source==12024164 and source:find('VYKRON-ARISE-FORGE-TEST258',1,true)
     and source:find('-- STUDYHUB-LICENSED-1',1,true),'Incomplete TEST258 download')
-assert(license:isValid(),'Autorizacao expirada / Authorization expired')
 
 -- Lexical filesystem scope: keep this test's preferences outside production.
 -- No executor-wide hooks, no alternate license objects, no production key writes.
@@ -40,7 +37,30 @@ scope.loadstring=function(value,name)
     if runner then setfenv(runner,scope)end
     return runner,problem
 end
-E.__VykronForgeTest=true;E.__VykronForgeIsolated223=nil
-E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-strong258/loader-strong258-test.lua'
-local runner=assert(scope.loadstring(source,'VykronStrong258LicensedTest'))
+-- Start through the official controller so its watchdog binds the new hub.
+-- Replacing a hub under an already-bound controller invalidates that session.
+-- The original loader still performs real activation, device checks, download
+-- authorization and renewal. Source selection is lexical and test-only.
+local officialURL='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/c8a83b0cebab1004a1e8b6f06bd078f3e757dfee/loader.lua'
+local official=game:HttpGet(officialURL,false)
+assert(type(official)=='string'and official:find('LOADER-ACTIVE255',1,true),'Official loader unavailable')
+local officialScope=setmetatable({},{__index=parent})
+officialScope.loadstring=function(value,name)
+    if name=='VykronHubLicensed'and type(value)=='string'and value:find('-- STUDYHUB-LICENSED-1',1,true)then
+        return function()
+            local license=E.__VykronHubLicense
+            assert(license and type(license.isValid)=='function'and license:isValid(),'Autorizacao expirada / Authorization expired')
+            E.__VykronForgeTest=true;E.__VykronForgeIsolated223=nil
+            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-strong258/loader-strong258-test.lua'
+            local runner=assert(scope.loadstring(source,'VykronStrong258LicensedTest'))
+            assert(license:isValid(),'Autorizacao expirada / Authorization expired')
+            runner()
+        end
+    end
+    local runner,problem=nativeLoad(value,name)
+    if runner then setfenv(runner,officialScope)end
+    return runner,problem
+end
+local runner=assert(nativeLoad(official,'VykronStrong258OfficialSession'))
+setfenv(runner,officialScope)
 runner()

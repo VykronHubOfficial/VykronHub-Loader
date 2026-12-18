@@ -12,6 +12,13 @@ needle='local f=assert(loadstring(source));setfenv(f,a);f()'
 assert needle in base
 replacement='''H.arquivos["VykronHub/12345.json"]="PRODUCTION_SENTINEL"
 H.arquivos["VykronHub/Strong258-test/Arise.lua"]=source
+a.game.HttpGet=function()return [=========[-- LOADER-ACTIVE255 session fixture
+local E=getgenv()
+assert(E.__VykronHubLicense:isValid())
+local runtime=assert(loadstring('-- STUDYHUB-LICENSED-1 authorized fixture response','VykronHubLicensed'))
+runtime()
+assert(E.__VykronHubLicense:isValid(),'test startup invalidated the session')
+]=========]end
 source=[==========['''+entry+''']==========]
 local f=assert(loadstring(source));setfenv(f,a);f()
 assert(H.arquivos["VykronHub/12345.json"]=="PRODUCTION_SENTINEL","test entry changed production profile")
