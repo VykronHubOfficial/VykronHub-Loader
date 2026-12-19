@@ -1,0 +1,56 @@
+from pathlib import Path
+import subprocess,sys,tempfile
+
+root=Path(__file__).resolve().parents[1]
+entry=(root/'loader-manor264-test.lua').read_text(encoding='utf-8')
+program=r'''
+local entry=[==========[@@ENTRY@@]==========]
+local n=0;local function check(v,m)assert(v,m);n+=1 end
+local function scenario(options)
+ local E,reads,runs,nested={},0,0,0
+ local files={['VykronHub/12345.json']='PRODUCTION_SENTINEL'}
+ local calls=0
+ if not options.noLicense then E.__VykronHubLicense={isValid=function()calls+=1;return not options.expired and not(options.expireAfterDownload and calls>1)end}end
+ local payload='-- STUDYHUB-LICENSED-1 VYKRON-ARISE-FORGE-TEST264\n';payload..=string.rep(' ',5394616-#payload)
+ if options.corrupt then payload='short'end
+ local env={getgenv=function()return E end,
+   game={GameId=options.otherGame and 1 or 7074860883,HttpGet=function()return 'LOADER-ACTIVE255 fixture official flow'end},
+   makefolder=function()end,writefile=function(p,s)files[p]=s end,readfile=function(p)
+    if p=='VykronHub/Manor264-test/Arise.lua'then reads+=1;return payload end
+    return files[p]
+   end,
+   listfiles=function()return {'VykronHub/Manor264-test/item.txt'}end}
+ env.loadstring=function(code)
+  if code=='LOADER-ACTIVE255 fixture official flow'then
+   return function()
+    local official=getfenv()
+    local run=assert(official.loadstring('-- STUDYHUB-LICENSED-1 authorized production response','VykronHubLicensed'))
+    run()
+   end
+  end
+  if code=='nested'then return function()nested+=1;getfenv().writefile('VykronHub/nested.json','nested')end end
+  return function()
+   runs+=1;local scope=getfenv();scope.writefile('VykronHub/12345.json','TEST_PROFILE')
+   local f=assert(scope.loadstring('nested'));f()
+   check(scope.listfiles('VykronHub')[1]=='VykronHub/item.txt','filesystem listing remains relative to test scope')
+  end
+ end
+ setmetatable(env,{__index=getfenv()})
+ local f=assert(loadstring(entry));setfenv(f,env);local ok=pcall(f)
+ return ok,reads,runs,nested,files,E
+end
+local ok,reads,runs,nested,files,E=scenario({})
+check(ok and reads==1 and runs==1 and nested==1,'licensed local entry and nested compilation run')
+check(files['VykronHub/12345.json']=='PRODUCTION_SENTINEL','production profile preserved')
+check(files['VykronHub/Manor264-test/12345.json']=='TEST_PROFILE'and files['VykronHub/Manor264-test/nested.json']=='nested','writes remain inside test namespace')
+for _,case in ipairs({{noLicense=true},{expired=true},{otherGame=true}})do
+ ok,reads,runs=scenario(case);check(not ok and runs==0,'unauthorized or wrong-game entry never executes the local runtime')
+end
+ok,reads,runs=scenario({corrupt=true});check(not ok and reads==1 and runs==0,'incomplete artifact blocked')
+ok,reads,runs=scenario({expireAfterDownload=true});check(not ok and runs==0,'license rechecked after download')
+print('PASS '..n..' Manor264 licensed entry and isolated filesystem checks')
+'''.replace('@@ENTRY@@',entry)
+with tempfile.TemporaryDirectory()as directory:
+    path=Path(directory)/'entry.luau';path.write_text(program,encoding='utf-8')
+    result=subprocess.run([sys.argv[1],str(path)],capture_output=True,text=True,encoding='utf-8',timeout=30)
+    print(result.stdout+result.stderr);sys.exit(result.returncode)
