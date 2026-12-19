@@ -10,7 +10,9 @@ base=base.replace('r=Path(__file__).resolve().parent.parent','r=Path('+repr(str(
 entry=(loader/'loader-modes267-test.lua').read_text(encoding='utf-8')
 needle='local f=assert(loadstring(source));setfenv(f,a);f()'
 assert needle in base
-replacement='''H.arquivos["VykronHub/12345.json"]="PRODUCTION_SENTINEL"
+replacement='''local fallback=getmetatable(a).__index
+setmetatable(a,{__index=function(t,k)if k=="languageHooks"then return nil end;return fallback(t,k)end})
+H.arquivos["VykronHub/12345.json"]="PRODUCTION_SENTINEL"
 H.arquivos["VykronHub/Modes267-test/Arise.lua"]=source
 a.game.HttpGet=function()return [=========[-- LOADER-ACTIVE255 session fixture
 local E=getgenv()

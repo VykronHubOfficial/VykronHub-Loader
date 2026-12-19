@@ -3,7 +3,7 @@ assert(game.GameId==7074860883,'This test is for Arise')
 local E=getgenv()
 local available,source=pcall(readfile,'VykronHub/Modes267-test/Arise.lua')
 assert(available and type(source)=='string','Teste privado: pacote local ausente / Private test: local package is missing')
-assert(#source==5455415 and source:find('VYKRON-ARISE-FORGE-TEST267',1,true)
+assert(#source==5459011 and source:find('VYKRON-ARISE-FORGE-TEST267-R1',1,true)
     and source:find('-- STUDYHUB-LICENSED-1',1,true),'Incomplete TEST267 download')
 
 -- Lexical filesystem scope: keep this test's preferences outside production.
