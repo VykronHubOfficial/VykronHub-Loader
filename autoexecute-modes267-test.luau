@@ -3,7 +3,7 @@ return function(userId)
     local E=getgenv();local p=game:GetService('Players').LocalPlayer
     userId=tonumber(userId);assert(userId and userId==p.UserId,'Wrong test profile')
     local prefix='VykronHub/Modes267-test/'
-    local entry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r1-test.lua'
+    local entry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r2-test.lua'
     local old=E.__AriseAutoSession
     if old and old.version=='test-modes267'and old.jobId==game.JobId then old.arm();return old end
     if old and old.connection then old.connection:Disconnect()end
