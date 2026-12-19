@@ -18,7 +18,7 @@ local function resume(profile,gameId,jobId,twice)
  local globals={};local fetched=0;local started=0
  local a={getgenv=function()return globals end,task={spawn=function(f)f()end},readfile=function(path)check(path=='VykronHub/Modes267-test/7.json','resume reads isolated test preferences');return'profile'end}
  a.game={GameId=gameId or 7074860883,JobId=jobId or'new',GetService=function()return{JSONDecode=function()if profile=='broken'then error('bad profile')end;return profile end}end,HttpGet=function(_,url)
- check(url=='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-test.lua','resume calls test entry rather than production');fetched+=1;return string.rep('entry',30)
+ check(url=='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r1-test.lua','resume calls test entry rather than production');fetched+=1;return string.rep('entry',30)
  end}
  a.loadstring=function()return function()started+=1 end end;setmetatable(a,{__index=getfenv()})
  local f=assert(loadstring(queued[1]));setfenv(f,a);f();if twice then f()end

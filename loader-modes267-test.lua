@@ -24,7 +24,7 @@ return function(userId)
     local E=getgenv();local p=game:GetService('Players').LocalPlayer
     userId=tonumber(userId);assert(userId and userId==p.UserId,'Wrong test profile')
     local prefix='VykronHub/Modes267-test/'
-    local entry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-test.lua'
+    local entry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r1-test.lua'
     local old=E.__AriseAutoSession
     if old and old.version=='test-modes267'and old.jobId==game.JobId then old.arm();return old end
     if old and old.connection then old.connection:Disconnect()end
@@ -61,7 +61,7 @@ return function(userId)
 end
 ]====================]
 writefile(prefix..'AutoExecute.luau',autoHelper)
-writefile(prefix..'Hub.luau',"loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-test.lua',false))()")
+writefile(prefix..'Hub.luau',"loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r1-test.lua',false))()")
 local scope=setmetatable({},{__index=parent})
 for _,name in ipairs({'readfile','writefile','isfile','isfolder','makefolder','delfile','delfolder'})do
     local native=parent[name]
@@ -95,7 +95,7 @@ officialScope.loadstring=function(value,name)
             local license=E.__VykronHubLicense
             assert(license and type(license.isValid)=='function'and license:isValid(),'Autorizacao expirada / Authorization expired')
             E.__VykronForgeTest=true;E.__VykronForgeIsolated223=nil
-            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-test.lua'
+            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r1-test.lua'
             local runner=assert(scope.loadstring(source,'VykronModes267LicensedTest'))
             assert(license:isValid(),'Autorizacao expirada / Authorization expired')
             runner()
