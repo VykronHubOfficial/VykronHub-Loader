@@ -4,9 +4,9 @@ local function start(userId)
     userId=tonumber(userId);assert(userId and userId==p.UserId,'Wrong test profile')
     local prefix='VykronHub/Modes267-test/'
     local old=E.__AriseAutoSession
-    if old and old.version=='test-modes267-r14'and old.jobId==game.JobId then old.arm();return old end
+    if old and old.version=='test-modes267-r15'and old.jobId==game.JobId then old.arm();return old end
     if old and old.connection then old.connection:Disconnect()end
-    local session={version='test-modes267-r14',jobId=game.JobId,queued=false}
+    local session={version='test-modes267-r15',jobId=game.JobId,queued=false}
     local code=string.format([=[task.spawn(function()
         if game.GameId~=7074860883 then return end
         if game.JobId==%q then return end
