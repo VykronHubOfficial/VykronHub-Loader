@@ -1,12 +1,12 @@
 -- Luau · isolated Arise TEST267 continuity · genuine loader authorization on resume.
-return function(userId)
+local function start(userId)
     local E=getgenv();local p=game:GetService('Players').LocalPlayer
     userId=tonumber(userId);assert(userId and userId==p.UserId,'Wrong test profile')
     local prefix='VykronHub/Modes267-test/'
     local old=E.__AriseAutoSession
-    if old and old.version=='test-modes267-r3'and old.jobId==game.JobId then old.arm();return old end
+    if old and old.version=='test-modes267-r3b'and old.jobId==game.JobId then old.arm();return old end
     if old and old.connection then old.connection:Disconnect()end
-    local session={version='test-modes267-r3',jobId=game.JobId,queued=false}
+    local session={version='test-modes267-r3b',jobId=game.JobId,queued=false}
     local code=string.format([=[task.spawn(function()
         if game.GameId~=7074860883 then return end
         if game.JobId==%q then return end
@@ -37,3 +37,6 @@ return function(userId)
     end)
     E.__AriseAutoSession=session;session.arm();return session
 end
+local userId=...
+if userId~=nil then return start(userId)end
+return start

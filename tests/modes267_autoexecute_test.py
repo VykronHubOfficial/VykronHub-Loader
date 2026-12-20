@@ -13,6 +13,8 @@ check(session.queued and #queued==1,'test helper arms an actual teleport queue')
 session.arm();check(#queued==1,'repeated arming cannot queue duplicate entries')
 local saved=0;session.beforeTeleport=function()saved+=1 end;callback('failed');check(saved==1 and #queued==2,'failed teleport saves and rearms')
 check(start(7)==session and #queued==2,'same job reuses its armed test session')
+local direct=assert(loadstring(helper));setfenv(direct,env)
+check(direct(7,false)==session,'actual core chunk(userId,false) calling convention returns a session')
 local ok=pcall(start,8);check(not ok,'another user profile cannot be queued')
 local function resume(profile,gameId,jobId,twice)
  local globals={};local fetched=0;local started=0
@@ -35,7 +37,7 @@ fetched=resume({autoExecute=true},nil,'old');check(fetched==0,'queue never rerun
 local before=#queued;local disconnectedOld=false
 E.__AriseAutoSession={version='test-modes267',jobId='old',connection={Disconnect=function()disconnectedOld=true end}}
 local upgraded=start(7)
-check(disconnectedOld and upgraded.version=='test-modes267-r3'and #queued==before+1,'revision upgrade replaces stale same-job queue owner')
+check(disconnectedOld and upgraded.version=='test-modes267-r3b'and #queued==before+1,'revision upgrade replaces stale same-job queue owner')
 print('PASS '..n..' isolated test Auto Execute queue and teleport resume checks')
 '''.replace('@@HELPER@@',helper)
 with tempfile.TemporaryDirectory()as d:
