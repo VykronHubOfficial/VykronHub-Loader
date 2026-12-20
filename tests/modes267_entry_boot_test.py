@@ -27,9 +27,9 @@ source=[==========['''+entry+''']==========]
 local f=assert(loadstring(source));setfenv(f,a);f()
 assert(H.arquivos["VykronHub/12345.json"]==productionProfile,"test entry changed production profile")
 assert(H.arquivos["VykronHub/Modes267-test/12345.json"]~=nil,"test profile was not isolated")
-assert(H.arquivos['VykronHub/Modes267-test/AutoExecute.luau']:find('test-modes267-r12',1,true),'licensed installer replaced isolated test helper')
-assert(H.arquivos['VykronHub/Modes267-test/Hub.luau']:find('loader-modes267-r12',1,true),'licensed installer replaced isolated test entry')
-assert(H.genv.__VykronHub.state.autoExecuteReady and H.genv.__AriseAutoSession.version:find('test-modes267-r12',1,true),'Auto Execute ON did not arm test session during actual protected startup')
+assert(H.arquivos['VykronHub/Modes267-test/AutoExecute.luau']:find('test-modes267-r13',1,true),'licensed installer replaced isolated test helper')
+assert(H.arquivos['VykronHub/Modes267-test/Hub.luau']:find('loader-modes267-r13',1,true),'licensed installer replaced isolated test entry')
+assert(H.genv.__VykronHub.state.autoExecuteReady and H.genv.__AriseAutoSession.version:find('test-modes267-r13',1,true),'Auto Execute ON did not arm test session during actual protected startup')
 assert(type(H.testQueued267)=='string'and H.testQueued267:find('Modes267-test/Hub.luau',1,true),'protected startup queued wrong entry')
 '''
 base=base.replace(needle,replacement,1)
