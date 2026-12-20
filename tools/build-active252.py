@@ -124,7 +124,7 @@ assert official.count(needle)==1
 official=official.replace(needle, needle+'\nassert(readfile(autoCache):find("VYKRON-AUTOEXEC-255",1,true),"Falha ao salvar Auto Execute")\nlocal retireLegacy255=(function()\n'+retire+'\nend)()\ngetgenv().__VykronContinuityMigration255=retireLegacy255({gameId=gameCacheId,read=readfile,write=writefile,mkdir=makefolder})',1)
 for forbidden in ('127.0.0.1:43147','Cache147-test/','UIStartup247-test/'):
     assert forbidden not in s,forbidden
-(r/'loader.lua').write_text(official,encoding='utf-8')
+(r/'loader.lua').write_text(official,encoding='utf-8',newline='\n')
 (r/'dist').mkdir(exist_ok=True)
-(r/'dist/loader-active252-core.lua').write_text(s,encoding='utf-8')
+(r/'dist/loader-active252-core.lua').write_text(s,encoding='utf-8',newline='\n')
 print('Generated production loader.lua and compiled-core source; no loopback/test namespaces')
