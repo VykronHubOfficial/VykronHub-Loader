@@ -24,7 +24,7 @@ local function scenario(options)
   if code=='LOADER-ACTIVE255 fixture official flow'then
    return function()
     local official=getfenv()
-    local run=assert(official.loadstring('-- STUDYHUB-LICENSED-1 authorized production response','VykronHubLicensed'))
+    local run=assert(official.loadstring('-- VYKRON-ARISE-FORGE-ACTIVE265\n-- STUDYHUB-LICENSED-1 authorized production response',options.cached and 'VykronCache252'or'VykronHubLicensed'))
     run()
    end
   end
@@ -48,6 +48,7 @@ check(files['VykronHub/AutoExecute.luau']==nil,'test helper never overwrites pro
 for _,case in ipairs({{noLicense=true},{expired=true},{otherGame=true}})do
  ok,reads,runs=scenario(case);check(not ok and runs==0,'unauthorized or wrong-game entry never executes the local runtime')
 end
+ok,reads,runs=scenario({cached=true});check(ok and runs==1,'verified cache compiler name still selects isolated test runtime')
 ok,reads,runs=scenario({corrupt=true});check(not ok and reads==1 and runs==0,'incomplete artifact blocked')
 ok,reads,runs=scenario({expireAfterDownload=true});check(not ok and runs==0,'license rechecked after download')
 print('PASS '..n..' Modes267 licensed entry and isolated filesystem checks')

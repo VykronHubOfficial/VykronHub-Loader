@@ -25,9 +25,9 @@ local function start(userId)
     userId=tonumber(userId);assert(userId and userId==p.UserId,'Wrong test profile')
     local prefix='VykronHub/Modes267-test/'
     local old=E.__AriseAutoSession
-    if old and old.version=='test-modes267-r3b'and old.jobId==game.JobId then old.arm();return old end
+    if old and old.version=='test-modes267-r3c'and old.jobId==game.JobId then old.arm();return old end
     if old and old.connection then old.connection:Disconnect()end
-    local session={version='test-modes267-r3b',jobId=game.JobId,queued=false}
+    local session={version='test-modes267-r3c',jobId=game.JobId,queued=false}
     local code=string.format([=[task.spawn(function()
         if game.GameId~=7074860883 then return end
         if game.JobId==%q then return end
@@ -63,8 +63,8 @@ if userId~=nil then return start(userId)end
 return start
 ]====================]
 writefile(prefix..'AutoExecute.luau',autoHelper)
-writefile(prefix..'Hub.luau',"loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3b-test.lua',false))()")
-local testBootstrap="loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3b-test.lua',false))()"
+writefile(prefix..'Hub.luau',"loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3c-test.lua',false))()")
+local testBootstrap="loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3c-test.lua',false))()"
 local scope=setmetatable({},{__index=parent})
 for _,name in ipairs({'readfile','writefile','isfile','isfolder','makefolder','delfile','delfolder'})do
     local native=parent[name]
@@ -101,12 +101,12 @@ local official=game:HttpGet(officialURL,false)
 assert(type(official)=='string'and official:find('LOADER-ACTIVE255',1,true),'Official loader unavailable')
 local officialScope=setmetatable({},{__index=parent})
 officialScope.loadstring=function(value,name)
-    if name=='VykronHubLicensed'and type(value)=='string'and value:find('-- STUDYHUB-LICENSED-1',1,true)then
+    if type(value)=='string'and(value:match('^%-%- VYKRON%-ARISE%-FORGE%-[^\r\n]+\r?\n%-%- STUDYHUB%-LICENSED%-1')or name=='VykronHubLicensed'and value:find('-- STUDYHUB-LICENSED-1',1,true))then
         return function()
             local license=E.__VykronHubLicense
             assert(license and type(license.isValid)=='function'and license:isValid(),'Autorizacao expirada / Authorization expired')
             E.__VykronForgeTest=true;E.__VykronForgeIsolated223=nil
-            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3b-test.lua'
+            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3c-test.lua'
             local importProfile=(function()
 -- Copy this account's preferences once; production files are read-only.
 return function(D)
