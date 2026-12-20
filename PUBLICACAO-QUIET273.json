@@ -1,0 +1,34 @@
+{
+  "presentationRevision": "QUIET273",
+  "protocolRevision": "LOADER-ACTIVE255",
+  "bytes": 125873,
+  "sha256": "360565dfb7987e8d8a95e325ef9a8877021c05ddbfd38cde52f2084e94d06f59",
+  "baseCommit": "8f21b1e0d2355a354b7bfdbfd5e6f952f561548f",
+  "checks": 139,
+  "compilerConfigurations": 6,
+  "behavior": [
+    "First unconfirmed key/game startup stays visible",
+    "Confirmed saved-key/game startups stay invisible through online activation, download, module load and final presentation",
+    "Terminal error restores the panel and retry stays visible",
+    "Authorization, renewal, server cache validation and current helper migration are unchanged"
+  ],
+  "gaps": [
+    "Physical mobile",
+    "Actual failed network/license session was not forced on the live account",
+    "First-run visibility validated using the actual generated fixtures"
+  ],
+  "sourceCommit": "7404144ffdb534b8975c8b34ee54481db4116258",
+  "branch": "main",
+  "remoteArtifactVerified": true,
+  "testBranch": "test/arise-trial270",
+  "testCommit": "0901d42",
+  "live": {
+    "candidateEnabledTransitions": 0,
+    "candidatePanelEnabledAfter": false,
+    "protectedRuntimeObserved": "VYKRON-ARISE-FORGE-ACTIVE273",
+    "officialPanelEnabledAfter": false,
+    "officialCanonicalCoreHasQuietMarker": true,
+    "officialLicenseReadinessObserved": true,
+    "note": "The official runtime startup was observed after reexecution. Candidate transition monitoring covered the complete first successful start. Teleport interrupted the later official transition monitor; final official hidden panel and canonical core marker were observed separately."
+  }
+}
