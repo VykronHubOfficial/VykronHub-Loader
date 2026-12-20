@@ -4,7 +4,7 @@ local E=getgenv()
 local available,source=pcall(readfile,'VykronHub/Modes267-test/Arise.lua')
 assert(available and type(source)=='string','Teste privado: pacote local ausente / Private test: local package is missing')
 assert(#source==5528781 and source:find('VYKRON-ARISE-FORGE-TEST267-R15',1,true)
-    and source:find('-- STUDYHUB-LICENSED-1',1,true),'Incomplete TEST267 download')
+    and source:find('-- STUDYHUB-LICENSED-1',1,true),'TEST267 package mismatch: expected R15 / 5528781 bytes; local '..tostring(#source)..' bytes. Update the private test package and use the current entry.')
 
 -- Lexical filesystem scope: keep this test's preferences outside production.
 -- No executor-wide hooks, no alternate license objects, no production key writes.
@@ -25,9 +25,9 @@ local function start(userId)
     userId=tonumber(userId);assert(userId and userId==p.UserId,'Wrong test profile')
     local prefix='VykronHub/Modes267-test/'
     local old=E.__AriseAutoSession
-    if old and old.version=='test-modes267-r15'and old.jobId==game.JobId then old.arm();return old end
+    if old and old.version=='test-modes267-autoexec2'and old.jobId==game.JobId then old.arm();return old end
     if old and old.connection then old.connection:Disconnect()end
-    local session={version='test-modes267-r15',jobId=game.JobId,queued=false}
+    local session={version='test-modes267-autoexec2',jobId=game.JobId,queued=false}
     local code=string.format([=[task.spawn(function()
         if game.GameId~=7074860883 then return end
         if game.JobId==%q then return end
@@ -63,8 +63,8 @@ if userId~=nil then return start(userId)end
 return start
 ]====================]
 writefile(prefix..'AutoExecute.luau',autoHelper)
-writefile(prefix..'Hub.luau',"loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r15-test.lua',false))()")
-local testBootstrap="loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r15-test.lua',false))()"
+writefile(prefix..'Hub.luau',"loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-test.lua'..'?resume='..tostring(os.time()),false))()")
+local testBootstrap="loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-test.lua'..'?resume='..tostring(os.time()),false))()"
 local scope=setmetatable({},{__index=parent})
 for _,name in ipairs({'readfile','writefile','isfile','isfolder','makefolder','delfile','delfolder'})do
     local native=parent[name]
@@ -106,7 +106,7 @@ officialScope.loadstring=function(value,name)
             local license=E.__VykronHubLicense
             assert(license and type(license.isValid)=='function'and license:isValid(),'Autorizacao expirada / Authorization expired')
             E.__VykronForgeTest=true;E.__VykronForgeIsolated223=nil
-            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r15-test.lua'
+            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-test.lua'
             local importProfile=(function()
 -- Copy this account's preferences once; production files are read-only.
 return function(D)

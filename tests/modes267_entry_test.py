@@ -51,6 +51,10 @@ end
 ok,reads,runs=scenario({cached=true});check(ok and runs==1,'verified cache compiler name still selects isolated test runtime')
 ok,reads,runs=scenario({corrupt=true});check(not ok and reads==1 and runs==0,'incomplete artifact blocked')
 ok,reads,runs=scenario({expireAfterDownload=true});check(not ok and runs==0,'license rechecked after download')
+local boot=files['VykronHub/Modes267-test/Hub.luau'];local stamp=100;local requests={};local resumed=0
+local bootEnv=setmetatable({os={time=function()return stamp end},game={HttpGet=function(_,url)table.insert(requests,url);return'current entry'end},loadstring=function(raw)assert(raw=='current entry');return function()resumed+=1 end end},{__index=getfenv()})
+local resume=assert(loadstring(boot));setfenv(resume,bootEnv);resume();stamp=101;resume()
+check(resumed==2 and requests[1]~=requests[2]and requests[1]:find('loader-modes267-test.lua?resume=100',1,true),'saved resume uses stable current path and evaluates a fresh cache key each run')
 print('PASS '..n..' Modes267 licensed entry and isolated filesystem checks')
 '''.replace('@@ENTRY@@',entry)
 with tempfile.TemporaryDirectory()as directory:
