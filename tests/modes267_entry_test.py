@@ -11,7 +11,7 @@ local function scenario(options)
  local files={['VykronHub/12345.json']='PRODUCTION_SENTINEL'}
  local calls=0
  if not options.noLicense then E.__VykronHubLicense={isValid=function()calls+=1;return not options.expired and not(options.expireAfterDownload and calls>1)end}end
- local payload='-- STUDYHUB-LICENSED-1 VYKRON-ARISE-FORGE-TEST267-R6\n';payload..=string.rep(' ',5484735-#payload)
+ local payload='-- STUDYHUB-LICENSED-1 VYKRON-ARISE-FORGE-TEST267-R7\n';payload..=string.rep(' ',5480401-#payload)
  if options.corrupt then payload='short'end
  local env={getgenv=function()return E end,
    game={GetService=function(_,name)if name=='Players'then return{LocalPlayer={UserId=12345}}end;return{JSONDecode=function()error('no active profile in entry fixture')end}end,GameId=options.otherGame and 1 or 7074860883,HttpGet=function()return 'LOADER-ACTIVE255 fixture official flow'end},
