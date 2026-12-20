@@ -20,14 +20,14 @@ end
 pcall(makefolder,'VykronHub');pcall(makefolder,prefix:sub(1,-2))
 -- Test continuity is provisioned beside the isolated runtime preferences.
 local autoHelper=[====================[-- Luau · isolated Arise TEST267 continuity · genuine loader authorization on resume.
-return function(userId)
+local function start(userId)
     local E=getgenv();local p=game:GetService('Players').LocalPlayer
     userId=tonumber(userId);assert(userId and userId==p.UserId,'Wrong test profile')
     local prefix='VykronHub/Modes267-test/'
     local old=E.__AriseAutoSession
-    if old and old.version=='test-modes267-r3'and old.jobId==game.JobId then old.arm();return old end
+    if old and old.version=='test-modes267-r3b'and old.jobId==game.JobId then old.arm();return old end
     if old and old.connection then old.connection:Disconnect()end
-    local session={version='test-modes267-r3',jobId=game.JobId,queued=false}
+    local session={version='test-modes267-r3b',jobId=game.JobId,queued=false}
     local code=string.format([=[task.spawn(function()
         if game.GameId~=7074860883 then return end
         if game.JobId==%q then return end
@@ -58,13 +58,25 @@ return function(userId)
     end)
     E.__AriseAutoSession=session;session.arm();return session
 end
+local userId=...
+if userId~=nil then return start(userId)end
+return start
 ]====================]
 writefile(prefix..'AutoExecute.luau',autoHelper)
-writefile(prefix..'Hub.luau',"loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3-test.lua',false))()")
+writefile(prefix..'Hub.luau',"loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3b-test.lua',false))()")
+local testBootstrap="loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3b-test.lua',false))()"
 local scope=setmetatable({},{__index=parent})
 for _,name in ipairs({'readfile','writefile','isfile','isfolder','makefolder','delfile','delfolder'})do
     local native=parent[name]
     if type(native)=='function'then scope[name]=function(p,...)return native(path(p),...)end end
+end
+-- The licensed installer writes its standard bootstrap before UI startup.
+-- Keep only these two test entrypoints local; authorization is unchanged.
+scope.writefile=function(p,value,...)
+    local destination=path(p)
+    if destination==prefix..'AutoExecute.luau'then value=autoHelper
+    elseif destination==prefix..'Hub.luau'then value=testBootstrap end
+    return parent.writefile(destination,value,...)
 end
 if type(parent.listfiles)=='function'then scope.listfiles=function(p)
     local values=parent.listfiles(path(p));local out={}
@@ -94,7 +106,7 @@ officialScope.loadstring=function(value,name)
             local license=E.__VykronHubLicense
             assert(license and type(license.isValid)=='function'and license:isValid(),'Autorizacao expirada / Authorization expired')
             E.__VykronForgeTest=true;E.__VykronForgeIsolated223=nil
-            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3-test.lua'
+            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3b-test.lua'
             local importProfile=(function()
 -- Copy this account's preferences once; production files are read-only.
 return function(D)
