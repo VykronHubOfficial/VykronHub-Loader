@@ -18,7 +18,7 @@ check(direct(7,false)==session,'actual core chunk(userId,false) calling conventi
 local ok=pcall(start,8);check(not ok,'another user profile cannot be queued')
 local function resume(profile,gameId,jobId,twice)
  local globals={};local fetched=0;local started=0
- local current="loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r9-test.lua',false))()"
+ local current="loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r10-test.lua',false))()"
  local a={getgenv=function()return globals end,task={spawn=function(f)f()end},readfile=function(path)
   if path=='VykronHub/Modes267-test/Hub.luau'then fetched+=1;return current end
   check(path=='VykronHub/Modes267-test/7.json','resume reads isolated test preferences');return'profile'end}
@@ -37,7 +37,7 @@ fetched=resume({autoExecute=true},nil,'old');check(fetched==0,'queue never rerun
 local before=#queued;local disconnectedOld=false
 E.__AriseAutoSession={version='test-modes267',jobId='old',connection={Disconnect=function()disconnectedOld=true end}}
 local upgraded=start(7)
-check(disconnectedOld and upgraded.version=='test-modes267-r9'and #queued==before+1,'revision upgrade replaces stale same-job queue owner')
+check(disconnectedOld and upgraded.version=='test-modes267-r10'and #queued==before+1,'revision upgrade replaces stale same-job queue owner')
 print('PASS '..n..' isolated test Auto Execute queue and teleport resume checks')
 '''.replace('@@HELPER@@',helper)
 with tempfile.TemporaryDirectory()as d:
