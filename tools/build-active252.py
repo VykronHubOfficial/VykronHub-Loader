@@ -98,6 +98,24 @@ s='-- LOADER-ACTIVE252 · split panel and production canonical cache\n'+s
 s=s.replace('version="LOADER-PANEL250"','version="LOADER-ACTIVE252"').replace('version="LOADER-UX-141"','version="LOADER-ACTIVE252"')
 s=s.replace('LOADER-ACTIVE252','LOADER-ACTIVE255')
 s=s.replace('VykronHub/Cache147-test/','VykronHub/')
+# QUIET273 is presentation only. The existing confirmed-key preference never
+# skips activation, session renewal or authenticated cache verification.
+saved='local savedLicense144=keyStore144.read()'
+assert s.count(saved)==1
+s=s.replace(saved,'',1)
+needle='local gui = Instance.new("ScreenGui")'
+assert s.count(needle)==1
+s=s.replace(needle,saved+'\nlocal quietStartup273=Policy.silentStartup(savedLicense144,game.GameId)\n'+needle,1)
+# Progress during activation, chunks, modules and readiness remains hidden.
+# A terminal error restores retry, diagnostics, language and key entry.
+s=s.replace('gui.Enabled = true','gui.Enabled = not quietStartup273')
+s=s.replace('gui.Enabled=true','gui.Enabled=not quietStartup273')
+needle='    gui.Enabled = not quietStartup273\n    status.Text = message'
+assert s.count(needle)==1
+s=s.replace(needle,'    quietStartup273=false\n    gui.Enabled = true\n    status.Text = message',1)
+s=s.replace('gui.Enabled=not Policy.silentStartup(savedLicense144,game.GameId)','gui.Enabled=not quietStartup273',1)
+s='-- LOADER-QUIET273 · confirmed starts stay hidden; errors restore the panel\n'+s
+
 official=base[:match.start(1)]+s+base[match.end(1):]
 official=official.replace('    E.__VykronForgeEntry=nil;E.__VykronForgeForce=nil','    E.__VykronForgeEntry=nil;E.__VykronForgeForce=nil\n    E.__VykronUIStartupTest247=nil;E.__VykronPartyTest237=nil;E.__VykronPartyMenuTest244=nil;E.__VykronRefillTest241=nil;E.__VykronTeamsTest240=nil',1)
 retire=(r/'continuity255.luau').read_text(encoding='utf-8')

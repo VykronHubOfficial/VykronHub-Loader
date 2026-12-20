@@ -41,7 +41,8 @@ pcall(function()
         end
     end
 end)
-local source=[=====[-- LOADER-ACTIVE255 · split panel and production canonical cache
+local source=[=====[-- LOADER-QUIET273 · confirmed starts stay hidden; errors restore the panel
+-- LOADER-ACTIVE255 · split panel and production canonical cache
 
 -- Vykron Hub licensed loader. No Discord/GitHub/admin secrets belong in this file.
 local resume = ...
@@ -315,6 +316,8 @@ local oldUI = env.__VykronHubKeyGui
 if oldUI then pcall(function() oldUI:Destroy() end) end
 
 -- LOADER SILENT-1
+local savedLicense144=keyStore144.read()
+local quietStartup273=Policy.silentStartup(savedLicense144,game.GameId)
 local gui = Instance.new("ScreenGui")
 gui.Name, gui.ResetOnSpawn, gui.DisplayOrder = "VykronHubKey", false, 11000
 -- Decide whether to show before parenting: saved-key checks must not flash on screen.
@@ -728,6 +731,7 @@ env.__VykronHubLoaderLocale=locale;env.__VykronPanel250=panel250
 
 local function show(message)
     if not gui.Parent then return end
+    quietStartup273=false
     gui.Enabled = true
     status.Text = message
     status.TextColor3=Color3.fromRGB(255,94,94)
@@ -791,7 +795,7 @@ function Controller:attach(callback)
         self.presentationComplete252=true;panel250.setState("done",nil,1);gui.Enabled=false
     elseif not self.presentationObserver252 then
         self.presentationObserver252=true
-        local began=os.clock();gui.Enabled=true
+        local began=os.clock();gui.Enabled=not quietStartup273
         observeReadiness252({started=began,executionStarted=began-180,clock=os.clock,spawn=task.spawn,wait=task.wait,
             hub=function()return env.__VykronHub end,current=function()return self:isValid()and env.__VykronHubLicense==self end,
             report=function(at)
@@ -1035,7 +1039,7 @@ local function downloadParts(body,canContinue,restarted)
     if type(loaderView)=="function"then loaderView("download","Preparando o download...")end
     local function allowed()return loaderPresent()and(not canContinue or canContinue())end
     local function fail(code)return 409,{erro=code},nil,started end
-    gui.Enabled=true
+    gui.Enabled=not quietStartup273
     local stage=env.__VykronHubLoaderStatus or {};stage.part=nil;stage.parts=nil;env.__VykronHubLoaderStatus=stage
     local code,manifest=identifyPost("/v1/script-manifest",body,allowed)
     if code~=200 then return code,manifest,nil,started end
@@ -1409,7 +1413,7 @@ local function startupPost(route, body, canContinue)
         lastCode, lastReply, lastRaw, lastStart = code, reply, raw, started
         if not allowed() then break end
         env.__VykronHubLoaderStatus.status = code
-        if Policy.classify(code, reply) == "retry" then gui.Enabled = true;panel250.warning("A conexão está demorando. Tentando outra forma de download...")end
+        if Policy.classify(code, reply) == "retry" then gui.Enabled = not quietStartup273;panel250.warning("A conexão está demorando. Tentando outra forma de download...")end
         if Policy.classify(code, reply) ~= "retry" or attempt == 3 then return code, reply, raw, started end
         local pause = code == 429 and math.max(60, retryAfter or 60) or attempt * 3
         if totalWait+pause>=150 then break end
@@ -1504,7 +1508,7 @@ do
         self.moduleDownloadCount=self.moduleDownloadCount or 0
         self.moduleDownloadTotal=#reply.manifest.modules
         if not self.ready then
-            gui.Enabled=true
+            gui.Enabled=not quietStartup273
             status.Text="Carregando modulos: "..self.moduleDownloadCount.."/"..self.moduleDownloadTotal.."..."
         end
         return reply.manifest
@@ -1524,7 +1528,7 @@ do
                 self.moduleDownloadSeen[moduleId]=true
                 self.moduleDownloadCount=(self.moduleDownloadCount or 0)+1
             end
-            gui.Enabled=true
+            gui.Enabled=not quietStartup273
             status.Text="Carregando modulos: "..tostring(self.moduleDownloadCount or 0).."/"..tostring(self.moduleDownloadTotal or "?").."..."
         end
         return reply
@@ -1534,7 +1538,7 @@ end
 local function launch(key, automatic)
     if busy then return end
     busy = true
-    gui.Enabled=true;notice.Text="";UX.errorCode=nil;loaderView("checking","Verificando sua key...")
+    gui.Enabled=not quietStartup273;notice.Text="";UX.errorCode=nil;loaderView("checking","Verificando sua key...")
     status.TextColor3=muted
     status.Text = "Conectando ao servidor de licencas..."
     local setupOK, setup = pcall(function()
@@ -1770,9 +1774,9 @@ gui.Destroying:Connect(function()
     local c = env.__VykronHubLicense
     if c then c:stop(nil, true) end
 end)
-local savedLicense144=keyStore144.read()
+
 local cachedKey=Policy.savedKey(savedLicense144,game.GameId)
-gui.Enabled=not Policy.silentStartup(savedLicense144,game.GameId)
+gui.Enabled=not quietStartup273
 if cachedKey then
     input.Text = cachedKey
     status.Text = "Key salva encontrada. Validando automaticamente..."
