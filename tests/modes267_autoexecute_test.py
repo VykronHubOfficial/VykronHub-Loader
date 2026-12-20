@@ -37,7 +37,7 @@ fetched=resume({autoExecute=true},nil,'old');check(fetched==0,'queue never rerun
 local before=#queued;local disconnectedOld=false
 E.__AriseAutoSession={version='test-modes267',jobId='old',connection={Disconnect=function()disconnectedOld=true end}}
 local upgraded=start(7)
-check(disconnectedOld and upgraded.version=='test-modes267-r3c'and #queued==before+1,'revision upgrade replaces stale same-job queue owner')
+check(disconnectedOld and upgraded.version=='test-modes267-r4'and #queued==before+1,'revision upgrade replaces stale same-job queue owner')
 print('PASS '..n..' isolated test Auto Execute queue and teleport resume checks')
 '''.replace('@@HELPER@@',helper)
 with tempfile.TemporaryDirectory()as d:
