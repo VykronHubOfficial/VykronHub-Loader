@@ -10,7 +10,7 @@ Repository: `VykronHubOfficial/VykronHub-Loader`. Branch `release/loader-active2
 
 Validation: reproducible generation, official installer and inner core compiled at optimization levels 0/1/2, 139 checks across quiet/error/retry behavior, online activation, readiness, continuity, raid resume, saved keys, cache progress and device-access handling. Exact commands/results and output hash are in the owner's local `outputs/Loader-Quiet273/TESTS.json` and `MANIFEST.json`.
 
-Artifact: `loader.lua`, 127,803 bytes, SHA256 `bf7dfc3d1145a0cff5392d1d7c962e6e1ae6669e961dc67ac6b498e7ce2e16a9`. Use the official main entry; it updates the canonical per-game loader/Auto Execute files and retains the existing verified redirects for legacy paths. No production runtime or key data is published in this repository.
+Artifact: `loader.lua`, 125,873 bytes with canonical LF newlines, SHA256 `360565dfb7987e8d8a95e325ef9a8877021c05ddbfd38cde52f2084e94d06f59`. The generator writes LF explicitly so local and GitHub bytes agree. Use the official main entry; it updates the canonical per-game loader/Auto Execute files and retains the existing verified redirects for legacy paths. No production runtime or key data is published in this repository.
 
 Verification: execute the official loader with an already confirmed key and inspect that no enabled access-panel transition occurs before the protected runtime is presented. First-run and terminal-error visibility are exercised against the generated source in `tests/quiet273.py`. Reexecuting after a terminal error keeps retry visible. No real license/network failure was deliberately forced on the live account.
 
