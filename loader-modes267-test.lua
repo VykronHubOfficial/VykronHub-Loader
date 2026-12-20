@@ -3,7 +3,7 @@ assert(game.GameId==7074860883,'This test is for Arise')
 local E=getgenv()
 local available,source=pcall(readfile,'VykronHub/Modes267-test/Arise.lua')
 assert(available and type(source)=='string','Teste privado: pacote local ausente / Private test: local package is missing')
-assert(#source==5459323 and source:find('VYKRON-ARISE-FORGE-TEST267-R2',1,true)
+assert(#source==5426836 and source:find('VYKRON-ARISE-FORGE-TEST267-R3',1,true)
     and source:find('-- STUDYHUB-LICENSED-1',1,true),'Incomplete TEST267 download')
 
 -- Lexical filesystem scope: keep this test's preferences outside production.
@@ -24,11 +24,10 @@ return function(userId)
     local E=getgenv();local p=game:GetService('Players').LocalPlayer
     userId=tonumber(userId);assert(userId and userId==p.UserId,'Wrong test profile')
     local prefix='VykronHub/Modes267-test/'
-    local entry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r2-test.lua'
     local old=E.__AriseAutoSession
-    if old and old.version=='test-modes267'and old.jobId==game.JobId then old.arm();return old end
+    if old and old.version=='test-modes267-r3'and old.jobId==game.JobId then old.arm();return old end
     if old and old.connection then old.connection:Disconnect()end
-    local session={version='test-modes267',jobId=game.JobId,queued=false}
+    local session={version='test-modes267-r3',jobId=game.JobId,queued=false}
     local code=string.format([=[task.spawn(function()
         if game.GameId~=7074860883 then return end
         if game.JobId==%q then return end
@@ -40,12 +39,12 @@ return function(userId)
         if not valid or type(profile)~='table'or profile.autoExecute~=true then return end
         E.__VykronModes267ResumeJob=game.JobId
         local success,problem=pcall(function()
-            local source=game:HttpGet(%q,false)
-            assert(type(source)=='string'and #source>100,'Test entry unavailable')
+            local source=readfile(%q)
+            assert(type(source)=='string'and source:find('VykronHub-Loader/test/arise-modes267/loader-modes267-',1,true),'Test entry unavailable')
             assert(loadstring(source,'VykronModes267Resume'))()
         end)
         if not success then E.__VykronModes267ResumeJob=nil;warn('Vykron TEST267 Auto Execute: '..tostring(problem))end
-    end)]=],tostring(game.JobId),prefix..string.format('%.0f',userId)..'.json',entry)
+    end)]=],tostring(game.JobId),prefix..string.format('%.0f',userId)..'.json',prefix..'Hub.luau')
     function session.arm()
         if session.queued then return true end
         local queue=queue_on_teleport or queueonteleport or(syn and syn.queue_on_teleport)
@@ -61,7 +60,7 @@ return function(userId)
 end
 ]====================]
 writefile(prefix..'AutoExecute.luau',autoHelper)
-writefile(prefix..'Hub.luau',"loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r2-test.lua',false))()")
+writefile(prefix..'Hub.luau',"loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3-test.lua',false))()")
 local scope=setmetatable({},{__index=parent})
 for _,name in ipairs({'readfile','writefile','isfile','isfolder','makefolder','delfile','delfolder'})do
     local native=parent[name]
@@ -95,7 +94,67 @@ officialScope.loadstring=function(value,name)
             local license=E.__VykronHubLicense
             assert(license and type(license.isValid)=='function'and license:isValid(),'Autorizacao expirada / Authorization expired')
             E.__VykronForgeTest=true;E.__VykronForgeIsolated223=nil
-            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r2-test.lua'
+            E.__VykronForgeEntry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r3-test.lua'
+            local importProfile=(function()
+-- Copy this account's preferences once; production files are read-only.
+return function(D)
+    local id=string.format('%.0f',D.userId)
+    local root='VykronHub/';local target=root..'Modes267-test/'
+    local marker=target..'ActiveImport-'..id..'.json'
+    local function read(p)local ok,v=pcall(D.read,p);return ok and type(v)=='string'and v or nil end
+    local function decode(raw)local ok,v=pcall(D.decode,raw);return ok and type(v)=='table'and v or nil end
+    local done=decode(read(marker));if done and done.version==1 and done.userId==D.userId then return 'already imported' end
+    local main=decode(read(root..id..'.json'))
+    if not main or main.userId~=D.userId then return 'active profile unavailable' end
+    main.castleAFKOriginal=nil;main.keyAFKOriginal=nil;main.raidTravel=nil
+    if type(main.autoQuest)=='table'then main.autoQuest.nativeAFK=nil;main.autoQuest.journey=nil end
+    if type(main.guild)=='table'then main.guild.journey=nil end
+    if type(main.houses)=='table'then main.houses.route=nil end
+    if type(main.dungeon)=='table'and type(main.dungeon.rift)=='table'then main.dungeon.rift.nativeManaged=nil end
+    local plan={{name=id..'.json',value=main}}
+    for _,name in ipairs({'Theme','ForgeAppearance','Navigation','UPBar','Priorities','RunePresets','ModeAutomation','TargetPriority','FloorRules','BossRush','WinterModes','NewModes','FastClick','Upgrades','Collection','SpectralForge','SpectralForgeState','SmartGrind','SmartAchievements','CastleReplay'})do
+        local file=name..'-'..id..'.json';local value=decode(read(root..file))
+        if value and value.userId==D.userId then
+            if name=='CastleReplay'then value.manual=nil end
+            if name=='SmartGrind'then value.manual=nil end
+            if name=='SmartAchievements'then value.current=nil;value.run=nil;value.claim=nil;value.deferred={} end
+            plan[#plan+1]={name=file,value=value}
+        end
+    end
+    local backup=target..'ProfileBackup-active-import-'..id..'/'
+    D.mkdir(backup)
+    for _,item in ipairs(plan)do
+        item.previous=read(target..item.name);item.raw=D.encode(item.value)
+        if item.previous then
+            if not read(backup..item.name)then D.write(backup..item.name,item.previous)end
+            assert(read(backup..item.name)==item.previous,'Test profile backup differs; import stopped')
+        end
+    end
+    local applied={}
+    local ok,problem=pcall(function()
+        for _,item in ipairs(plan)do
+            applied[#applied+1]=item;D.write(target..item.name,item.raw)
+            assert(read(target..item.name)==item.raw,'Could not verify test preference import')
+        end
+        local raw=D.encode({version=1,userId=D.userId,files=#plan})
+        D.write(marker,raw);assert(read(marker)==raw,'Could not verify import marker')
+    end)
+    if not ok then
+        for i=#applied,1,-1 do local item=applied[i]
+            if item.previous then pcall(D.write,target..item.name,item.previous)else pcall(D.remove,target..item.name)end
+        end
+        pcall(D.remove,marker);error(problem)
+    end
+    return 'imported '..#plan..' preference files'
+end
+
+            end)()
+            local http=game:GetService('HttpService')
+            local result=importProfile({userId=game:GetService('Players').LocalPlayer.UserId,
+                read=parent.readfile,write=parent.writefile,remove=parent.delfile,
+                mkdir=function(p)pcall(parent.makefolder,p)end,
+                decode=function(v)return http:JSONDecode(v)end,encode=function(v)return http:JSONEncode(v)end})
+            print('[Vykron TEST267] Active preferences: '..result)
             local runner=assert(scope.loadstring(source,'VykronModes267LicensedTest'))
             assert(license:isValid(),'Autorizacao expirada / Authorization expired')
             runner()

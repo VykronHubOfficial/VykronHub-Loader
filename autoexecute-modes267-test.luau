@@ -3,11 +3,10 @@ return function(userId)
     local E=getgenv();local p=game:GetService('Players').LocalPlayer
     userId=tonumber(userId);assert(userId and userId==p.UserId,'Wrong test profile')
     local prefix='VykronHub/Modes267-test/'
-    local entry='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r2-test.lua'
     local old=E.__AriseAutoSession
-    if old and old.version=='test-modes267'and old.jobId==game.JobId then old.arm();return old end
+    if old and old.version=='test-modes267-r3'and old.jobId==game.JobId then old.arm();return old end
     if old and old.connection then old.connection:Disconnect()end
-    local session={version='test-modes267',jobId=game.JobId,queued=false}
+    local session={version='test-modes267-r3',jobId=game.JobId,queued=false}
     local code=string.format([=[task.spawn(function()
         if game.GameId~=7074860883 then return end
         if game.JobId==%q then return end
@@ -19,12 +18,12 @@ return function(userId)
         if not valid or type(profile)~='table'or profile.autoExecute~=true then return end
         E.__VykronModes267ResumeJob=game.JobId
         local success,problem=pcall(function()
-            local source=game:HttpGet(%q,false)
-            assert(type(source)=='string'and #source>100,'Test entry unavailable')
+            local source=readfile(%q)
+            assert(type(source)=='string'and source:find('VykronHub-Loader/test/arise-modes267/loader-modes267-',1,true),'Test entry unavailable')
             assert(loadstring(source,'VykronModes267Resume'))()
         end)
         if not success then E.__VykronModes267ResumeJob=nil;warn('Vykron TEST267 Auto Execute: '..tostring(problem))end
-    end)]=],tostring(game.JobId),prefix..string.format('%.0f',userId)..'.json',entry)
+    end)]=],tostring(game.JobId),prefix..string.format('%.0f',userId)..'.json',prefix..'Hub.luau')
     function session.arm()
         if session.queued then return true end
         local queue=queue_on_teleport or queueonteleport or(syn and syn.queue_on_teleport)

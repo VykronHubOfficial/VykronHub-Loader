@@ -16,11 +16,14 @@ check(start(7)==session and #queued==2,'same job reuses its armed test session')
 local ok=pcall(start,8);check(not ok,'another user profile cannot be queued')
 local function resume(profile,gameId,jobId,twice)
  local globals={};local fetched=0;local started=0
- local a={getgenv=function()return globals end,task={spawn=function(f)f()end},readfile=function(path)check(path=='VykronHub/Modes267-test/7.json','resume reads isolated test preferences');return'profile'end}
+ local current="loadstring(game:HttpGet('https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r9-test.lua',false))()"
+ local a={getgenv=function()return globals end,task={spawn=function(f)f()end},readfile=function(path)
+  if path=='VykronHub/Modes267-test/Hub.luau'then fetched+=1;return current end
+  check(path=='VykronHub/Modes267-test/7.json','resume reads isolated test preferences');return'profile'end}
  a.game={GameId=gameId or 7074860883,JobId=jobId or'new',GetService=function()return{JSONDecode=function()if profile=='broken'then error('bad profile')end;return profile end}end,HttpGet=function(_,url)
  check(url=='https://raw.githubusercontent.com/VykronHubOfficial/VykronHub-Loader/test/arise-modes267/loader-modes267-r2-test.lua','resume calls test entry rather than production');fetched+=1;return string.rep('entry',30)
  end}
- a.loadstring=function()return function()started+=1 end end;setmetatable(a,{__index=getfenv()})
+ a.loadstring=function(source)check(source==current,'queued resume loads latest local test entry after revision changes');return function()started+=1 end end;setmetatable(a,{__index=getfenv()})
  local f=assert(loadstring(queued[1]));setfenv(f,a);f();if twice then f()end
  return fetched,started
 end
@@ -29,6 +32,10 @@ fetched,started=resume({autoExecute=false});check(fetched==0 and started==0,'OFF
 fetched=resume('broken');check(fetched==0,'broken preferences do not trigger production fallback')
 fetched=resume({autoExecute=true},1);check(fetched==0,'other games cannot run this Arise-only test')
 fetched=resume({autoExecute=true},nil,'old');check(fetched==0,'queue never reruns the old job')
+local before=#queued;local disconnectedOld=false
+E.__AriseAutoSession={version='test-modes267',jobId='old',connection={Disconnect=function()disconnectedOld=true end}}
+local upgraded=start(7)
+check(disconnectedOld and upgraded.version=='test-modes267-r3'and #queued==before+1,'revision upgrade replaces stale same-job queue owner')
 print('PASS '..n..' isolated test Auto Execute queue and teleport resume checks')
 '''.replace('@@HELPER@@',helper)
 with tempfile.TemporaryDirectory()as d:

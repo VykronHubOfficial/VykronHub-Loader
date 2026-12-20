@@ -11,10 +11,10 @@ local function scenario(options)
  local files={['VykronHub/12345.json']='PRODUCTION_SENTINEL'}
  local calls=0
  if not options.noLicense then E.__VykronHubLicense={isValid=function()calls+=1;return not options.expired and not(options.expireAfterDownload and calls>1)end}end
- local payload='-- STUDYHUB-LICENSED-1 VYKRON-ARISE-FORGE-TEST267-R2\n';payload..=string.rep(' ',5459323-#payload)
+ local payload='-- STUDYHUB-LICENSED-1 VYKRON-ARISE-FORGE-TEST267-R3\n';payload..=string.rep(' ',5426836-#payload)
  if options.corrupt then payload='short'end
  local env={getgenv=function()return E end,
-   game={GameId=options.otherGame and 1 or 7074860883,HttpGet=function()return 'LOADER-ACTIVE255 fixture official flow'end},
+   game={GetService=function(_,name)if name=='Players'then return{LocalPlayer={UserId=12345}}end;return{JSONDecode=function()error('no active profile in entry fixture')end}end,GameId=options.otherGame and 1 or 7074860883,HttpGet=function()return 'LOADER-ACTIVE255 fixture official flow'end},
    makefolder=function()end,writefile=function(p,s)files[p]=s end,readfile=function(p)
     if p=='VykronHub/Modes267-test/Arise.lua'then reads+=1;return payload end
     return files[p]
