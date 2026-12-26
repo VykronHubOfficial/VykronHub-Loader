@@ -1,0 +1,22 @@
+{
+  "build": "VYKRON-ARISE-FORGE-TEST285",
+  "revision": "mode-catalog-ui-285",
+  "licensed": true,
+  "bytes": 3460349,
+  "sha256": "5776cded3990d9c4e4d8344459bbb2ce5161a0ef155fb694923cfac1a96d8421",
+  "preset": "Weak",
+  "sourceRepository": "VykronHubOfficial/UI-test",
+  "sourceCommit": "6f1280bf93ffb48a44e200161a8d9e03c13247a4",
+  "sourceBranch": "main",
+  "runtimeRepository": "VykronHubOfficial/VykronHub-Loader",
+  "runtimeBranch": "test/ui-forge-001",
+  "profileNamespace": "VykronHub/UI-test/",
+  "testSuites": 10,
+  "scope": "Informational UI catalog only; new modes do not enter gameplay automation",
+  "rollbackBundle": "bb37246ee23b81482cb3f24361c64878e39455c2",
+  "validationGaps": [
+    "Actual client opening of this package",
+    "Physical mouse/touch and Android/Delta",
+    "New mode entry, combat and replay not implemented"
+  ]
+}
