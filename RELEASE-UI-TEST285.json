@@ -1,6 +1,6 @@
 {
   "build": "VYKRON-ARISE-FORGE-TEST285",
-  "revision": "mode-catalog-ui-285",
+  "revision": "mode-catalog-ui-285-auth1",
   "licensed": true,
   "bytes": 3460349,
   "sha256": "5776cded3990d9c4e4d8344459bbb2ce5161a0ef155fb694923cfac1a96d8421",
@@ -18,5 +18,13 @@
     "Actual client opening of this package",
     "Physical mouse/touch and Android/Delta",
     "New mode entry, combat and replay not implemented"
-  ]
+  ],
+  "authCompatibility": {
+    "diagnosticVersion": "LOADER-UI-TEST285-AUTH1",
+    "officialReference": "4b371e848d537bee9672fef5a8e93b4f02c8b28b",
+    "nativeIdentityChecks": 23,
+    "bootstrapChecks": 19,
+    "serverChanged": false,
+    "realActivationValidated": false
+  }
 }

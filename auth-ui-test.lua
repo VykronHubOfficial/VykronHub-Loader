@@ -68,7 +68,7 @@ end
 function Policy.classify(status, reply)
     local code = type(reply) == "table" and reply.erro or nil
     if code == "SESSAO_INVALIDA" then return "reauth" end
-    if code == "KEY_INVALIDA" or code == "KEY_EXPIRADA" or code == "KEY_REVOGADA"
+    if code == "ACESSO_BLOQUEADO" or code == "ATUALIZE_LOADER" or code == "KEY_INVALIDA" or code == "KEY_EXPIRADA" or code == "KEY_REVOGADA"
         or code == "DISPOSITIVO_INVALIDO" then return "stop" end
     if status == 200 then return "success" end
     if status == 0 or status == 429 or status >= 500 then return "retry" end
@@ -180,7 +180,7 @@ local function networkNote(route,result,transport,started,status,part)
         elapsed=math.floor((os.clock()-started)*1000),status=tonumber(status) or 0,
         part=part or (env.__VykronHubLoaderStatus or {}).part,parts=(env.__VykronHubLoaderStatus or {}).parts}
     if #networkHistory>20 then table.remove(networkHistory,1) end
-    local report={version="LOADER-TEST166",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
+    local report={version="LOADER-UI-TEST285-AUTH1",utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),requests=networkHistory}
     env.__VykronHubLoaderNetwork=report
     pcall(function() writefile("VykronHub/loader-network.json",Http:JSONEncode(report)) end)
 end
@@ -204,6 +204,24 @@ local function getDevice()
     writefile(path, valueNew)
     assert(readfile(path) == valueNew, "Nao foi possivel salvar o dispositivo")
     return valueNew
+end
+-- Device evidence is sent only to the license API; never stored or printed locally.
+local function licenseIdentity()
+    local result = {}
+    local function capture(kind, fn)
+        if result[kind] ~= nil or type(fn) ~= "function" then return end
+        local ok, value = pcall(fn)
+        if ok and type(value) == "string" and #value >= 8 and #value <= 512
+            and not value:find("[%z\1-\31]") then result[kind] = value end
+    end
+    -- Try each supported provider independently: one throwing stub cannot hide another.
+    capture("hwid", env.gethwid)
+    capture("hwid", env.get_hwid)
+    capture("hwid", gethwid)
+    capture("hwid", get_hwid)
+    capture("clientId", function() return game:GetService("RbxAnalyticsService"):GetClientId() end)
+    env.__VykronDeviceCapabilities = {hwid=result.hwid~=nil,clientId=result.clientId~=nil}
+    return result
 end
 local old = env.__VykronHubLicense
 if old and type(old.stop) == "function" then old:stop(nil, true) end
@@ -369,7 +387,7 @@ copyDiagnostic.Activated:Connect(function()
     for _,r in ipairs(type(report.requests)=="table"and report.requests or{})do
         if type(r)=="table"then rows[#rows+1]={stage=word(r.stage),result=word(r.result),transport=word(r.transport),status=tonumber(r.status),elapsed=tonumber(r.elapsed),part=tonumber(r.part),parts=tonumber(r.parts)}end
     end
-    local data=Http:JSONEncode({version="LOADER-TEST166",gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
+    local data=Http:JSONEncode({version="LOADER-UI-TEST285-AUTH1",gameId=tostring(game.GameId),utc=os.date("!%Y-%m-%dT%H:%M:%SZ"),errorCode=word(UX.errorCode),requests=rows})
     local saved=pcall(writefile,"VykronHub/loader-diagnostic.json",data)
     local copied=type(setclipboard)=="function"and pcall(setclipboard,data)
     notice.Text=copied and "Diagnostico copiado. Envie para o suporte."or saved and "Diagnostico salvo em VykronHub/loader-diagnostic.json."or"Nao foi possivel copiar ou salvar o diagnostico."
@@ -412,6 +430,8 @@ label(panel, "Sua key salva será validada automaticamente.", 24, 493, 412, 16, 
 -- LOADER-EN-PT-TEST1. Never localize TextBox.Text: it may contain a license key.
 local function installLoaderLocale(root, preferences, persist)
     local english={
+        ["O executor nao forneceu identificacao compativel. Atualize o executor e reexecute o loader oficial."]="The executor did not provide compatible device identification. Update the executor and run the official loader again.",
+        ["Acesso bloqueado permanentemente. Entre em contato com o suporte."]="Access permanently blocked. Contact support.",
         ["A C E S S O"]="A C C E S S",["Bem-vindo à Vykron Hub"]="Welcome to Vykron Hub",
         ["Valide sua key para acessar a hub."]="Validate your key to access the hub.",
         ["Cole sua key"]="Paste your key",["VALIDAR E ENTRAR"]="VALIDATE AND ENTER",["VALIDANDO..."]="VALIDATING...",
@@ -953,6 +973,8 @@ local function post(route, body, canContinue)
 end
 -- END LOADER TRANSPORT
 local messages = {
+    ACESSO_BLOQUEADO = "Acesso bloqueado permanentemente. Entre em contato com o suporte.",
+    ATUALIZE_LOADER = "O executor nao forneceu identificacao compativel. Atualize o executor e reexecute o loader oficial.",
     SCRIPT_VERIFY_TIMEOUT="A conferencia do arquivo demorou demais. Tente novamente.",
     SCRIPT_CHANGED="A hub foi atualizada durante o download. Tente novamente.",
     SCRIPT_TRANSFER_INVALID="Uma parte do download da hub veio invalida. Tente novamente.",
@@ -1147,7 +1169,7 @@ local function launch(key, automatic)
         show(problem(resolved, "Atualize o servidor para a versao MultiJogos ou tente novamente."))
         return
     end
-    local code, reply, _, startedAt = startupPost("/v1/ativar", {key = key, userId = tostring(player.UserId), dispositivo = device, gameId = tostring(game.GameId), automatico = automatic == true, vinculoEsperado = bindingEpoch})
+    local code, reply, _, startedAt = startupPost("/v1/ativar", {key = key, userId = tostring(player.UserId), dispositivo = device, gameId = tostring(game.GameId), automatico = automatic == true, vinculoEsperado = bindingEpoch, identidade = licenseIdentity()})
     if not gui.Parent then busy = false return end
     local c = setmetatable({active = true, deadline = 0, renewAt = 0, device = device,
         gameId = tostring(game.GameId), hubId = resolved.hub.id}, Controller)
@@ -1376,7 +1398,7 @@ local function submit(automatic)
         end
         local first=text:match("^[^\r\n]+")or "Unknown error"
         local message="Falha ao carregar: "..first:sub(1,160)
-        pcall(function()writefile("VykronHub/UI-test/loader-error.json",Http:JSONEncode({version="LOADER-TEST166",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
+        pcall(function()writefile("VykronHub/UI-test/loader-error.json",Http:JSONEncode({version="LOADER-UI-TEST285-AUTH1",stage=(env.__VykronHubLoaderStatus or {}).stage or "startup",message=first:sub(1,500)}))end)
         busy = false
         local c = env.__VykronHubLicense
         if c then c:stop(message)else show(message)end
