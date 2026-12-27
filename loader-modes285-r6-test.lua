@@ -3,8 +3,8 @@ assert(game.GameId==7074860883,'This test is for Arise')
 local E=getgenv()
 local available,source=pcall(readfile,'VykronHub/Modes285-test/Arise.lua')
 assert(available and type(source)=='string','Teste privado: pacote local ausente / Private test: local package is missing')
-assert(#source==5577238 and source:find('VYKRON-ARISE-MODES-TEST285',1,true)
-    and source:find('-- STUDYHUB-LICENSED-1',1,true),'TEST285 package mismatch: expected TEST285 / 5577238 bytes; local '..tostring(#source)..' bytes. Update the private test package and use the current entry.')
+assert(#source==5615625 and source:find('VYKRON-ARISE-MODES-TEST285',1,true)
+    and source:find('-- STUDYHUB-LICENSED-1',1,true),'TEST285 package mismatch: expected TEST285 / 5615625 bytes; local '..tostring(#source)..' bytes. Update the private test package and use the current entry.')
 
 -- Lexical filesystem scope: keep this test's preferences outside production.
 -- No executor-wide hooks, no alternate license objects, no production key writes.
