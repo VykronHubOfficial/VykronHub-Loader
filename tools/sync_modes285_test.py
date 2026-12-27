@@ -70,7 +70,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifact", type=Path, default=DEFAULT_ARTIFACT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
-    parser.add_argument("--loader", type=Path, default=ROOT / "loader-modes285-r7-test.lua")
+    parser.add_argument("--loader", type=Path, default=ROOT / "loader-modes285-r8-test.lua")
     parser.add_argument("--workspace", type=Path, default=DEFAULT_WORKSPACE)
     args = parser.parse_args()
     try:
