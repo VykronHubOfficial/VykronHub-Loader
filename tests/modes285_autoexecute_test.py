@@ -7,7 +7,7 @@ import tempfile
 parser = argparse.ArgumentParser()
 parser.add_argument("--luau", required=True)
 args = parser.parse_args()
-source = (Path(__file__).resolve().parents[1] / "loader-modes285-r5-test.lua").read_text(encoding="utf-8")
+source = (Path(__file__).resolve().parents[1] / "loader-modes285-r6-test.lua").read_text(encoding="utf-8")
 helper = source.split("local autoHelper=[====================[", 1)[1].split("]====================]", 1)[0]
 program = r'''
 local E,files,queued={}, {}, {}
@@ -47,7 +47,7 @@ assert(session.queued and #queued==1)
 player.teleportCallback(Enum.TeleportState.Started)
 assert(#queued==2,"teleport start must refresh the queued script")
 files["VykronHub/Modes285-test/"..userId..".json"]="enabled"
-files["VykronHub/Modes285-test/Hub.luau"]="VykronHub-Loader/test/arise-modes285/loader-modes285-r5-test.lua"
+files["VykronHub/Modes285-test/Hub.luau"]="VykronHub-Loader/test/arise-modes285/loader-modes285-r6-test.lua"
 local launches=0
 a.loadstring=function(value)
     assert(value==files["VykronHub/Modes285-test/Hub.luau"])
