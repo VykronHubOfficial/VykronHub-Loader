@@ -3,8 +3,8 @@ assert(game.GameId==7074860883,'This test is for Arise')
 local E=getgenv()
 local available,source=pcall(readfile,'VykronHub/Champion287-test/Arise.lua')
 assert(available and type(source)=='string','Teste privado: pacote local ausente / Private test: local package is missing')
-assert(#source==5601838 and source:find('VYKRON-ARISE-FORGE-TEST287',1,true)
-    and source:find('-- STUDYHUB-LICENSED-1',1,true),'TEST287 package mismatch: expected TEST287 / 5601838 bytes; local '..tostring(#source)..' bytes. Update the private test package and use the current entry.')
+assert(#source==5643394 and source:find('VYKRON-ARISE-FORGE-TEST287-R2',1,true)
+    and source:find('-- STUDYHUB-LICENSED-1',1,true),'TEST287 package mismatch: expected TEST287-R2 / 5643394 bytes; local '..tostring(#source)..' bytes. Update the private test package and use the current entry.')
 
 -- Lexical filesystem scope: keep this test's preferences outside production.
 -- No executor-wide hooks, no alternate license objects, no production key writes.
@@ -56,7 +56,7 @@ local function start(userId)
         E.__VykronChampion287ResumeJob=game.JobId
         local success,problem=pcall(function()
             local source=readfile(%q)
-            assert(type(source)=='string'and source:find('VykronHub-Loader/test/arise-champion287/loader-champion287-',1,true),'Test entry unavailable')
+            assert(type(source)=='string'and source:find('VykronHub-Loader/test/champion-target287/loader-champion287-test.lua',1,true),'Test entry unavailable')
             assert(loadstring(source,'VykronChampion287Resume'))()
         end)
         if not success then E.__VykronChampion287ResumeJob=nil;warn('[Vykron TEST287] Auto Execute: '..tostring(problem))end
